@@ -1,6 +1,5 @@
 import { useNav } from '@boktor-apps/boktor-portfolio/data-access/hooks';
 import {
-  AlkamiLogo,
   AnimatedBlurBox,
   AsurionLogo,
   AWSLogo,
@@ -24,7 +23,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useContext, useRef, useState } from 'react';
 import { DetailsBlock } from './components/DetailsContentBlock';
 import { HomePageContentBlock } from './components/HomePageContentBlock';
-import { PositionIndicator } from './components/PositionIndicator';
 
 export const HomePage = () => {
   const { detailToShow, onHoverDetail, onResetDetail } = useContext(PersonalDetailsContext);
@@ -60,36 +58,20 @@ export const HomePage = () => {
             </HighlightedText>
             , crafting applications that solve problems, engage users, and create clarity.
           </StyledText>
-          <RowBlock $diminish>
-            <PositionIndicator />
-            <StyledText size={Size.SM} weight={Weight.None} color="#999999">
-              previously @{' '}
-              <HighlightedText onMouseOver={() => onHoverDetail(Detail.AS)} onMouseLeave={() => onResetDetail()}>
-                Asurion
-              </HighlightedText>{' '}
-              building enterprise applications for AT&T, Verzion, and Google.{' '}
-            </StyledText>
-          </RowBlock>
-          <RowBlock $diminish>
-            <PositionIndicator />
-            <StyledText size={Size.SM} weight={Weight.None} color="#999999">
-              previously @{' '}
-              <HighlightedText onMouseOver={() => onHoverDetail(Detail.BUILT)} onMouseLeave={() => onResetDetail()}>
-                Built
-              </HighlightedText>{' '}
-              developing the next generation real-estate and construction finance management platform{' '}
-            </StyledText>
-          </RowBlock>
-          <RowBlock>
-            <PositionIndicator active />
-            <StyledText size={Size.SM} weight={Weight.None}>
-              currently @{' '}
-              <HighlightedText onMouseOver={() => onHoverDetail(Detail.ALKAMI)} onMouseLeave={() => onResetDetail()}>
-                Alkami
-              </HighlightedText>{' '}
-              building transformational digital banking platforms and services for financial institutions.
-            </StyledText>
-          </RowBlock>
+          <StyledText size={Size.SM} weight={Weight.None}>
+            previously @{' '}
+            <HighlightedText onMouseOver={() => onHoverDetail(Detail.AS)} onMouseLeave={() => onResetDetail()}>
+              Asurion
+            </HighlightedText>{' '}
+            building enterprise applications for AT&T, Verzion, and Google.{' '}
+          </StyledText>
+          <StyledText size={Size.SM} weight={Weight.None}>
+            currently @{' '}
+            <HighlightedText onMouseOver={() => onHoverDetail(Detail.BUILT)} onMouseLeave={() => onResetDetail()}>
+              Built
+            </HighlightedText>{' '}
+            developing the next generation real-estate and construction finance management platform{' '}
+          </StyledText>
         </InnerBlock>
         <RowBlock style={{ height: 42 }}>
           <StyledText size={Size.SM} weight={Weight.None} style={{ marginRight: 32 }}>
@@ -211,7 +193,7 @@ export const HomePage = () => {
                     <InnerBlock style={{ gap: 8 }}>
                       <StyledText>Built</StyledText>
                       <StyledText size={Size.SM} style={{ color: '#008578' }}>
-                        may 2025 - nov 2025
+                        may 2025 - present
                       </StyledText>
                     </InnerBlock>
                     <StyledText size={Size.SM}>
@@ -219,54 +201,6 @@ export const HomePage = () => {
                       product
                     </StyledText>
                     <StyledText size={Size.SM}>faciliating strong, technical culture and mentoring junior engineers</StyledText>
-                  </InnerBlock>
-                </InnerBlock>
-              </AnimatedBlurBox>
-            )}
-            {detailToShow && detailToShow === Detail.ALKAMI && (
-              <AnimatedBlurBox>
-                <Ball
-                  layoutId="b1"
-                  initial={{ borderRadius: '50%', right: -24, top: 12 }}
-                  animate={{ right: 16, transition: { duration: 0.5, type: 'spring' } }}
-                  exit={{ right: -24 }}
-                />
-                <InnerBlock style={{ flexDirection: 'row', gap: 16 }}>
-                  <InnerBlock style={{ flexDirection: 'column', gap: 8, height: '100%', alignSelf: 'start' }}>
-                    <div
-                      style={{
-                        width: 48,
-                        height: 48,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        borderRadius: `50%`,
-                        backgroundColor: 'white',
-                      }}
-                    >
-                      <AlkamiLogo width={48} height={28} />
-                    </div>
-                    <ReactLogo width={48} height={48} />
-                    <TSLogo width={48} height={48} />
-                    <PGLogo width={48} height={48} style={{ backgroundColor: 'black', borderRadius: '50%' }} />
-                  </InnerBlock>
-                  <InnerBlock style={{ flexDirection: 'column', maxWidth: 400, gap: 24 }}>
-                    <InnerBlock style={{ gap: 8 }}>
-                      <StyledText>Alkami Technology</StyledText>
-                      <StyledText size={Size.SM} style={{ color: '#008578' }}>
-                        dec 2025 - present · senior software engineer
-                      </StyledText>
-                    </InnerBlock>
-                    <StyledText size={Size.SM}>
-                      building the LOS (loan origination service) — a full-stack platform powering loan workflows for financial
-                      institutions
-                    </StyledText>
-                    <StyledText size={Size.SM}>
-                      React / Relay / TypeScript / GraphQL on the frontend; NestJS / Postgres / Kafka / K8s on the backend
-                    </StyledText>
-                    <StyledText size={Size.SM}>
-                      shipping features end-to-end across distributed services in a cloud-native environment
-                    </StyledText>
                   </InnerBlock>
                 </InnerBlock>
               </AnimatedBlurBox>

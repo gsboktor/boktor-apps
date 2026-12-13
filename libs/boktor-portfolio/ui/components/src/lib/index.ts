@@ -1,4 +1,3 @@
-export { ReactComponent as AlkamiLogo } from './assets/alkami.svg';
 export { ReactComponent as AsurionLogo } from './assets/asurion.svg';
 export { ReactComponent as AWSLogo } from './assets/aws.svg';
 export { default as BuiltLogo } from './assets/built.png';
