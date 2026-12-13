@@ -2,7 +2,7 @@ import * as acm from 'aws-cdk-lib/aws-certificatemanager';
 import { WithCertificateParams } from '../types';
 import { Context } from '../types/environment';
 
-export function withCertificate(this: Context, { hostedZone, then }: WithCertificateParams) {
+export function withCertificate(this: Context, { hostedZone }: WithCertificateParams) {
   const fullDomainName = this.config.subDomain ? `${this.config.subDomain}.${this.config.domainName}` : this.config.domainName;
 
   const certificate = new acm.Certificate(this.ctx, 'Certificate', {
@@ -11,5 +11,5 @@ export function withCertificate(this: Context, { hostedZone, then }: WithCertifi
     subjectAlternativeNames: [`*.${fullDomainName}`],
   });
 
-  then?.({ out: certificate });
+  return certificate;
 }

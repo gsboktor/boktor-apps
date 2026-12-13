@@ -24,23 +24,24 @@ const C_DEFAULTS: (PASS_MIN: number) => Partial<cdk.aws_cognito.UserPoolProps> =
   },
 });
 
-export function withCognito(this: Context, { then, userPoolName, passwordLength, plugins }: WithCognitoParams) {
-  let userPool: aws_cognito.UserPool | undefined = undefined;
-  let userPoolClient: aws_cognito.UserPoolClient | undefined = undefined;
-
+export function withCognito(this: Context, { userPoolName, passwordLength, plugins }: WithCognitoParams) {
   const attachedProviders: aws_cognito.UserPoolIdentityProvider[] = [];
   const supportedIdps: aws_cognito.UserPoolClientIdentityProvider[] = [];
 
-  userPool = new aws_cognito.UserPool(this.ctx, `${this.config.domainName}-cognito-userpool-resource-${this.config.environment}`, {
-    userPoolName: userPoolName,
-    selfSignUpEnabled: true,
-    accountRecovery: aws_cognito.AccountRecovery.EMAIL_ONLY,
-    removalPolicy: cdk.RemovalPolicy.DESTROY,
-    userVerification: {
-      emailStyle: aws_cognito.VerificationEmailStyle.CODE,
+  const userPool = new aws_cognito.UserPool(
+    this.ctx,
+    `${this.config.domainName}-cognito-userpool-resource-${this.config.environment}`,
+    {
+      userPoolName: userPoolName,
+      selfSignUpEnabled: true,
+      accountRecovery: aws_cognito.AccountRecovery.EMAIL_ONLY,
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+      userVerification: {
+        emailStyle: aws_cognito.VerificationEmailStyle.CODE,
+      },
+      ...C_DEFAULTS(passwordLength),
     },
-    ...C_DEFAULTS(passwordLength),
-  });
+  );
 
   if (plugins && plugins.identityProviders) {
     for (const [providerType, providerConfig] of Object.entries(plugins.identityProviders)) {
@@ -73,7 +74,7 @@ export function withCognito(this: Context, { then, userPoolName, passwordLength,
     }
   }
 
-  userPoolClient = new aws_cognito.UserPoolClient(
+  const userPoolClient = new aws_cognito.UserPoolClient(
     this.ctx,
     `${this.config.domainName}-cognito-userpool-client-resource-${this.config.environment}`,
     {
@@ -106,5 +107,5 @@ export function withCognito(this: Context, { then, userPoolName, passwordLength,
     });
   }
 
-  then?.({ out: [userPool, userPoolClient] });
+  return { userPool, userPoolClient };
 }

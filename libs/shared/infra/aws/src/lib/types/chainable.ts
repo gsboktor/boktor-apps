@@ -9,22 +9,13 @@ import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3Deploy from 'aws-cdk-lib/aws-s3-deployment';
 export * as cognito from 'aws-cdk-lib/aws-cognito';
 
-type ChainCallback<TOutput> = ({ out }: { out: TOutput }) => void;
-
-export interface ChainableBaseParams<TOutput extends Construct | Construct[]> {
-  then?: ChainCallback<TOutput>;
-}
-
 /**
  * @description
  * Construct specific plugins
  *
  * @example
- * withCloudfront<s3.Bucket>({
+ * const distro = withCloudFront({
  *   source: someBucket,
- *   then: ({out: distro}) => {
- *      // Manage or use distro resource
- *   },
  *   plugins: [
  *     {
  *       authorizer: getLambdaAuthorizer()
@@ -47,44 +38,41 @@ export interface CognitoPlugins {
 
 /**
  * @description
- * Construct chainable config types
+ * Construct chainable params
  */
 
-interface WithCloudFrontConfig<TOrigin extends Construct> {
+export interface WithCloudFrontParams<TOrigin extends Construct> {
   source: TOrigin;
-  certificateArn?: string;
+  certificate?: acm.ICertificate;
   plugins?: [CloudFrontPlugins];
 }
 
-interface WithBucketDeploymentConfig {
+export interface WithBucketDeploymentParams {
   assetPath: string;
   bucket: s3.Bucket;
   distribution: cf.Distribution;
   limit?: number;
 }
 
-interface WithCertificateConfig {
+export interface WithCertificateParams {
   hostedZone: route53.IHostedZone;
 }
 
-interface WithRoute53Config {
+export interface WithRoute53Params {
   distribution: cf.Distribution;
   hostedZone: route53.IHostedZone;
 }
 
-interface WithCognitoConfig {
+export interface WithCognitoParams {
   userPoolName: string;
   passwordLength: number;
   plugins?: CognitoPlugins;
 }
 
-export type WithS3Params = ChainableBaseParams<s3.Bucket>;
-export type WithCloudFrontParams<TOrigin extends Construct> = ChainableBaseParams<cf.Distribution> & WithCloudFrontConfig<TOrigin>;
-export type WithBucketDeploymentParams = ChainableBaseParams<s3Deploy.BucketDeployment> & WithBucketDeploymentConfig;
-export type WithCertificateParams = ChainableBaseParams<acm.Certificate> & WithCertificateConfig;
-export type WithHostedZoneParams = ChainableBaseParams<route53.IHostedZone>;
-export type WithRoute53Params = ChainableBaseParams<route53.ARecord> & WithRoute53Config;
-export type WithCognitoParams = ChainableBaseParams<[aws_cognito.UserPool, aws_cognito.UserPoolClient]> & WithCognitoConfig;
+export type CognitoResources = {
+  userPool: aws_cognito.UserPool;
+  userPoolClient: aws_cognito.UserPoolClient;
+};
 
 export type OutputsParams = {
   key: string;
@@ -93,36 +81,21 @@ export type OutputsParams = {
 };
 
 /**
- * Base interface for chainable infrastructure parameters
- * @template TOutput - The CDK Construct type that will be output by the chain
- * @template TOrigin - Cloudfront-specific origin resource type annoation. Extends CDK Construct types
- * @property `then` - Optional callback function that receives the output resource
+ * Infrastructure helpers bound to a stack and its environment config.
+ * Each helper creates its resource in the stack and returns it.
  * @example
- * // Basic usage with S3 bucket output
- * withS3({
- *   then: ({ out: myBucket }) => {
- *     // Use the bucket resource
- *   }
- * });
- *
- * @example
- * // Basic usage with Cloudfront and origin annotation
- * withCloudfront<s3.Bucket>({
- *   source: myBucket,
- *   then: ({out: distro}) => {
- *     // Manage or use distro resource
- *   }
- * });
+ * const { withS3, withCloudFront } = Chainable(this, config);
+ * const bucket = withS3();
+ * const distro = withCloudFront({ source: bucket });
  */
 
 export type ChainableConstructs = {
-  withS3: (params?: WithS3Params) => void;
-  withCloudFront: <TOrigin extends Construct>(params: WithCloudFrontParams<TOrigin>) => void;
-  withBucketDeployment: (params: WithBucketDeploymentParams) => void;
-  withHostedZone: (params?: WithHostedZoneParams) => void;
-  withRoute53: (params: WithRoute53Params) => void;
-  withCertificate: (params: WithCertificateParams) => void;
-  withGroup?: (params: ChainableBaseParams<Construct[]>) => void;
-  withCognito?: (params: WithCognitoParams) => void;
+  withS3: () => s3.Bucket;
+  withCloudFront: <TOrigin extends Construct>(params: WithCloudFrontParams<TOrigin>) => cf.Distribution;
+  withBucketDeployment: (params: WithBucketDeploymentParams) => s3Deploy.BucketDeployment;
+  withHostedZone: () => route53.IHostedZone;
+  withRoute53: (params: WithRoute53Params) => route53.ARecord;
+  withCertificate: (params: WithCertificateParams) => acm.Certificate;
+  withCognito: (params: WithCognitoParams) => CognitoResources;
   outputs: (params: OutputsParams) => void;
 };
