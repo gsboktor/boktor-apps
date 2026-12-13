@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 export const InnerBlock = styled.div`
   display: inherit;
@@ -6,10 +6,15 @@ export const InnerBlock = styled.div`
   gap: 30px;
 `;
 
-export const RowBlock = styled.div`
+export const RowBlock = styled.div<{ $diminish?: boolean }>`
   position: relative;
   display: inherit;
   flex-direction: row;
   align-items: center;
   gap: 12px;
+  ${(props) =>
+    !!props.$diminish &&
+    css`
+      opacity: 0.85;
+    `}
 `;

@@ -5,6 +5,7 @@ export enum Detail {
   FS = 'fullstack',
   AS = 'asurion',
   BUILT = 'built',
+  ALKAMI = 'alkami',
 }
 
 export type PersonalDetailsContextType = {
