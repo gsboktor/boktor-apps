@@ -1,9 +1,8 @@
 import * as cdk from 'aws-cdk-lib';
 import * as s3 from 'aws-cdk-lib/aws-s3';
-import { WithS3Params } from '../types/chainable';
 import { Context } from '../types/environment';
 
-export function withS3(this: Context, { then }: WithS3Params = {}) {
+export function withS3(this: Context) {
   const bucket = new s3.Bucket(this.ctx, `${this.config.domainName}-web-bucket-resource-${this.config.environment}`, {
     bucketName: `${this.config.domainName}-web-static-${this.config.environment}`,
     removalPolicy: cdk.RemovalPolicy.DESTROY,
@@ -20,5 +19,5 @@ export function withS3(this: Context, { then }: WithS3Params = {}) {
     enforceSSL: true,
   });
 
-  then?.({ out: bucket });
+  return bucket;
 }

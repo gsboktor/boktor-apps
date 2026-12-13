@@ -22,55 +22,37 @@ export class BoktorPortfolioStack extends cdk.Stack {
       },
     );
 
-    withS3({
-      then: ({ out: bucket }) => {
-        withHostedZone({
-          then: ({ out: hostedZone }) => {
-            withCertificate({
-              hostedZone,
-              then: ({ out: certificate }) => {
-                withCloudFront<s3.Bucket>({
-                  source: bucket,
-                  certificateArn: certificate.certificateArn,
-                  then: ({ out: distro }) => {
-                    withRoute53({
-                      distribution: distro,
-                      hostedZone,
-                      then({ out }) {
-                        outputs({ key: 'ARecord', value: out.domainName, description: 'domain name' });
-                      },
-                    });
-                    withBucketDeployment({
-                      bucket: bucket,
-                      distribution: distro,
-                      assetPath: '../../dist/packages/boktor-portfolio',
-                      then: () => {
-                        outputs({
-                          key: 'Distribution',
-                          value: distro.domainName,
-                          description: 'Domain of website',
-                        });
-                        outputs({
-                          key: 'BucketDomainName',
-                          value: bucket.bucketDomainName,
-                          description: 'Domain of bucket',
-                        });
-                        outputs({
-                          key: 'CustomDomain',
-                          value: props.environmentConfig.subDomain
-                            ? `${props.environmentConfig.subDomain}.${props.environmentConfig.domainName}`
-                            : props.environmentConfig.domainName,
-                          description: 'Custom domain for the website',
-                        });
-                      },
-                    });
-                  },
-                });
-              },
-            });
-          },
-        });
-      },
+    const bucket = withS3();
+    const hostedZone = withHostedZone();
+    const certificate = withCertificate({ hostedZone });
+    const distro = withCloudFront<s3.Bucket>({ source: bucket, certificate });
+
+    const aRecord = withRoute53({ distribution: distro, hostedZone });
+
+    withBucketDeployment({
+      bucket: bucket,
+      distribution: distro,
+      assetPath: '../../dist/packages/boktor-portfolio',
+    });
+
+    outputs({ key: 'ARecord', value: aRecord.domainName, description: 'domain name' });
+
+    outputs({
+      key: 'Distribution',
+      value: distro.domainName,
+      description: 'Domain of website',
+    });
+    outputs({
+      key: 'BucketDomainName',
+      value: bucket.bucketDomainName,
+      description: 'Domain of bucket',
+    });
+    outputs({
+      key: 'CustomDomain',
+      value: props.environmentConfig.subDomain
+        ? `${props.environmentConfig.subDomain}.${props.environmentConfig.domainName}`
+        : props.environmentConfig.domainName,
+      description: 'Custom domain for the website',
     });
   }
 }

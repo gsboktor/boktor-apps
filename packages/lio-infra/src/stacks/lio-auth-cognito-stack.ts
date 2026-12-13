@@ -19,24 +19,9 @@ export class LioAuthCognitoStack extends cdk.Stack {
       Env: props.environmentConfig.environment,
     });
 
-    withCognito({
+    const { userPool, userPoolClient } = withCognito({
       userPoolName: 'lio-users',
       passwordLength: 6,
-      then: ({ out: [userPool, userPoolClient] }) => {
-        outputs({ key: 'UserPool ARN', value: userPool.userPoolArn, description: 'user pool ARN' });
-        outputs({ key: 'UserPool URL', value: userPool.userPoolProviderUrl, description: 'user pool URL' });
-        outputs({
-          key: 'UserPool Providers',
-          value: JSON.stringify(
-            (() => {
-              return userPool.identityProviders.map((idp) => idp.providerName);
-            })(),
-          ),
-          description: 'user pool Providers',
-        });
-        outputs({ key: 'UserPool Client ID', value: userPoolClient.userPoolClientId, description: 'user pool client ID' });
-        outputs({ key: 'UserPool Client Name', value: userPoolClient.userPoolClientName, description: 'user pool client NAME' });
-      },
       plugins: {
         identityProviders: {
           [IdentityPoolProviderType.GOOGLE]: {
@@ -46,5 +31,15 @@ export class LioAuthCognitoStack extends cdk.Stack {
         },
       },
     });
+
+    outputs({ key: 'UserPool ARN', value: userPool.userPoolArn, description: 'user pool ARN' });
+    outputs({ key: 'UserPool URL', value: userPool.userPoolProviderUrl, description: 'user pool URL' });
+    outputs({
+      key: 'UserPool Providers',
+      value: JSON.stringify(userPool.identityProviders.map((idp) => idp.providerName)),
+      description: 'user pool Providers',
+    });
+    outputs({ key: 'UserPool Client ID', value: userPoolClient.userPoolClientId, description: 'user pool client ID' });
+    outputs({ key: 'UserPool Client Name', value: userPoolClient.userPoolClientName, description: 'user pool client NAME' });
   }
 }

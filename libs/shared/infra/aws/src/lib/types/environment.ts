@@ -13,5 +13,4 @@ export interface EnvironmentConfig {
 export type Context = {
   ctx: Construct;
   config: EnvironmentConfig;
-  resources: Record<string, Construct>;
 };

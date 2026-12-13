@@ -1,8 +1,7 @@
 import * as route53 from 'aws-cdk-lib/aws-route53';
-import { WithHostedZoneParams } from '../types';
 import { Context } from '../types/environment';
 
-export function withHostedZone(this: Context, { then }: WithHostedZoneParams = {}) {
+export function withHostedZone(this: Context) {
   let hostedZone: route53.IHostedZone;
 
   if (this.config.hostedZoneId) {
@@ -16,5 +15,5 @@ export function withHostedZone(this: Context, { then }: WithHostedZoneParams = {
     });
   }
 
-  then?.({ out: hostedZone });
+  return hostedZone;
 }
