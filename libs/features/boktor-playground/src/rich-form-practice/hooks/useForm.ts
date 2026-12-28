@@ -5,7 +5,7 @@ import { FormSchema } from '../schema';
 export const useForm = <T extends Record<string, unknown>>(fields: T, onSuccess: () => void, onFailure: () => void) => {
   const [fieldValues, setFieldValues] = useState<T>(() => {
     return Object.entries(fields).reduce((acc, [k, v]) => {
-      let sItem = sessionStorage.getItem(k);
+      const sItem = sessionStorage.getItem(k);
       if (sItem) {
         return { ...acc, [k]: sItem };
       }
@@ -36,7 +36,7 @@ export const useForm = <T extends Record<string, unknown>>(fields: T, onSuccess:
       FormSchema.parse(fieldValues);
       onSuccess?.();
     } catch (e) {
-      let schemaErrors = e as ZodError;
+      const schemaErrors = e as ZodError;
       if (schemaErrors.errors?.length > 0) {
         schemaErrors.errors.map((err) => {
           setFieldErrors((errors) => ({ ...errors, [err.path[0]]: err.message }));

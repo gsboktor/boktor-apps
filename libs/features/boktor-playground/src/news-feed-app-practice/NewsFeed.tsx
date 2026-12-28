@@ -28,7 +28,7 @@ export const NewsFeed = () => {
         onClick={async () => {
           if (!loading) {
             setLoading(true);
-            let data = await myCallback();
+            const data = await myCallback();
             console.log(data);
             setLoading(false);
           } else {

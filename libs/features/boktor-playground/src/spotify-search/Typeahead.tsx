@@ -147,7 +147,7 @@ export const Typeahead = ({ token }: { token?: string }) => {
     (entries: IntersectionObserverEntry[]) => {
       if (entries[0].isIntersecting) {
         setPage(page + 1);
-        searchFn(inputRef.current?.value!);
+        if (inputRef.current) searchFn(inputRef.current.value);
       }
     },
     [page],
@@ -180,12 +180,12 @@ export const Typeahead = ({ token }: { token?: string }) => {
 
   const getHighlightedString = useCallback((str: string) => {
     if (inputRef.current && str.includes(inputRef.current.value)) {
-      let firstIdx = str.indexOf(inputRef.current.value[0]);
-      let lastIdx = str.indexOf(inputRef.current.value[inputRef.current.value.length - 1]);
+      const firstIdx = str.indexOf(inputRef.current.value[0]);
+      const lastIdx = str.indexOf(inputRef.current.value[inputRef.current.value.length - 1]);
 
-      let segment1 = str.slice(0, firstIdx);
-      let highlightedSegment = str.slice(firstIdx, lastIdx + 1);
-      let segment2 = str.slice(lastIdx + 1, str.length);
+      const segment1 = str.slice(0, firstIdx);
+      const highlightedSegment = str.slice(firstIdx, lastIdx + 1);
+      const segment2 = str.slice(lastIdx + 1, str.length);
 
       return (
         <>

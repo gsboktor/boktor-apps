@@ -5,8 +5,8 @@ import { queryStringAtom } from './queryStringAtom';
 import { searchCacheAtom } from './searchCacheAtom';
 
 export const newsFeedAtom = atom<Promise<NewsArticle[] | undefined>>(async (get) => {
-  let q = get(queryStringAtom);
-  let cache = get(searchCacheAtom);
+  const q = get(queryStringAtom);
+  const cache = get(searchCacheAtom);
 
   if (q && cache[q]) {
     console.log(q, cache[q]);
@@ -14,7 +14,7 @@ export const newsFeedAtom = atom<Promise<NewsArticle[] | undefined>>(async (get)
   }
 
   if (q) {
-    let data = await newsService.getNews(q ?? '');
+    const data = await newsService.getNews(q ?? '');
     store.set(searchCacheAtom, { ...cache, [q]: data });
   }
 });

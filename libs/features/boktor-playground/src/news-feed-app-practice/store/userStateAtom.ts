@@ -14,9 +14,9 @@ const phoneNumberAtom = atomWithStorage('bok-phone-number', '', storage<string>(
 
 export const userInfoAtomSelector = atom<UserInfo, [Partial<UserInfo>], void>(
   (get) => {
-    let name = get(nameAtom);
-    let email = get(emailAtom);
-    let phoneNumber = get(phoneNumberAtom);
+    const name = get(nameAtom);
+    const email = get(emailAtom);
+    const phoneNumber = get(phoneNumberAtom);
 
     return { name, email, phoneNumber } as UserInfo;
   },

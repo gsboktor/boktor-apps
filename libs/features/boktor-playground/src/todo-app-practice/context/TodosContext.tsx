@@ -42,8 +42,8 @@ export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
 
   const addTodo = useCallback(
     (todo: CreateTodoPayload) => {
-      let created_at = format(Date.now(), 'PPpp');
-      let payload = {
+      const created_at = format(Date.now(), 'PPpp');
+      const payload = {
         id: uuidv4(),
         created_at: created_at,
         updated_at: created_at,
@@ -66,13 +66,13 @@ export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
 
   const updateTodo = useCallback(
     (updatedTodo: UpdateTodoPayload) => {
-      let updated_at = format(Date.now(), 'PPpp');
-      let idx = todos.findIndex((todo) => todo.id === updatedTodo.id);
+      const updated_at = format(Date.now(), 'PPpp');
+      const idx = todos.findIndex((todo) => todo.id === updatedTodo.id);
 
       todos[idx] = { ...todos[idx], ...updatedTodo, updated_at: updated_at };
 
-      let currTodos = JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
-      let sessionIdx = currTodos.findIndex((todo) => todo.id === updatedTodo.id);
+      const currTodos = JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
+      const sessionIdx = currTodos.findIndex((todo) => todo.id === updatedTodo.id);
 
       currTodos[sessionIdx] = { ...todos[idx], ...updatedTodo, updated_at: updated_at };
 
@@ -84,14 +84,14 @@ export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
 
   const deleteTodo = useCallback(
     (deleteTodo: DeleteTodoPayload) => {
-      let cachedTodos = JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
-      let removeIdx = cachedTodos.findIndex((todo) => todo.id === deleteTodo.id);
+      const cachedTodos = JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
+      const removeIdx = cachedTodos.findIndex((todo) => todo.id === deleteTodo.id);
 
       cachedTodos.splice(removeIdx, 1);
       sessionStorage.setItem('todos', JSON.stringify(cachedTodos));
 
-      let newTodos = [...todos];
-      let newTodosRemoveIdx = newTodos.findIndex((todo) => todo.id === deleteTodo.id);
+      const newTodos = [...todos];
+      const newTodosRemoveIdx = newTodos.findIndex((todo) => todo.id === deleteTodo.id);
       newTodos.splice(newTodosRemoveIdx, 1);
 
       setTodos([...newTodos]);

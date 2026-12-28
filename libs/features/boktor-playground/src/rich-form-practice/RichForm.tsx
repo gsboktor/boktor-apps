@@ -12,13 +12,13 @@ export type MyForm = {
 
 export const RichForm = ({ values }: { values: MyForm }) => {
   const [success, setSuccess] = useState<boolean>(false);
-  const useSetUserState = useSetAtom(userInfoAtomSelector);
+  const setUserState = useSetAtom(userInfoAtomSelector);
 
   const { onChange, onSubmit, fieldErrors, fieldValues } = useForm<MyForm>(
     values,
     () => {
       setSuccess(true);
-      useSetUserState({ ...fieldValues });
+      setUserState({ ...fieldValues });
     },
     () => {
       setSuccess(false);

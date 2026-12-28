@@ -42,28 +42,24 @@ export class HttpService {
   }
 
   async get<T, K>(req: T): Promise<HttpClientResponse<K>> {
-    try {
-      const res = await fetch(this.baseUrl + req + `&apiKey=${this.apiKey}`, {
-        method: 'GET',
-      });
+    const res = await fetch(this.baseUrl + req + `&apiKey=${this.apiKey}`, {
+      method: 'GET',
+    });
 
-      const data = await res.json();
+    const data = await res.json();
 
-      if (data?.status === 'ok') {
-        return {
-          status: 200,
-          error: null,
-          data: data,
-        };
-      } else {
-        return {
-          status: data.status,
-          error: new Error(),
-          data: null,
-        };
-      }
-    } catch (e) {
-      throw e;
+    if (data?.status === 'ok') {
+      return {
+        status: 200,
+        error: null,
+        data: data,
+      };
+    } else {
+      return {
+        status: data.status,
+        error: new Error(),
+        data: null,
+      };
     }
   }
 }
@@ -75,7 +71,7 @@ export class NewsService {
 
   async getNews(queryString: string): Promise<NewsArticle[]> {
     console.log('Im here');
-    let data = await this.httpService.get<string, NewsResponse>(queryString);
+    const data = await this.httpService.get<string, NewsResponse>(queryString);
 
     console.log(data);
     return data.data?.articles ?? [];
