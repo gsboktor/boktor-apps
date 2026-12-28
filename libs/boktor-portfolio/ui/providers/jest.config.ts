@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/boktor-portfolio/ui/providers',
   preset: '../../../../jest.preset.js',
   transform: {

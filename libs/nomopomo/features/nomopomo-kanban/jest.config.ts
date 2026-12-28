@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/nomopomo/features/nomopomo-kanban',
   preset: '../../../../jest.preset.js',
   transform: {

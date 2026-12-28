@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/shared/ui/dropdowns',
   preset: '../../../../jest.preset.js',
   transform: {

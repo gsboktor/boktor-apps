@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs-shared-types-curry',
   preset: '../../../../jest.preset.js',
   testEnvironment: 'node',

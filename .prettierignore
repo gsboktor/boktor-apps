@@ -4,3 +4,4 @@
 /.nx/cache
 /.nx/workspace-data
 /.github
+.nx/self-healing

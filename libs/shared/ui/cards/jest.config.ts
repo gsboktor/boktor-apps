@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/shared/ui/cards',
   preset: '../../../../jest.preset.js',
   transform: {

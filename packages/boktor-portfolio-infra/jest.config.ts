@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'boktor-portfolio-infra',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

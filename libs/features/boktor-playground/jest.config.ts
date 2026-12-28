@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/features/boktor-playground',
   preset: '../../../jest.preset.js',
   transform: {

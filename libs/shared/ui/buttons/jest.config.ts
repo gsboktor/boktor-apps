@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/shared/ui/buttons',
   preset: '../../../../jest.preset.js',
   transform: {

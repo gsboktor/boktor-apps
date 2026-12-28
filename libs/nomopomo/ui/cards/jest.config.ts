@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/nomopomo/ui/cards',
   preset: '../../../../jest.preset.js',
   transform: {

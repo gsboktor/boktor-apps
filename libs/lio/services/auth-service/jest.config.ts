@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs-lio-services-auth-service',
   preset: '../../../../jest.preset.js',
   transform: {
