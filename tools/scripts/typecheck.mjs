@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 // Type-checks every app and lib with TypeScript 7, installed as `typescript-7` next to
-// TypeScript 5.9. Nx, ts-jest and typescript-eslint still need the 5.x `typescript` package,
+// TypeScript 6. Nx, ts-jest and typescript-eslint still need the 6.x `typescript` package,
 // so TS 7 is only used here, as a checker.
 //
 // Spec configs are skipped: they use moduleResolution node10 for ts-jest, which TS 7 removed.
-// `--rootDir` is set to the workspace root because TS 7 defaults it to each project's folder,
-// and files pulled in through tsconfig.base.json path aliases would then be "outside rootDir".
 import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -29,7 +27,7 @@ function findConfigs(dir) {
 
 function check(config) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, [tsc, '--noEmit', '--rootDir', root, '-p', config], { cwd: root });
+    const child = spawn(process.execPath, [tsc, '--noEmit', '-p', config], { cwd: root });
     let output = '';
     child.stdout.on('data', (chunk) => (output += chunk));
     child.stderr.on('data', (chunk) => (output += chunk));

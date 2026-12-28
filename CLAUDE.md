@@ -52,6 +52,12 @@ silently skips itself when none exists, which is why the lint script runs `nx sh
 ## Type checking
 
 Run `bun run typecheck` to check every app and lib with TypeScript 7 (`tools/scripts/typecheck.mjs`). TS 7 is installed as
-`typescript-7` alongside TypeScript 5.9, because Nx, ts-jest and typescript-eslint don't support TS 7 yet; `tsc` and the `typescript`
-package are still 5.9. Spec configs aren't checked by TS 7, since they use `moduleResolution: node10` for ts-jest. Don't add `baseUrl`,
-alias paths without `./`, or `esModuleInterop: false` to tsconfigs: TS 7 rejects them.
+`typescript-7` alongside TypeScript 6, because Nx, ts-jest, ts-loader 9 and typescript-eslint don't support TS 7 yet; `tsc` and the
+`typescript` package are TypeScript 6.
+
+- `tsconfig.base.json` sets `rootDir` to the workspace root. TS 6+ defaults it to each project's folder, and the path aliases point at
+  other projects' source, which fails with TS6059.
+- Spec configs keep `moduleResolution: node10` for ts-jest, with `ignoreDeprecations: "6.0"`, so TS 7 doesn't check them.
+- `lio-desktop` and `lio-services` build with ts-loader in transpile-only mode, which strips `rootDir`; their `tsconfig.app.json` has
+  no `outDir`, because with one TS 6 fails those builds (TS5011/TS6059).
+- Don't add `baseUrl`, alias paths without `./`, or `esModuleInterop: false` to tsconfigs: TS 7 rejects them.

@@ -8,6 +8,7 @@
     "inlineSources": true,
     "noImplicitAny": true,
     "resolveJsonModule": true,
+    "rootDir": ".",
     "strict": false,
     "noUncheckedSideEffectImports": false,
     "paths": {
