@@ -217,7 +217,7 @@
           "error",
           {
             "enforceBuildableLibDependency": true,
-            "allow": ["^.*/eslint(\\.base)?\\.config\\.[cm]?js$"],
+            "allow": ["^.*/eslint(\\.base)?\\.config\\.[cm]?js$", "^.*/tools/webpack/.*$"],
             "depConstraints": [
               {
                 "sourceTag": "scope:client",
