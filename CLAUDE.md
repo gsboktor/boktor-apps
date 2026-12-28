@@ -41,3 +41,10 @@ The five default triage labels, applied as Linear issue labels in the BOK team. 
 ### Domain docs
 
 Multi-context: one glossary and set of ADRs per product, plus repo-wide ADRs at the root. See `docs/agents/domain.md`.
+
+## Linting
+
+Linting uses oxlint with a single root `.oxlintrc.json` (there is no ESLint). Run `bun run lint` (or `bun run lint:fix`); the husky
+pre-commit hook runs the same command and blocks commits on errors. Nx module boundaries and `depConstraints` are enforced by
+`@nx/enforce-module-boundaries`, loaded from `@nx/eslint-plugin` as an oxlint JS plugin. That rule reads Nx's cached project graph and
+silently skips itself when none exists, which is why the lint script runs `nx show projects` first.

@@ -76,7 +76,7 @@
       "application": {
         "babel": true,
         "style": "styled-components",
-        "linter": "eslint",
+        "linter": "none",
         "bundler": "webpack",
         "e2e": "playwright"
       },
@@ -85,7 +85,7 @@
       },
       "library": {
         "style": "styled-components",
-        "linter": "eslint",
+        "linter": "none",
         "unitTestRunner": "jest"
       }
     },

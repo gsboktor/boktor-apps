@@ -51,9 +51,6 @@
         "sourcePath": "dist/apps",
         "outputPath": "dist/executables"
       }
-    },
-    "lint": {
-      "command": "eslint packages/lio-desktop/**/*.ts"
     }
   }
 }
