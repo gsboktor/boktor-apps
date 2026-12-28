@@ -48,3 +48,10 @@ Linting uses oxlint with a single root `.oxlintrc.json` (there is no ESLint). Ru
 pre-commit hook runs the same command and blocks commits on errors. Nx module boundaries and `depConstraints` are enforced by
 `@nx/enforce-module-boundaries`, loaded from `@nx/eslint-plugin` as an oxlint JS plugin. That rule reads Nx's cached project graph and
 silently skips itself when none exists, which is why the lint script runs `nx show projects` first.
+
+## Type checking
+
+Run `bun run typecheck` to check every app and lib with TypeScript 7 (`tools/scripts/typecheck.mjs`). TS 7 is installed as
+`typescript-7` alongside TypeScript 5.9, because Nx, ts-jest and typescript-eslint don't support TS 7 yet; `tsc` and the `typescript`
+package are still 5.9. Spec configs aren't checked by TS 7, since they use `moduleResolution: node10` for ts-jest. Don't add `baseUrl`,
+alias paths without `./`, or `esModuleInterop: false` to tsconfigs: TS 7 rejects them.

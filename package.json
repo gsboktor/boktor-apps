@@ -69,6 +69,7 @@
     "ts-jest": "29.4.9",
     "ts-node": "^10.9.2",
     "typescript": "5.9.3",
+    "typescript-7": "npm:typescript@7.1.2",
     "vite": "7.3.8",
     "vitest": "4.1.9",
     "webpack-cli": "^5.1.4",
@@ -120,6 +121,7 @@
     "postinstall": "electron-builder install-app-deps",
     "lint": "nx show projects > /dev/null && oxlint",
     "lint:fix": "nx show projects > /dev/null && oxlint --fix",
+    "typecheck": "node tools/scripts/typecheck.mjs",
     "prepare": "husky"
   }
 }
