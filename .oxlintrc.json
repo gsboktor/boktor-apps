@@ -252,7 +252,15 @@
         "libs/boktor-portfolio/features/resume-page/**",
         "libs/boktor-portfolio/ui/components/**",
         "libs/boktor-portfolio/ui/providers/**",
-        "libs/features/boktor-playground/**",
+        "libs/boktor-playground/data-access/store/**",
+        "libs/boktor-playground/features/folder-structure/**",
+        "libs/boktor-playground/features/form/**",
+        "libs/boktor-playground/features/list-virtual/**",
+        "libs/boktor-playground/features/news-feed/**",
+        "libs/boktor-playground/features/object-lodash/**",
+        "libs/boktor-playground/features/rich-form/**",
+        "libs/boktor-playground/features/spotify-search/**",
+        "libs/boktor-playground/features/todo-app/**",
         "libs/lio/data-access/hooks/**",
         "libs/lio/data-access/store/**",
         "libs/lio/features/auth-page/**",
@@ -509,7 +517,7 @@
       }
     },
     {
-      "files": ["libs/features/boktor-playground/**"],
+      "files": ["libs/boktor-playground/**"],
       "rules": {
         "react/rules-of-hooks": "error",
         "react/exhaustive-deps": "warn"

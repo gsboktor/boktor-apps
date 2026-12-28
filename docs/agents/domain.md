@@ -28,7 +28,7 @@ This is a multi-context Nx monorepo:
     └── shared/             GLOSSARY.md + docs/adr/   (shared infra, UI, utils)
 ```
 
-The playground (`packages/boktor-playground*`, `libs/features/boktor-playground`) is practice code and has no context.
+The playground (`packages/boktor-playground*`, `libs/boktor-playground`) is practice code and has no context.
 
 ## Use the glossary's vocabulary
 

@@ -1,0 +1,9 @@
+{
+  "name": "libs/boktor-playground/features/object-lodash",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/boktor-playground/features/object-lodash/src",
+  "projectType": "library",
+  "tags": ["scope:client"],
+  "// targets": "to see all targets run: nx show project libs/boktor-playground/features/object-lodash --web",
+  "targets": {}
+}

@@ -1,4 +1,8 @@
-import { FolderBlobProvider, NewsFeed, SpotifySearch, TodoApp, VirtualList } from '@boktor-apps/features/boktor-playground';
+import { FolderBlobProvider } from '@boktor-apps/boktor-playground/features/folder-structure';
+import { NewsFeed } from '@boktor-apps/boktor-playground/features/news-feed';
+import { SpotifySearch } from '@boktor-apps/boktor-playground/features/spotify-search';
+import { TodoApp } from '@boktor-apps/boktor-playground/features/todo-app';
+import { VirtualList } from '@boktor-apps/boktor-playground/features/list-virtual';
 import styled from 'styled-components';
 const RootContainer = styled.div`
   position: absolute;
