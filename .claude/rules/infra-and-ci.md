@@ -9,12 +9,13 @@ paths:
 
 Ask before you change these files.
 
-- A push to `develop` or `main` deploys to AWS. Run `bunx nx synth <app>-infra` to check a change. Do not run `deploy` yourself.
+- A push to `develop` or `main` deploys to AWS, after all e2e tests pass. Run `bunx nx synth <app>-infra` to check a change. Do not run
+  `deploy` yourself.
 - Before and after a refactor, compare the synthesized templates in `cdk.out`. A changed logical ID or bucket name makes AWS replace
   the resource. The website buckets use `RemovalPolicy.DESTROY`, so their contents are deleted.
 - PRs target `develop`, but `defaultBase` in `nx.json` is `main`. In CI, set the base of `nx affected` to the target branch of the PR.
 - `github.base_ref` is empty when a push starts the workflow. For a push, use `github.ref`.
-- `boktor-apps-checks.yml` checks each PR. Branch protection needs only its last job, `pr-checks`. When you add a job, add it to the
-  `needs` and to the script of `pr-checks`.
+- `boktor-apps-checks.yml` checks each PR, and `boktor-apps-deploy.yml` calls it before a deploy. Branch protection needs only its last
+  job, `pr-checks`. When you add a job, add it to the `needs` and to the script of `pr-checks`.
 - This repository is public, so a PR can run any code in that workflow. Do not give it secrets or write permissions, and do not use
   `pull_request_target`. Pass values such as branch names to a `run:` script through `env:`.
