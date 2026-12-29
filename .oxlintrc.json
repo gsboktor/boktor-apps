@@ -749,7 +749,6 @@
 
     {
       "files": [
-        "libs/boktor-portfolio/ui/components/src/lib/Bullet.tsx",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
         "libs/nomopomo/data-access/store/src/lib/taskBoardDndHandlersAtom.ts",
         "libs/nomopomo/features/nomopomo-forms/src/lib/SideModalTicketForm/SideModalTicketForm.tsx",
