@@ -1,0 +1,53 @@
+name: boktor-apps-release
+
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  open-release-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Open a release PR from develop to main
+        shell: bash
+        run: |
+          skip() {
+            echo "Skipped: $1" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          }
+
+          open_release=$(gh pr list --base main --state open --limit 100 --json url,headRefName,isCrossRepository \
+            --jq '[.[] | select((.isCrossRepository | not) and (.headRefName | startswith("release/")))][0].url // empty')
+          if [ -n "$open_release" ]; then skip "$open_release is still open"; fi
+
+          develop_sha=$(gh api "repos/$GH_REPO/commits/develop" --jq .sha)
+          gh api "repos/$GH_REPO/compare/main...$develop_sha" > comparison.json
+          if [ "$(jq .ahead_by comparison.json)" -eq 0 ]; then skip "develop has no new commits"; fi
+
+          release_date=$(date -u +%F)
+          branch="release/$release_date-$GITHUB_RUN_NUMBER"
+          {
+            echo "Merge this PR with a merge commit. The merge deploys to production."
+            echo
+            echo "## Commits"
+            echo
+            jq -r '.commits[] | "- \(.sha[0:7]) \(.commit.message | split("\n")[0])"' comparison.json
+          } > body.md
+
+          gh api "repos/$GH_REPO/git/refs" -f "ref=refs/heads/$branch" -f "sha=$develop_sha" --silent
+          if ! gh pr create --base main --head "$branch" --title "Release $release_date" --body-file body.md | tee -a "$GITHUB_STEP_SUMMARY"; then
+            gh api --method DELETE "repos/$GH_REPO/git/refs/heads/$branch"
+            exit 1
+          fi
