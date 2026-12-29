@@ -778,7 +778,6 @@
         "libs/boktor-playground/features/rich-form/src/lib/hooks/useForm.ts",
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
         "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
-        "libs/boktor-portfolio/features/contact-page/src/lib/ContactPage.tsx",
         "libs/lio-services/data-access/lio-services-auth/src/lib/cognito.service.ts",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
         "libs/nomopomo/data-access/store/src/lib/createBoardFormAtom.ts",
@@ -795,8 +794,6 @@
         "libs/shared/ui/hooks/src/lib/useOutOfBounds.ts",
         "libs/shared/utils/curry/src/lib/toCurry.ts",
         "packages/boktor-playground/src/main.tsx",
-        "packages/boktor-portfolio/src/main.tsx",
-        "packages/boktor-portfolio/src/router/router.tsx",
         "packages/lio/src/main.tsx",
         "packages/nomopomo-infra/src/functions/auth-handler/index.ts",
         "packages/nomopomo/src/main.tsx"

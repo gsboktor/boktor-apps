@@ -41,6 +41,8 @@ const SensitiveContentContainer = styled(motion.div)<{ calcHeight?: number }>`
   }
 `;
 
+type SensitiveItem = { header: string; subHeader: string; key: number; toast: string; clipboard: string };
+
 export const ContactPage = () => {
   const [showItemsMap, setShowItemsMap] = useState<Set<string>>(new Set<string>());
   const containerRef = useRef<HTMLDivElement>(null);
@@ -48,7 +50,7 @@ export const ContactPage = () => {
 
   const [calcHeight, setCalcHeight] = useState<number>();
 
-  const contentMap = useMemo(() => {
+  const contentMap = useMemo<Record<string, SensitiveItem>>(() => {
     return {
       hover1: {
         header: 'gsboktor@gmail.com',
@@ -78,7 +80,7 @@ export const ContactPage = () => {
         toast: "Copied:  ' https://buymeacoffee.com/gsboktor '",
         clipboard: 'https://buymeacoffee.com/gsboktor',
       },
-    } as Record<string, { header: string; subHeader: string; key: number; toast: string; clipboard: string }>;
+    };
   }, []);
 
   const addItem = useCallback((id: string) => {
