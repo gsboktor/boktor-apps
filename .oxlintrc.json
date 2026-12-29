@@ -741,7 +741,7 @@
     },
 
     {
-      "files": ["libs/lio/features/auth-page/src/lib/AuthPage.tsx", "packages/boktor-playground/src/app/nx-welcome.tsx"],
+      "files": ["packages/boktor-playground/src/app/nx-welcome.tsx"],
       "rules": {
         "max-lines": "off"
       }
@@ -753,7 +753,6 @@
         "libs/boktor-portfolio/features/home-page/src/lib/HomePage.tsx",
         "libs/boktor-portfolio/features/resume-page/src/lib/ResumePage.tsx",
         "libs/boktor-portfolio/ui/components/src/lib/Bullet.tsx",
-        "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
         "libs/nomopomo/data-access/store/src/lib/taskBoardDndHandlersAtom.ts",
         "libs/nomopomo/features/nomopomo-forms/src/lib/SideModalTicketForm/SideModalTicketForm.tsx",
         "libs/nomopomo/features/nomopomo-kanban/src/lib/KanbanBoard.tsx",
@@ -779,7 +778,6 @@
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
         "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
         "libs/boktor-portfolio/features/contact-page/src/lib/ContactPage.tsx",
-        "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
         "libs/nomopomo/data-access/store/src/lib/createBoardFormAtom.ts",
         "libs/nomopomo/data-access/store/src/lib/createTaskFormAtom.ts",
         "libs/nomopomo/data-access/store/src/lib/kanbanAtom.ts",
