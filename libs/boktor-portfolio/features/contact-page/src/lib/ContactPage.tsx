@@ -1,8 +1,10 @@
 import { HoverCard, PageHeader } from '@boktor-apps/boktor-portfolio/ui/components';
 import { AnimatePresence, motion } from 'motion/react';
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { TimedSensitiveItem } from './components/TimedSensitiveItem';
+import { CONTACT_METHODS } from './contactMethods';
+import { useShownIds } from './hooks/useShownIds';
 
 const ContactPageContainer = styled.div`
   position: absolute;
@@ -41,67 +43,15 @@ const SensitiveContentContainer = styled(motion.div)<{ calcHeight?: number }>`
   }
 `;
 
-type SensitiveItem = { header: string; subHeader: string; key: number; toast: string; clipboard: string };
-
 export const ContactPage = () => {
-  const [showItemsMap, setShowItemsMap] = useState<Set<string>>(new Set<string>());
+  const { shownIds, showId, hideId } = useShownIds();
   const containerRef = useRef<HTMLDivElement>(null);
-  const timeWrapperRef = useRef<HTMLDivElement>(null);
 
   const [calcHeight, setCalcHeight] = useState<number>();
 
-  const contentMap = useMemo<Record<string, SensitiveItem>>(() => {
-    return {
-      hover1: {
-        header: 'gsboktor@gmail.com',
-        subHeader: 'send me an email',
-        key: 10,
-        toast: "Copied:  ' gsboktor@gmail.com '",
-        clipboard: 'gsboktor@gmail.com',
-      },
-      hover2: {
-        header: '615 • 243 • 3596',
-        subHeader: 'send me a voicemail',
-        key: 20,
-        toast: "Copied:  ' (615) 243 3596 '",
-        clipboard: '6152433596',
-      },
-      hover3: {
-        header: 'linkedin.com/george-boktor',
-        subHeader: 'send me a connection invite',
-        key: 30,
-        toast: "Copied:  ' https://linkedin.com/in/george-boktor '",
-        clipboard: 'https://linkedin.com/in/george-boktor/',
-      },
-      hover4: {
-        header: 'buymeacoffee.com/gsboktor',
-        subHeader: 'send me a donation',
-        key: 40,
-        toast: "Copied:  ' https://buymeacoffee.com/gsboktor '",
-        clipboard: 'https://buymeacoffee.com/gsboktor',
-      },
-    };
-  }, []);
-
-  const addItem = useCallback((id: string) => {
-    setShowItemsMap((prev) => {
-      const newSet = new Set(prev);
-      newSet.add(id);
-      return newSet;
-    });
-  }, []);
-
-  const removeItem = useCallback((id: string) => {
-    setShowItemsMap((prev) => {
-      const newSet = new Set(prev);
-      newSet.delete(id);
-      return newSet;
-    });
-  }, []);
-
   useLayoutEffect(() => {
     if (!containerRef.current) return;
-    setCalcHeight(containerRef.current?.getBoundingClientRect().height);
+    setCalcHeight(containerRef.current.getBoundingClientRect().height);
   }, []);
 
   return (
@@ -109,57 +59,25 @@ export const ContactPage = () => {
       <PageHeader header="contact me" subHeader="*as of april 2025" cta="Hover for details" />
       <ContactPageContainer>
         <CardsContainer ref={containerRef}>
-          <HoverCard
-            addItem={addItem}
-            id="hover1"
-            key={1}
-            labelHeader="email address"
-            labelSubheader="fastest way to contact"
-            iconLabel="EM"
-          />
-          <HoverCard
-            addItem={addItem}
-            id="hover2"
-            key={2}
-            labelHeader="phone number"
-            labelSubheader="response within 2 hours"
-            iconLabel={'PN'}
-          />
-          <HoverCard
-            addItem={addItem}
-            id="hover3"
-            key={3}
-            labelHeader="linkedIn page"
-            labelSubheader="response within 1 day"
-            iconLabel={'LI'}
-          />
-          <HoverCard
-            addItem={addItem}
-            id="hover4"
-            key={4}
-            labelHeader="buy me a coffee"
-            labelSubheader="response within 1 week"
-            iconLabel="BC"
-          />
+          {CONTACT_METHODS.map(({ id, card }) => (
+            <HoverCard
+              addItem={showId}
+              id={id}
+              key={id}
+              labelHeader={card.header}
+              labelSubheader={card.subHeader}
+              iconLabel={card.iconLabel}
+            />
+          ))}
         </CardsContainer>
 
         <AnimatePresence>
-          <SensitiveContentContainer ref={timeWrapperRef} layout="position" calcHeight={calcHeight}>
+          <SensitiveContentContainer layout="position" calcHeight={calcHeight}>
             <AnimatePresence>
-              {Array.from(showItemsMap).map((id) => {
-                const item = contentMap[id];
+              {Array.from(shownIds).map((id) => {
+                const method = CONTACT_METHODS.find((m) => m.id === id);
 
-                return item ? (
-                  <TimedSensitiveItem
-                    key={item.key}
-                    header={item.header}
-                    subHeader={item.subHeader}
-                    removeItem={removeItem}
-                    id={id}
-                    toast={item.toast}
-                    clipboard={item.clipboard}
-                  />
-                ) : null;
+                return method ? <TimedSensitiveItem key={id} id={id} removeItem={hideId} {...method.details} /> : null;
               })}
             </AnimatePresence>
           </SensitiveContentContainer>

@@ -749,7 +749,6 @@
 
     {
       "files": [
-        "libs/boktor-portfolio/features/contact-page/src/lib/ContactPage.tsx",
         "libs/boktor-portfolio/features/home-page/src/lib/HomePage.tsx",
         "libs/boktor-portfolio/features/resume-page/src/lib/ResumePage.tsx",
         "libs/boktor-portfolio/ui/components/src/lib/Bullet.tsx",
