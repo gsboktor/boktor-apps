@@ -22,7 +22,6 @@ An early-stage product with a web app, a desktop app and an API. Only sign-in ex
 - `NX_PUBLIC_GOOGLE_CLIENT_SECRET` is a secret with a public prefix. Only server code uses it. Do not use it in web code.
 - The API writes sign-in requests to the log, including passwords. Do not copy this pattern.
 - The unit tests of `lio`, `lio-services-auth` and `data-access-lio-services-auth` fail. They failed before the conventions existed.
-- `data-access/hooks`, `data-access/store` and `services/auth-service` contain generated or empty code, and nothing imports them.
 
 ## Environment variables
 
