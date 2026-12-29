@@ -19,11 +19,11 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/boktor-portfolio/features/resume-page` [runtime:web scope:boktor-portfolio type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-portfolio/ui/components` [runtime:web scope:boktor-portfolio type:ui] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-portfolio/ui/providers` [runtime:web scope:boktor-portfolio type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/lio-services/data-access/lio-services-auth` [runtime:node scope:lio type:data-access] (no CLAUDE.md yet)
-- `@boktor-apps/lio-services/features/lio-services-auth` [runtime:node scope:lio type:feature] (no CLAUDE.md yet)
+- `@boktor-apps/lio-services/data-access/lio-services-auth` [runtime:node scope:lio type:data-access] Exports `AuthService`, `CognitoService` and `GoogleService`, which sign users in through Cognito and Google.
+- `@boktor-apps/lio-services/features/lio-services-auth` [runtime:node scope:lio type:feature] Exports `LioServicesAuthModule`, the NestJS module with the `/auth` routes of the lio API.
 - `@boktor-apps/lio/data-access/hooks` [runtime:web scope:lio type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/lio/data-access/store` [runtime:web scope:lio type:data-access] (no CLAUDE.md yet)
-- `@boktor-apps/lio/features/auth-page` [runtime:web scope:lio type:feature] (no CLAUDE.md yet)
+- `@boktor-apps/lio/features/auth-page` [runtime:web scope:lio type:feature] Exports `AuthPage`, the page where a visitor creates an account or chooses Google sign-in.
 - `@boktor-apps/lio/services/auth-service` [runtime:node scope:lio type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/nomopomo/data-access/hooks` [runtime:web scope:nomopomo type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/nomopomo/data-access/store` [runtime:web scope:nomopomo type:data-access] (no CLAUDE.md yet)
@@ -55,12 +55,12 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `packages/boktor-portfolio-e2e` [runtime:node scope:boktor-portfolio type:e2e] (no CLAUDE.md yet)
 - `packages/boktor-portfolio-infra` [runtime:node scope:boktor-portfolio type:infra] (no CLAUDE.md yet)
 - `packages/boktor-portfolio` [runtime:web scope:boktor-portfolio type:app] (no CLAUDE.md yet)
-- `packages/lio-desktop` [runtime:node scope:lio type:app] (no CLAUDE.md yet)
-- `packages/lio-e2e` [runtime:node scope:lio type:e2e] (no CLAUDE.md yet)
-- `packages/lio-infra` [runtime:node scope:lio type:infra] (no CLAUDE.md yet)
-- `packages/lio-services-e2e` [runtime:node scope:lio type:e2e] (no CLAUDE.md yet)
-- `packages/lio-services` [runtime:node scope:lio type:app] (no CLAUDE.md yet)
-- `packages/lio` [runtime:web scope:lio type:app] (no CLAUDE.md yet)
+- `packages/lio-desktop` [runtime:node scope:lio type:app] The Electron app that shows the lio web app in a desktop window.
+- `packages/lio-e2e` [runtime:node scope:lio type:e2e] Playwright end-to-end tests for the lio web app.
+- `packages/lio-infra` [runtime:node scope:lio type:infra] The CDK app with `LioAuthCognitoStack`, the Cognito user pool and the Google sign-in of lio.
+- `packages/lio-services-e2e` [runtime:node scope:lio type:e2e] Jest end-to-end tests that call the running lio API over HTTP.
+- `packages/lio-services` [runtime:node scope:lio type:app] The NestJS API of lio, which validates its configuration and serves the `/auth` routes.
+- `packages/lio` [runtime:web scope:lio type:app] The React web app of lio, which shows the logo and `AuthPage`.
 - `packages/nomopomo-e2e` [runtime:node scope:nomopomo type:e2e] (no CLAUDE.md yet)
 - `packages/nomopomo-infra` [runtime:node scope:nomopomo type:infra] (no CLAUDE.md yet)
 - `packages/nomopomo` [runtime:web scope:nomopomo type:app] (no CLAUDE.md yet)

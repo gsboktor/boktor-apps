@@ -6,7 +6,7 @@ An early-stage product with a web app, a desktop app and an API. Only sign-in ex
 
 - `packages/lio`: the React app, built with Vite and styled with Tailwind. `bunx nx serve lio` uses port 4202, and preview uses 4300.
 - `packages/lio-desktop`: an Electron app that shows the web app. In development it loads http://localhost:4202, so start `lio` first.
-- `packages/lio-services`: the NestJS API, on port 4203.
+- `packages/lio-services`: the NestJS API, on port 4203. `bunx nx serve lio-services` runs it in Docker on port 3000.
 - `packages/lio-infra`: the CDK stack for the Cognito user pool. It does not host the web app or the API.
 - `packages/lio-e2e` (Playwright) and `packages/lio-services-e2e` (Jest): end-to-end tests.
 
@@ -19,6 +19,7 @@ An early-stage product with a web app, a desktop app and an API. Only sign-in ex
 
 ## Known problems
 
+- The only tests in `lio-e2e` and `lio-services-e2e` are Nx templates that do not match the apps, so they fail.
 - `data-access/hooks`, `data-access/store` and `services/auth-service` contain generated or empty code, and nothing imports them.
 
 ## Environment variables
