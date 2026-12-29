@@ -37,6 +37,10 @@
       "options": {
         "testTargetName": "test"
       }
+    },
+    {
+      "plugin": "./tools/lighthouse/nx-plugin.cjs",
+      "exclude": ["apps/lio/**/*", "apps/nomopomo/**/*"]
     }
   ],
   "targetDefaults": {
@@ -50,15 +54,6 @@
     },
     "@nx/vite:build": {
       "inputs": ["default", "^default", "{workspaceRoot}/tools/vite/**/*"]
-    },
-    "lighthouse": {
-      "executor": "nx:run-commands",
-      "dependsOn": ["build"],
-      "inputs": ["default", "^default", "{workspaceRoot}/tools/lighthouse/**/*"],
-      "outputs": ["{workspaceRoot}/dist/.lighthouse/{projectName}"],
-      "options": {
-        "command": "bunx @lhci/cli@0.18.0 autorun --config={projectRoot}/lighthouserc.cjs"
-      }
     }
   },
   "generators": {

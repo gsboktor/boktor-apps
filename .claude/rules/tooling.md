@@ -4,7 +4,6 @@ paths:
   - '**/project.json'
   - '**/webpack.config.js'
   - '**/vite.config.mts'
-  - '**/lighthouserc.cjs'
   - '.oxlintrc.json'
   - 'nx.json'
   - 'package.json'
@@ -49,10 +48,12 @@ paths:
 
 ## Lighthouse
 
-- Each active React app has an empty `lighthouse` target in its `project.json`, and its pages and limits in `lighthouserc.cjs`. The
-  command is in the `targetDefaults` of `nx.json`. Add both to a new React app. Run it with `bunx nx lighthouse <app>`.
-- The limits are the scores of today, so that a change cannot make them worse. When you improve a score, raise its limit in the same
-  commit. Do not lower a limit to make a PR pass.
+- Each project in `apps/` with the tags `type:app` and `runtime:web` gets a `lighthouse` target from `tools/lighthouse/nx-plugin.cjs`.
+  A new app needs no configuration. Run the audit with `bunx nx lighthouse <app>`.
+- `tools/lighthouse/lighthouserc.cjs` has the default limits, which a new app from the Nx generator passes. By default, the audit opens
+  only `/`. Use `APP_SETTINGS` in that file to add the other pages of an app, or to make its limits stricter.
+- Do not lower a limit to make a PR pass.
 - A performance score below its limit is only a warning, because it changes between runs. The other limits stop the PR.
-- Nx does not connect files in `tools/` to a project. Add such a folder to the `inputs` of the target that uses it in `nx.json`, or a
-  change to it does not start the checks of the apps.
+- The plugin entry in `nx.json` excludes the deprecated apps.
+- Nx does not connect files in `tools/` to a project. Add such a folder to the `inputs` of the target that uses it, or a change to it
+  does not start the checks of the apps.
