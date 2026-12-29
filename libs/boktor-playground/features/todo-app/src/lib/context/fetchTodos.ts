@@ -1,9 +1,7 @@
-import { Todo } from './TodosContext';
+import { Todo, todoSchema } from './todo';
 
-export const fetchTodos = () => {
-  if (sessionStorage.getItem('todos')) {
-    return JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
-  }
+export const fetchTodos = (): Todo[] => {
+  const savedTodos = sessionStorage.getItem('todos');
 
-  return [] as Todo[];
+  return savedTodos ? todoSchema.array().parse(JSON.parse(savedTodos)) : [];
 };

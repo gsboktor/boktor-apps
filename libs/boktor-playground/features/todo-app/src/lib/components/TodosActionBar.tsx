@@ -1,8 +1,7 @@
-import { useContext } from 'react';
-import { TodosContext } from '../context/TodosContext';
+import { useTodos } from '../context/TodosContext';
 
 export const TodosActionBar = () => {
-  const { addTodo } = useContext(TodosContext);
+  const { addTodo } = useTodos();
   return (
     <div>
       <button onClick={() => addTodo({ content: 'New Todo!' })}>Todo</button>

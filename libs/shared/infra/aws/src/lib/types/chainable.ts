@@ -28,7 +28,7 @@ interface CloudFrontPlugins {
   authorizer?: cf.experimental.EdgeFunction | (() => cf.experimental.EdgeFunction);
 }
 
-type IdentityProviderConfig = {
+export type IdentityProviderConfig = {
   clientId: string;
   clientSecret: string;
 };

@@ -718,8 +718,6 @@
     },
     {
       "files": [
-        "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
-        "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
         "libs/nomopomo/data-access/store/src/lib/boardEnumAtom.ts",
         "libs/nomopomo/data-access/store/src/lib/kanbanAtom.ts",
         "libs/nomopomo/data-access/store/src/lib/kanbanConfigAtom.ts",
@@ -741,7 +739,7 @@
     },
 
     {
-      "files": ["libs/lio/features/auth-page/src/lib/AuthPage.tsx", "packages/boktor-playground/src/app/nx-welcome.tsx"],
+      "files": ["libs/lio/features/auth-page/src/lib/AuthPage.tsx"],
       "rules": {
         "max-lines": "off"
       }
@@ -760,8 +758,6 @@
         "libs/nomopomo/features/nomopomo-kanban/src/lib/components/VacantBoard.tsx",
         "libs/nomopomo/features/nomopomo-side-modal/src/lib/components/SideModalBody.tsx",
         "libs/nomopomo/features/nomopomo-task-card/src/lib/components/TaskPreviewDetails.tsx",
-        "libs/shared/infra/aws/src/lib/withCognito/index.ts",
-        "packages/boktor-playground/src/app/nx-welcome.tsx",
         "packages/nomopomo-infra/src/stacks/nomopomo-cf-s3-stack.ts"
       ],
       "rules": {
@@ -776,8 +772,6 @@
         "libs/boktor-playground/features/folder-structure/src/lib/FolderBlobContext.tsx",
         "libs/boktor-playground/features/rich-form/src/lib/RichForm.tsx",
         "libs/boktor-playground/features/rich-form/src/lib/hooks/useForm.ts",
-        "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
-        "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
         "libs/boktor-portfolio/features/contact-page/src/lib/ContactPage.tsx",
         "libs/lio-services/data-access/lio-services-auth/src/lib/cognito.service.ts",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
@@ -792,9 +786,7 @@
         "libs/nomopomo/features/nomopomo-task-card/src/lib/components/QueuedTaskActions.tsx",
         "libs/nomopomo/features/nomopomo-task-card/src/lib/components/TaskPreviewDetails.tsx",
         "libs/nomopomo/features/nomopomo-task-queue/src/lib/NomopomoTaskQueue.tsx",
-        "libs/shared/ui/hooks/src/lib/useOutOfBounds.ts",
         "libs/shared/utils/curry/src/lib/toCurry.ts",
-        "packages/boktor-playground/src/main.tsx",
         "packages/boktor-portfolio/src/main.tsx",
         "packages/boktor-portfolio/src/router/router.tsx",
         "packages/lio/src/main.tsx",
@@ -821,8 +813,6 @@
 
     {
       "files": [
-        "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
-        "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
         "libs/nomopomo/data-access/store/src/lib/activeModalAtom.ts",
         "libs/nomopomo/data-access/store/src/lib/timerAtom.tsx",
         "libs/nomopomo/features/nomopomo-board-modal/src/lib/components/BoardModalColorPicker.tsx",

@@ -1,6 +1,5 @@
-import { useContext } from 'react';
 import styled from 'styled-components';
-import { TodosContext } from '../context/TodosContext';
+import { useTodos } from '../context/TodosContext';
 import { TodoItem } from './TodoItem';
 
 const ListContainer = styled.div`
@@ -10,7 +9,7 @@ const ListContainer = styled.div`
 `;
 
 export const TodosList = () => {
-  const { todos, maxPages, setCurrPage, currPage } = useContext(TodosContext);
+  const { todos, maxPages, setCurrPage, currPage } = useTodos();
   console.log('TODOS RERENDER!');
 
   return (
