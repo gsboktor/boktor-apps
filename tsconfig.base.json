@@ -9,7 +9,7 @@
     "noImplicitAny": true,
     "resolveJsonModule": true,
     "rootDir": ".",
-    "strict": false,
+    "strict": true,
     "noUncheckedSideEffectImports": false,
     "paths": {
       "@boktor-apps/boktor-playground/data-access/store": ["./libs/boktor-playground/data-access/store/src/index.ts"],

@@ -27,8 +27,8 @@ export class CognitoService {
       region: this.configService.get<string>('NX_PUBLIC_AWS_REGION'),
     });
 
-    this.cognitoClientId = this.configService.get<string>('NX_PUBLIC_COGNITO_CLIENT_ID');
-    this.cognitoUserPoolId = this.configService.get<string>('NX_PUBLIC_COGNITO_USER_POOL_ID');
+    this.cognitoClientId = this.configService.getOrThrow<string>('NX_PUBLIC_COGNITO_CLIENT_ID');
+    this.cognitoUserPoolId = this.configService.getOrThrow<string>('NX_PUBLIC_COGNITO_USER_POOL_ID');
   }
 
   async initiateSignIn(email: string, password: string) {
@@ -62,7 +62,7 @@ export class CognitoService {
       await this.cognitoClient.send(command);
       return true;
     } catch (error) {
-      if (error.name === 'UserNotFoundException') {
+      if (error instanceof Error && error.name === 'UserNotFoundException') {
         return false;
       }
       throw error;
@@ -131,12 +131,13 @@ export class CognitoService {
         },
       });
 
-      const authResult = await this.cognitoClient.send(authCommand);
+      const { AuthenticationResult } = await this.cognitoClient.send(authCommand);
+      if (!AuthenticationResult) throw new Error('Cognito did not return an authentication result');
 
       return {
-        access_token: authResult.AuthenticationResult.AccessToken,
-        refresh_token: authResult.AuthenticationResult.RefreshToken,
-        id_token: authResult.AuthenticationResult.IdToken,
+        access_token: AuthenticationResult.AccessToken,
+        refresh_token: AuthenticationResult.RefreshToken,
+        id_token: AuthenticationResult.IdToken,
       };
     } catch (e) {
       console.log('Error exchanging tokens', JSON.stringify(e));

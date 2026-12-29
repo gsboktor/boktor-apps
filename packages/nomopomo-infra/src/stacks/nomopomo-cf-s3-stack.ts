@@ -19,10 +19,15 @@ interface NomopomoCfS3StackProps extends cdk.StackProps {
 export class NomopomoCfS3Stack extends cdk.Stack {
   private readonly provisionLambdaAuthorizer = (envConfig: EnvironmentConfig): cloudfront.experimental.EdgeFunction | undefined => {
     if (envConfig.environment != 'prod') {
+      const { basicAuthUsername, basicAuthPassword } = envConfig;
+      if (basicAuthUsername === undefined || basicAuthPassword === undefined) {
+        throw new Error('Set LAMBDA_BASIC_AUTH_USERNAME and LAMBDA_BASIC_AUTH_PASSWORD to synthesize a non-production stack');
+      }
+
       const authSecret = new BasicAuthSecret(this, `nomopomo-basic-auth-construct-${envConfig.environment}`, {
         env: envConfig.environment,
-        username: envConfig.basicAuthUsername,
-        password: envConfig.basicAuthPassword,
+        username: basicAuthUsername,
+        password: basicAuthPassword,
       });
 
       const authLambdaRole = new iam.Role(this, `nomopomo-auth-lambda-role-${envConfig.environment}`, {
@@ -55,7 +60,7 @@ export class NomopomoCfS3Stack extends cdk.Stack {
     return undefined;
   };
 
-  constructor(scope: Construct, id: string, props?: NomopomoCfS3StackProps) {
+  constructor(scope: Construct, id: string, props: NomopomoCfS3StackProps) {
     super(scope, id, props);
 
     // Create the S3 bucket
