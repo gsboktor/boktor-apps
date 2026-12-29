@@ -12,19 +12,9 @@ const RootContainer = styled.div`
   padding: 24px;
 `;
 
-const f = {
-  name: undefined,
-  phoneNumber: undefined,
-  email: undefined,
-};
-
 export function App() {
   return (
     <RootContainer>
-      {/* <FolderBlobProvider>
-        <DataTreeContainer />
-        <RichForm values={f} />
-      </FolderBlobProvider> */}
       <TodoApp />
       <VirtualList />
     </RootContainer>

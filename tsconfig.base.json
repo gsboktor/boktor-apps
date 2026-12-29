@@ -13,11 +13,7 @@
     "noUncheckedSideEffectImports": false,
     "paths": {
       "@boktor-apps/boktor-playground/data-access/store": ["./libs/boktor-playground/data-access/store/src/index.ts"],
-      "@boktor-apps/boktor-playground/features/folder-structure": ["./libs/boktor-playground/features/folder-structure/src/index.ts"],
-      "@boktor-apps/boktor-playground/features/form": ["./libs/boktor-playground/features/form/src/index.ts"],
       "@boktor-apps/boktor-playground/features/list-virtual": ["./libs/boktor-playground/features/list-virtual/src/index.ts"],
-      "@boktor-apps/boktor-playground/features/object-lodash": ["./libs/boktor-playground/features/object-lodash/src/index.ts"],
-      "@boktor-apps/boktor-playground/features/rich-form": ["./libs/boktor-playground/features/rich-form/src/index.ts"],
       "@boktor-apps/boktor-playground/features/todo-app": ["./libs/boktor-playground/features/todo-app/src/index.ts"],
       "@boktor-apps/boktor-portfolio/data-access/hooks": ["./libs/boktor-portfolio/data-access/hooks/src/index.ts"],
       "@boktor-apps/boktor-portfolio/data-access/store": ["./libs/boktor-portfolio/data-access/store/src/index.ts"],
@@ -30,10 +26,7 @@
       "@boktor-apps/boktor-portfolio/ui/providers": ["./libs/boktor-portfolio/ui/providers/src/index.ts"],
       "@boktor-apps/lio-services/data-access/lio-services-auth": ["./libs/lio-services/data-access/lio-services-auth/src/index.ts"],
       "@boktor-apps/lio-services/features/lio-services-auth": ["./libs/lio-services/features/lio-services-auth/src/index.ts"],
-      "@boktor-apps/lio/data-access/hooks": ["./libs/lio/data-access/hooks/src/index.ts"],
-      "@boktor-apps/lio/data-access/store": ["./libs/lio/data-access/store/src/index.ts"],
       "@boktor-apps/lio/features/auth-page": ["./libs/lio/features/auth-page/src/index.ts"],
-      "@boktor-apps/lio/services/auth-service": ["./libs/lio/services/auth-service/src/index.ts"],
       "@boktor-apps/nomopomo/data-access/hooks": ["./libs/nomopomo/data-access/hooks/src/index.ts"],
       "@boktor-apps/nomopomo/data-access/store": ["./libs/nomopomo/data-access/store/src/index.ts"],
       "@boktor-apps/nomopomo/features/nomopomo-board-modal": ["./libs/nomopomo/features/nomopomo-board-modal/src/index.ts"],
@@ -47,8 +40,6 @@
       "@boktor-apps/nomopomo/features/nomopomo-timer": ["./libs/nomopomo/features/nomopomo-timer/src/index.ts"],
       "@boktor-apps/nomopomo/ui/cards": ["./libs/nomopomo/ui/cards/src/index.ts"],
       "@boktor-apps/shared/infra/aws": ["./libs/shared/infra/aws/src/index.ts"],
-      "@boktor-apps/shared/services/auth-service": ["./libs/shared/services/auth-service/src/index.ts"],
-      "@boktor-apps/shared/types/curry": ["./libs/shared/types/curry/src/index.ts"],
       "@boktor-apps/shared/ui/assets": ["./libs/shared/ui/assets/src/index.ts"],
       "@boktor-apps/shared/ui/assets/svgs": ["./libs/shared/ui/assets/src/svg/index.ts"],
       "@boktor-apps/shared/ui/buttons": ["./libs/shared/ui/buttons/src/index.ts"],
@@ -58,8 +49,7 @@
       "@boktor-apps/shared/ui/hooks": ["./libs/shared/ui/hooks/src/index.ts"],
       "@boktor-apps/shared/ui/modal": ["./libs/shared/ui/modal/src/index.ts"],
       "@boktor-apps/shared/ui/pop-over": ["./libs/shared/ui/pop-over/src/index.ts"],
-      "@boktor-apps/shared/ui/scroll-carousel": ["./libs/shared/ui/scroll-carousel/src/index.ts"],
-      "@boktor-apps/shared/utils/curry": ["./libs/shared/utils/curry/src/index.ts"]
+      "@boktor-apps/shared/ui/scroll-carousel": ["./libs/shared/ui/scroll-carousel/src/index.ts"]
     }
   },
   "exclude": ["node_modules"]

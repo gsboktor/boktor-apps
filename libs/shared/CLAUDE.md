@@ -1,6 +1,6 @@
 # shared
 
-Code that more than one product uses: UI elements, CDK building blocks, types and utilities.
+Code that more than one product uses: UI elements and CDK building blocks.
 
 - `shared` modules import only other `shared` modules. They contain no product names, routes or business rules.
 - Before you change a public export, find its users with the dependency graph command in the root `CLAUDE.md`, and check each product.
@@ -12,6 +12,3 @@ Code that more than one product uses: UI elements, CDK building blocks, types an
   works only in an app that uses `withSvgr()`.
 - `infra/aws`: the `Chainable` function. Call it with a stack and an environment configuration. It returns functions such as `withS3`
   and `withCloudFront`, which create resources with standard names and tags.
-- `types/curry` and `utils/curry`: a typed `toCurry` function.
-- `services/auth-service`: an unfinished authentication client that nothing imports. The `services` folder is an old name: put new
-  clients in `data-access`.
