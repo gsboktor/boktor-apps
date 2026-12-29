@@ -92,6 +92,8 @@ it when you change that module.
 
 - Line 1 is a heading. The next line is one sentence, on one line, that states the purpose. The module index copies this sentence.
 - Then list only what the code does not show: reasons, constraints, unusual behavior and known problems. The limit is 40 lines.
+- Put the meaning of a product's words in its `GLOSSARY.md`, and a decision that is hard to reverse in an ADR. See
+  `docs/agents/domain.md`.
 - Update the document in the same commit when you change the public exports, the state shape, an external system, an environment
   variable or a behavior that the document describes. Then run `bun run lint:fix` to update the index.
 
@@ -139,4 +141,5 @@ The five default triage labels, applied as Linear issue labels in the BOK team. 
 
 ### Domain docs
 
-Multi-context: one glossary and set of ADRs per product, plus repo-wide ADRs at the root. See `docs/agents/domain.md`.
+Each product has its own glossary and decision records (ADRs). ADRs for the whole repository are in `docs/adr/`. See
+`docs/agents/domain.md`.
