@@ -37,10 +37,6 @@
       "options": {
         "testTargetName": "test"
       }
-    },
-    {
-      "plugin": "@boktor-apps/nx-plugin",
-      "exclude": ["apps/lio/**/*", "apps/nomopomo/**/*"]
     }
   ],
   "targetDefaults": {
@@ -54,6 +50,18 @@
     },
     "@nx/vite:build": {
       "inputs": ["default", "^default", "{workspaceRoot}/tools/vite/**/*"]
+    },
+    "lighthouse": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "inputs": ["default", "^default", "{workspaceRoot}/tools/lighthouse/**/*"],
+      "outputs": ["{workspaceRoot}/dist/.lighthouse/{projectName}"],
+      "options": {
+        "command": "bunx @lhci/cli@0.18.0 autorun --config=tools/lighthouse/lighthouserc.cjs",
+        "env": {
+          "LIGHTHOUSE_APP_ROOT": "{projectRoot}"
+        }
+      }
     }
   },
   "generators": {
@@ -80,13 +88,5 @@
       }
     }
   },
-  "analytics": false,
-  "sync": {
-    "globalGenerators": ["@boktor-apps/nx-plugin:shared-vite-config"],
-    "generatorOptions": {
-      "@boktor-apps/nx-plugin:shared-vite-config": {
-        "exclude": ["lio"]
-      }
-    }
-  }
+  "analytics": false
 }

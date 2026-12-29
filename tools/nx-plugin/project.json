@@ -1,8 +1,0 @@
-{
-  "name": "nx-plugin",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "tools/nx-plugin/src",
-  "projectType": "library",
-  "tags": ["scope:shared", "type:util", "runtime:node"],
-  "targets": {}
-}

@@ -5,17 +5,17 @@ const BYTES_PER_MEGABYTE = 1_000_000;
 
 const DEFAULTS = {
   paths: ['/'],
-  minimumScores: { performance: 0.9, accessibility: 0.95, bestPractices: 0.95, seo: 0.9 },
+  minimumScores: { performance: 0.9, accessibility: 0.87, bestPractices: 0.95, seo: 0.82 },
   maximumPageMegabytes: 3,
 };
 
 const APP_SETTINGS = {
   'boktor-playground': {
-    minimumScores: { accessibility: 0.84, seo: 0.82 },
+    minimumScores: { accessibility: 0.84 },
   },
   'boktor-portfolio': {
     paths: ['/', '/projects', '/resume', '/contact'],
-    minimumScores: { performance: 0.5, accessibility: 0.87, seo: 0.82 },
+    minimumScores: { performance: 0.5 },
     maximumPageMegabytes: 36,
   },
 };

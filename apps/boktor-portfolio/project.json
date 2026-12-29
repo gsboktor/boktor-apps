@@ -36,6 +36,7 @@
           "mode": "production"
         }
       }
-    }
+    },
+    "lighthouse": {}
   }
 }

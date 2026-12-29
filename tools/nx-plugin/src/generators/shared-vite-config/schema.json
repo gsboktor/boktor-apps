@@ -1,8 +1,0 @@
-{
-  "$schema": "https://json-schema.org/schema",
-  "$id": "BoktorAppsSharedViteConfig",
-  "title": "Make each web app use the shared Vite configuration",
-  "type": "object",
-  "properties": {},
-  "additionalProperties": false
-}

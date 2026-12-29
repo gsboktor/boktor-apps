@@ -53,4 +53,3 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/shared/ui/modal` [runtime:web scope:shared type:ui] `ModalSkeleton`: a full-page blurred backdrop that shows a modal and closes it after a click outside.
 - `@boktor-apps/shared/ui/pop-over` [runtime:web scope:shared type:ui] `Popover`: a tooltip that shows content when the mouse is over an icon.
 - `@boktor-apps/shared/ui/scroll-carousel` [runtime:web scope:shared type:ui] `ScrollCarousel`: a horizontal row of items that the user drags, with an animated entrance.
-- `tools/nx-plugin` [runtime:node scope:shared type:util] The Nx plugin of this repository: the generator for React apps, the check of their Vite configuration, and the `lighthouse` target.

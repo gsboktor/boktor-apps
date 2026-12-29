@@ -12,7 +12,6 @@
     "strict": true,
     "noUncheckedSideEffectImports": false,
     "paths": {
-      "@boktor-apps/nx-plugin": ["./tools/nx-plugin/src/index.ts"],
       "@boktor-apps/boktor-playground/features/list-virtual": ["./libs/boktor-playground/features/list-virtual/src/index.ts"],
       "@boktor-apps/boktor-playground/features/todo-app": ["./libs/boktor-playground/features/todo-app/src/index.ts"],
       "@boktor-apps/boktor-portfolio/data-access/hooks": ["./libs/boktor-portfolio/data-access/hooks/src/index.ts"],
