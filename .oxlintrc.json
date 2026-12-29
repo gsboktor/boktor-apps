@@ -760,7 +760,6 @@
         "libs/nomopomo/features/nomopomo-kanban/src/lib/components/VacantBoard.tsx",
         "libs/nomopomo/features/nomopomo-side-modal/src/lib/components/SideModalBody.tsx",
         "libs/nomopomo/features/nomopomo-task-card/src/lib/components/TaskPreviewDetails.tsx",
-        "libs/shared/infra/aws/src/lib/withCognito/index.ts",
         "packages/boktor-playground/src/app/nx-welcome.tsx",
         "packages/nomopomo-infra/src/stacks/nomopomo-cf-s3-stack.ts"
       ],
