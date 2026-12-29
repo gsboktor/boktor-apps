@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-// Type-checks every app and lib with TypeScript 7, installed as `typescript-7` next to
-// TypeScript 6. Nx, ts-jest and typescript-eslint still need the 6.x `typescript` package,
-// so TS 7 is only used here, as a checker.
-//
-// Spec configs are skipped: they use moduleResolution node10 for ts-jest, which TS 7 removed.
+/**
+ * Type-checks every app and library with TypeScript 7. Nx and ts-jest still need TypeScript 6, so both versions are installed.
+ * It skips the spec configs, because they use `moduleResolution: node10`, which TypeScript 7 removed.
+ */
 import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
