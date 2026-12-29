@@ -13,20 +13,14 @@ import {
 } from '@aws-sdk/client-cognito-identity-provider';
 import { randomUUID } from 'crypto';
 import { Credentials } from 'google-auth-library';
-import { GoogleService } from './google.service';
 import { decodeJwt } from './utils';
 
 @Injectable()
 export class CognitoService {
-  private cognitoClient: CognitoIdentityProviderClient;
   private cognitoClientId: string;
   private cognitoUserPoolId: string;
 
-  constructor(private configService: ConfigService, private googleService: GoogleService) {
-    this.cognitoClient = new CognitoIdentityProviderClient({
-      region: this.configService.get<string>('NX_PUBLIC_AWS_REGION'),
-    });
-
+  constructor(private configService: ConfigService, private cognitoClient: CognitoIdentityProviderClient) {
     this.cognitoClientId = this.configService.getOrThrow<string>('NX_PUBLIC_COGNITO_CLIENT_ID');
     this.cognitoUserPoolId = this.configService.getOrThrow<string>('NX_PUBLIC_COGNITO_USER_POOL_ID');
   }
