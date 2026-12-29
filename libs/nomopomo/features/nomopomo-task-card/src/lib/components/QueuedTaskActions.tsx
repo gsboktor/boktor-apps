@@ -1,10 +1,11 @@
-import { Task, timeTrackedTaskAtom, updateBoardTaskAtom } from '@boktor-apps/nomopomo/data-access/store';
+import { Task, timeTrackedTaskAtom } from '@boktor-apps/nomopomo/data-access/store';
 import { AddBoardComponent, RemoveFromQueueComponent } from '@boktor-apps/shared/ui/assets/svgs';
 import { Popover } from '@boktor-apps/shared/ui/pop-over';
 import { useSetAtom } from 'jotai';
-import { useCallback } from 'react';
 import styled from 'styled-components';
+import { useToggleQueued } from '../hooks/useToggleQueued';
 import { QueueIndicator, TaskIconAndLabel } from '../TaskCard.styles';
+import { PopoverText } from './PopoverText';
 
 export const TrackTaskButton = styled.button<{ $theme: string }>`
   border: none;
@@ -26,20 +27,9 @@ export const TrackTaskButton = styled.button<{ $theme: string }>`
 `;
 
 export const QueuedTaskActions = ({ task, theme }: { task: Task; theme: string }) => {
-  const updateTask = useSetAtom(updateBoardTaskAtom);
   const setTrackTaskCard = useSetAtom(timeTrackedTaskAtom);
+  const toggleQueued = useToggleQueued(task);
 
-  const handleToggleTaskToQueue = useCallback(
-    (e?: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-      e?.preventDefault();
-      if (task.queued) {
-        updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: false } as Partial<Task> });
-      } else {
-        updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: true } as Partial<Task> });
-      }
-    },
-    [updateTask, task],
-  );
   return (
     <div
       style={{
@@ -65,23 +55,9 @@ export const QueuedTaskActions = ({ task, theme }: { task: Task; theme: string }
           <Popover
             Icon={!task.queued ? <AddBoardComponent width={28} height={28} /> : <RemoveFromQueueComponent width={28} height={28} />}
             iconAttr={{ style: { display: 'flex' } }}
-            onClick={handleToggleTaskToQueue}
+            onClick={toggleQueued}
             renderHorizontal="left"
-            Content={
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 9,
-                  letterSpacing: 1,
-                  color: 'white',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  width: 98,
-                }}
-              >
-                Remove from Task Queue
-              </p>
-            }
+            Content={<PopoverText text="Remove from Task Queue" width={98} />}
           ></Popover>
         </TaskIconAndLabel>
       </div>

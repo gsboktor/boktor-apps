@@ -1,3 +1,5 @@
+import type { z } from 'zod';
+import type { boardConfigSchema } from '../schema/boardConfigSchema';
 import { AccessibleTaskMap, Task } from './TaskTypes';
 
 export type PublicBoardOperations = {
@@ -11,10 +13,7 @@ export interface DefaultKanbanBoards {
   [boardName: string]: AccessibleTaskMap;
 }
 
-export type Config = {
-  theme?: string;
-  taskCount: number;
-};
+export type Config = z.infer<typeof boardConfigSchema>;
 
 export type BoardConfig = {
   [x: keyof DefaultKanbanBoards]: Config;

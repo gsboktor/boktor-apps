@@ -5,17 +5,20 @@ import { activeModalAtom } from './activeModalAtom';
 import { addBoardTaskAtom, boardOperations } from './kanbanAtom';
 import { kanbanConfigAtom } from './kanbanConfigAtom';
 import { createTaskSchema } from './schema';
+import { FieldError, getFieldErrors } from './schema/getFieldErrors';
 import { Task } from './types';
 
 export type RequiredTaskKeys = Pick<Task, 'name' | 'desc' | 'parentBoardKey' | 'tags' | 'estimatedCycles'>;
 
-type TaskFormRequiredFieldsErrors = Record<keyof RequiredTaskKeys, { valid: boolean; message?: string }>;
+type TaskFormValues = Partial<RequiredTaskKeys>;
 
-const _taskForm = atomWithReset<RequiredTaskKeys>({} as RequiredTaskKeys);
-const _taskFieldErrors = atomWithReset<TaskFormRequiredFieldsErrors>({} as TaskFormRequiredFieldsErrors);
+type TaskFormRequiredFieldsErrors = Partial<Record<keyof RequiredTaskKeys, FieldError>>;
+
+const _taskForm = atomWithReset<TaskFormValues>({});
+const _taskFieldErrors = atomWithReset<TaskFormRequiredFieldsErrors>({});
 const _taskFormComplete = atom<boolean>(false);
 
-export const setTaskFormValues = atom<RequiredTaskKeys, [Partial<RequiredTaskKeys>], void>(
+export const setTaskFormValues = atom<TaskFormValues, [TaskFormValues], void>(
   (get) => get(_taskForm),
   (get, set, update) => {
     if (update) {
@@ -39,27 +42,27 @@ export const taskFieldErrors = atom<TaskFormRequiredFieldsErrors, [TaskFormRequi
 export const validateFormAtom = atom<null, [undefined], void>(null, (get, set, _) => {
   const formValues = get(_taskForm);
   try {
-    createTaskSchema.parse(formValues);
+    const { name, desc, parentBoardKey } = createTaskSchema.parse(formValues);
     set(addBoardTaskAtom, {
-      boardKey: formValues.parentBoardKey,
+      boardKey: parentBoardKey,
       newTask: {
         id: crypto.randomUUID(),
-        index: get(boardOperations).getBoardConfigByKey(formValues.parentBoardKey).taskCount + 1,
-        name: formValues.name,
-        desc: formValues.desc,
+        index: get(boardOperations).getBoardConfigByKey(parentBoardKey).taskCount + 1,
+        name,
+        desc,
         createdAt: Date.now(),
-        tags: formValues?.tags ? formValues.tags : [],
+        tags: formValues.tags ?? [],
         completedCycles: 0,
         estimatedCycles: formValues.estimatedCycles ?? 0,
-        parentBoardKey: formValues.parentBoardKey,
+        parentBoardKey,
         checklist: [],
       },
     });
 
-    const oldConfig = get(kanbanConfigAtom)[formValues.parentBoardKey];
+    const oldConfig = get(kanbanConfigAtom)[parentBoardKey];
     set(kanbanConfigAtom, {
       ...get(kanbanConfigAtom),
-      [formValues.parentBoardKey]: { ...oldConfig, taskCount: oldConfig.taskCount + 1 },
+      [parentBoardKey]: { ...oldConfig, taskCount: oldConfig.taskCount + 1 },
     });
 
     set(_taskForm, RESET);
@@ -67,11 +70,7 @@ export const validateFormAtom = atom<null, [undefined], void>(null, (get, set, _
     set(activeModalAtom, { show: false });
   } catch (e) {
     if (e instanceof ZodError) {
-      const values = e.errors;
-      const fieldErrors: TaskFormRequiredFieldsErrors = values.reduce((acc, curr) => {
-        return { ...acc, [curr.path[0]]: { valid: false, message: curr.message } };
-      }, {} as TaskFormRequiredFieldsErrors);
-      set(taskFieldErrors, fieldErrors);
+      set(taskFieldErrors, getFieldErrors(e));
     }
   }
 });

@@ -1,9 +1,4 @@
-import {
-  AccessibleTaskMap,
-  kanbanBoardsAtom,
-  Task,
-  timeTrackedTaskAtom,
-} from '@boktor-apps/nomopomo/data-access/store';
+import { kanbanBoardsAtom, timeTrackedTaskAtom } from '@boktor-apps/nomopomo/data-access/store';
 import { QueuedTaskCard } from '@boktor-apps/nomopomo/features/nomopomo-task-card';
 import { MainTimer } from '@boktor-apps/nomopomo/features/nomopomo-timer';
 import { useAtomValue } from 'jotai';
@@ -71,12 +66,8 @@ export const NomopomoTaskQueue = forwardRef<HTMLDivElement, NomopomoTaskQueuePro
     const queuedTasks = useMemo(
       () =>
         Object.values(allBoards)
-          .reduce((acc: Task[], curr: AccessibleTaskMap) => {
-            return [
-              ...acc,
-              ...Object.values(curr).filter((t) => t.queued && (trackingTask ? t.id !== trackingTask?.id : true)),
-            ] as Task[];
-          }, [] as Task[])
+          .flatMap((tasks) => Object.values(tasks))
+          .filter((task) => task.queued && task.id !== trackingTask?.id)
           .sort((a, b) => a.createdAt - b.createdAt),
       [allBoards, trackingTask],
     );

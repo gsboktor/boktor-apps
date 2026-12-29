@@ -28,7 +28,7 @@ export const activeModalAtom = atom<ModalConfig | null, [Partial<ModalConfig> | 
       return;
     }
 
-    update?.Component && set(modalComponentAtom, update.Component);
-    Object.prototype?.hasOwnProperty.call(update, 'show') && set(modalShowAtom, update.show!);
+    update.Component && set(modalComponentAtom, update.Component);
+    update.show !== undefined && set(modalShowAtom, update.show);
   },
 );
