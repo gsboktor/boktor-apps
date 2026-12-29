@@ -78,7 +78,8 @@ controls only display behavior, use `ui`.
 - Each function does one thing. Choose names that explain the code.
 - **No inline comments, in any file.** Make the code explain itself: rename, extract a function or a constant, or use a stricter type.
   As a last resort, write a JSDoc at the top of the file or directly above the function. In a format without JSDoc, such as YAML, write
-  the reason in the rule or the module document. Directives that a tool reads, such as `oxlint-disable`, are permitted.
+  the reason in the rule or the module document. Directives that a tool reads, such as `oxlint-disable`, are permitted. Lint checks
+  this rule.
 - Before you write or change a React component, hook or provider, read `docs/react/react-best-practices.md`.
 - When code appears a second time, extract it.
 - Test every behavior that you add or change. See `.claude/rules/testing.md`.

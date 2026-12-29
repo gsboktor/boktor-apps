@@ -18,6 +18,11 @@
   ],
   "overrides": [
     {
+      "files": ["**/*.{ts,tsx,cts,mts,js,jsx,cjs,mjs}"],
+      "jsPlugins": [{ "name": "comments", "specifier": "./tools/oxlint/comments-plugin.mjs" }],
+      "rules": { "comments/no-inline-comments": "error" }
+    },
+    {
       "files": ["**/*.ts", "**/*.tsx", "**/*.cts", "**/*.mts"],
       "rules": {
         "constructor-super": "off",
