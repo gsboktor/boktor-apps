@@ -37,18 +37,18 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/nomopomo/features/nomopomo-task-queue` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/nomopomo/features/nomopomo-timer` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/nomopomo/ui/cards` [runtime:web scope:nomopomo type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/infra/aws` [runtime:node scope:shared type:infra] (no CLAUDE.md yet)
+- `@boktor-apps/shared/infra/aws` [runtime:node scope:shared type:infra] AWS CDK helpers from `Chainable`: `withS3`, `withCloudFront`, `withCertificate`, `withHostedZone`, `withRoute53`, `withCognito`.
 - `@boktor-apps/shared/services/auth-service` [runtime:node scope:shared type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/shared/types/curry` [runtime:agnostic scope:shared type:types] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/assets` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/buttons` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/cards` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/dropdowns` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/fields` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/hooks` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/modal` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/pop-over` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/shared/ui/scroll-carousel` [runtime:web scope:shared type:ui] (no CLAUDE.md yet)
+- `@boktor-apps/shared/ui/assets` [runtime:web scope:shared type:ui] Icons, logos and textures: the `Noise` image, and SVGs such as `AddIcon`, `Close`, `Clock` and `ArrowDown`.
+- `@boktor-apps/shared/ui/buttons` [runtime:web scope:shared type:ui] Buttons with a label and an optional icon on the left: `PrimaryButton` (filled) and `SecondaryButton` (underlined text).
+- `@boktor-apps/shared/ui/cards` [runtime:web scope:shared type:ui] Cards: `ChipCard` (tag or chip), `SelectionCard` (option with a toggle), `AnimatedToggle` and `getComplementaryColors`.
+- `@boktor-apps/shared/ui/dropdowns` [runtime:web scope:shared type:ui] `Dropdown`: a select menu that opens up or down and draws each option with a render function.
+- `@boktor-apps/shared/ui/fields` [runtime:web scope:shared type:ui] Form inputs with a forwarded ref: `BaseFormField` (text), `BaseNumericInput` (number) and `BaseTextArea` (long text).
+- `@boktor-apps/shared/ui/hooks` [runtime:web scope:shared type:ui] Display hooks: `useOutOfBounds` (click outside), `useRenderDirection` (open up or down) and `useScrollDirection`.
+- `@boktor-apps/shared/ui/modal` [runtime:web scope:shared type:ui] `ModalSkeleton`: a full-page blurred backdrop that shows a modal and closes it after a click outside.
+- `@boktor-apps/shared/ui/pop-over` [runtime:web scope:shared type:ui] `Popover`: a tooltip that shows content when the mouse is over an icon.
+- `@boktor-apps/shared/ui/scroll-carousel` [runtime:web scope:shared type:ui] `ScrollCarousel`: a horizontal row of items that the user drags, with an animated entrance.
 - `@boktor-apps/shared/utils/curry` [runtime:agnostic scope:shared type:util] (no CLAUDE.md yet)
 - `packages/boktor-playground-e2e` [runtime:node scope:boktor-playground type:e2e] (no CLAUDE.md yet)
 - `packages/boktor-playground` [runtime:web scope:boktor-playground type:app] (no CLAUDE.md yet)
