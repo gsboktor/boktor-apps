@@ -1,6 +1,6 @@
 ---
 paths:
-  - 'packages/*-infra/**'
+  - 'apps/*-infra/**'
   - 'libs/shared/infra/**'
   - '.github/**'
 ---

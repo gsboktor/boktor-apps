@@ -34,7 +34,7 @@ function check(config) {
   });
 }
 
-const configs = ['libs', 'packages'].flatMap((dir) => findConfigs(join(root, dir))).sort();
+const configs = ['libs', 'apps'].flatMap((dir) => findConfigs(join(root, dir))).sort();
 const queue = [...configs];
 const failures = [];
 

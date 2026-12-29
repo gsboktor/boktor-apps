@@ -235,7 +235,7 @@ export const ProjectsPage = () => {
               <RowBlock style={{ alignItems: 'center', width: '100%', justifyContent: 'end', paddingRight: 38 }}>
                 <StyledHoverButton
                   fontSize={16}
-                  href="https://github.com/gsboktor/boktor-apps/tree/main/packages/boktor-portfolio"
+                  href="https://github.com/gsboktor/boktor-apps/tree/main/apps/boktor-portfolio"
                   label="github"
                   offset={30}
                 />
@@ -259,7 +259,7 @@ export const ProjectsPage = () => {
               <RowBlock style={{ alignItems: 'start', width: '100%', justifyContent: 'end', paddingRight: 38 }}>
                 <StyledHoverButton
                   fontSize={16}
-                  href="https://github.com/gsboktor/boktor-apps/tree/main/packages/nomopomo"
+                  href="https://github.com/gsboktor/boktor-apps/tree/main/apps/nomopomo"
                   label="github"
                   offset={30}
                 />

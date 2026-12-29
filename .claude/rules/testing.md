@@ -4,7 +4,7 @@ paths:
   - '**/*.spec.tsx'
   - '**/*.test.ts'
   - '**/*.test.tsx'
-  - 'packages/*-e2e/**'
+  - 'apps/*-e2e/**'
 ---
 
 # Testing

@@ -4,15 +4,15 @@ George Boktor's public portfolio website, at https://georgeboktor.me.
 
 ## Apps
 
-- `packages/boktor-portfolio`: the React app, built with webpack. `bunx nx serve boktor-portfolio` uses port 4200.
-- `packages/boktor-portfolio-infra`: the CDK stack for S3, CloudFront, the certificate and DNS. `develop` deploys to
+- `apps/boktor-portfolio`: the React app, built with webpack. `bunx nx serve boktor-portfolio` uses port 4200.
+- `apps/boktor-portfolio-infra`: the CDK stack for S3, CloudFront, the certificate and DNS. `develop` deploys to
   https://dev.georgeboktor.me.
-- `packages/boktor-portfolio-e2e`: Playwright tests.
+- `apps/boktor-portfolio-e2e`: Playwright tests.
 
 ## Structure
 
 - Each route has one feature module: `home-page`, `resume-page`, `contact-page`, `projects-page`. The routes are in
-  `packages/boktor-portfolio/src/router/router.tsx`. `menu-overlay` is the navigation menu, not a route.
+  `apps/boktor-portfolio/src/router/router.tsx`. `menu-overlay` is the navigation menu, not a route.
 - `home-page` also exports `TopBar` and `CmdCTA`, which the app shows on every route.
 - State uses Jotai, and styles use styled-components. The atoms are in `data-access/store`. No portfolio state is saved between visits.
 

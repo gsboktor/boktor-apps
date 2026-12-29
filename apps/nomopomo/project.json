@@ -1,0 +1,52 @@
+{
+  "name": "nomopomo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/nomopomo/src",
+  "projectType": "application",
+  "tags": ["scope:nomopomo", "type:app", "runtime:web"],
+  "targets": {
+    "serve": {
+      "dependsOn": ["nomopomo:build"],
+      "executor": "@nx/webpack:dev-server",
+      "options": {
+        "buildTarget": "nomopomo:build",
+        "hmr": true,
+        "webpackConfig": "apps/nomopomo/webpack.config.js",
+        "port": 4201
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "nomopomo:build:development"
+        },
+        "production": {
+          "buildTarget": "nomopomo:build:production"
+        }
+      }
+    },
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "development",
+      "configurations": {
+        "development": {
+          "optimization": false
+        },
+        "production": {
+          "optimization": true
+        }
+      },
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/nomopomo",
+        "index": "apps/nomopomo/src/index.html",
+        "baseHref": "/",
+        "main": "apps/nomopomo/src/main.tsx",
+        "tsConfig": "apps/nomopomo/tsconfig.app.json",
+        "assets": ["apps/nomopomo/src/favicon.ico", "apps/nomopomo/src/assets"],
+        "styles": ["apps/nomopomo/src/styles.css"],
+        "scripts": [],
+        "webpackConfig": "apps/nomopomo/webpack.config.js"
+      }
+    }
+  }
+}

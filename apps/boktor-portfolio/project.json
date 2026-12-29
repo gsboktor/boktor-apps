@@ -1,0 +1,65 @@
+{
+  "name": "boktor-portfolio",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/boktor-portfolio/src",
+  "projectType": "application",
+  "tags": ["scope:boktor-portfolio", "type:app", "runtime:web"],
+  "targets": {
+    "serve": {
+      "dependsOn": ["boktor-portfolio:build"],
+      "executor": "@nx/webpack:dev-server",
+      "options": {
+        "buildTarget": "boktor-portfolio:build",
+        "hmr": true,
+        "webpackConfig": "apps/boktor-portfolio/webpack.config.js"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "boktor-portfolio:build:development"
+        },
+        "production": {
+          "buildTarget": "boktor-portfolio:build:production"
+        }
+      }
+    },
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "development",
+      "configurations": {
+        "local": {
+          "optimization": false,
+          "environment": {
+            "NODE_ENV": "local"
+          }
+        },
+        "development": {
+          "optimization": false,
+          "environment": {
+            "NODE_ENV": "development"
+          }
+        },
+        "production": {
+          "optimization": true,
+          "environment": {
+            "NODE_ENV": "production"
+          },
+          "sourceMap": false
+        }
+      },
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/apps/boktor-portfolio",
+        "index": "apps/boktor-portfolio/src/index.html",
+        "baseHref": "/",
+        "main": "apps/boktor-portfolio/src/main.tsx",
+        "tsConfig": "apps/boktor-portfolio/tsconfig.app.json",
+        "styles": ["apps/boktor-portfolio/src/styles.css"],
+        "assets": ["apps/boktor-portfolio/src/favicon.ico", "apps/boktor-portfolio/src/assets"],
+        "scripts": [],
+        "webpackConfig": "apps/boktor-portfolio/webpack.config.js",
+        "sourceMap": true
+      }
+    }
+  }
+}

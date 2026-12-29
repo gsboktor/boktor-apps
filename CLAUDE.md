@@ -3,8 +3,8 @@
 An Nx monorepo for George Boktor's apps. It uses TypeScript, bun (`bun.lock`) and Node 22. `yarn.lock` is stale: do not commit changes
 to it.
 
-- A **product** is a top-level folder in `libs/`, with its apps in `packages/`. `shared` is the product for common code. The `scope:`
-  tag of a module names its product.
+- A **product** is a top-level folder in `libs/`, with its apps in `apps/`. `shared` is the product for common code. The `scope:` tag
+  of a module names its product.
 - A **module** is one Nx project, such as `libs/<product>/ui/cards`.
 
 **The rules decide, not the existing code.** The current products are older than these rules. Do not use them as a reference for

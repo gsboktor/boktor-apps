@@ -7,11 +7,11 @@ this codebase works. CI does not deploy its apps or run its e2e tests.
 
 ## Apps
 
-- `packages/lio`: the React app, built with Vite and styled with Tailwind. `bunx nx serve lio` uses port 4202, and preview uses 4300.
-- `packages/lio-desktop`: an Electron app that shows the web app. In development it loads http://localhost:4202, so start `lio` first.
-- `packages/lio-services`: the NestJS API, on port 4203. `bunx nx serve lio-services` runs it in Docker on port 3000.
-- `packages/lio-infra`: the CDK stack for the Cognito user pool. It does not host the web app or the API.
-- `packages/lio-e2e` (Playwright) and `packages/lio-services-e2e` (Jest): end-to-end tests.
+- `apps/lio`: the React app, built with Vite and styled with Tailwind. `bunx nx serve lio` uses port 4202, and preview uses 4300.
+- `apps/lio-desktop`: an Electron app that shows the web app. In development it loads http://localhost:4202, so start `lio` first.
+- `apps/lio-services`: the NestJS API, on port 4203. `bunx nx serve lio-services` runs it in Docker on port 3000.
+- `apps/lio-infra`: the CDK stack for the Cognito user pool. It does not host the web app or the API.
+- `apps/lio-e2e` (Playwright) and `apps/lio-services-e2e` (Jest): end-to-end tests.
 
 ## Structure
 
@@ -26,7 +26,7 @@ this codebase works. CI does not deploy its apps or run its e2e tests.
 
 ## Environment variables
 
-- `packages/lio-services/src/app/app.module.ts` validates the API's variables when the API starts. Add new variables to that schema.
+- `apps/lio-services/src/app/app.module.ts` validates the API's variables when the API starts. Add new variables to that schema.
 - `GOOGLE_CLIENT_SECRET` is a secret, so it has no `NX_PUBLIC_` prefix. Nx puts `NX_PUBLIC_` values in the web build. The API reads all
   its variables at runtime.
 - `lio-infra` uses `GOOGLE_AUTH_CLIENT_ID` and `GOOGLE_AUTH_CLIENT_SECRET`. A missing value does not stop the synth, because the PR job
