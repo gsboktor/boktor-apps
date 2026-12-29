@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/nomopomo/features/nomopomo-task-card',
   preset: '../../../../jest.preset.js',
   transform: {

@@ -1,4 +1,5 @@
-import { FolderBlobProvider, NewsFeed, SpotifySearch, TodoApp, VirtualList } from '@boktor-apps/features/boktor-playground';
+import { TodoApp } from '@boktor-apps/boktor-playground/features/todo-app';
+import { VirtualList } from '@boktor-apps/boktor-playground/features/list-virtual';
 import styled from 'styled-components';
 const RootContainer = styled.div`
   position: absolute;
@@ -11,21 +12,9 @@ const RootContainer = styled.div`
   padding: 24px;
 `;
 
-const f = {
-  name: undefined,
-  phoneNumber: undefined,
-  email: undefined,
-};
-
 export function App() {
   return (
     <RootContainer>
-      <FolderBlobProvider>
-        <SpotifySearch />
-        {/* <DataTreeContainer />
-        <RichForm values={f} /> */}
-      </FolderBlobProvider>
-      <NewsFeed />
       <TodoApp />
       <VirtualList />
     </RootContainer>

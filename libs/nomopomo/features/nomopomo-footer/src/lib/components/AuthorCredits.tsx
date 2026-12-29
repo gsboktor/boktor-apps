@@ -1,1 +1,1 @@
-export const AuthorCredits = () => {};
+export const AuthorCredits = () => null;

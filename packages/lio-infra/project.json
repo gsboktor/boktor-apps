@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/lio-infra/src",
   "projectType": "application",
-  "tags": ["scope:shared"],
+  "tags": ["scope:lio", "type:infra", "runtime:node"],
   "targets": {
     "diff": {
       "executor": "nx:run-commands",

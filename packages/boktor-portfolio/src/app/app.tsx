@@ -1,11 +1,11 @@
-import { showMenuAtom } from '@boktor-apps/boktor-portfolio/data-access/store';
+import { removeToastAtom, showMenuAtom, toastsAtom } from '@boktor-apps/boktor-portfolio/data-access/store';
 import { TopBar } from '@boktor-apps/boktor-portfolio/features/home-page';
 import { MenuOverlay } from '@boktor-apps/boktor-portfolio/features/menu-overlay';
 
 import { CmdCTA } from '@boktor-apps/boktor-portfolio/features/home-page';
 import { ToastList } from '@boktor-apps/boktor-portfolio/ui/components';
 import { Noise } from '@boktor-apps/shared/ui/assets';
-import { useAtom, useAtomValue } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { AnimatePresence } from 'motion/react';
 import { useEffect } from 'react';
 import { useMedia } from 'react-use';
@@ -44,6 +44,8 @@ const RootContainer = styled.div<{ noise: string }>`
 export function App() {
   const showMenu = useAtomValue(showMenuAtom);
   const [, setShowOverlay] = useAtom(showMenuAtom);
+  const toasts = useAtomValue(toastsAtom);
+  const dismissToast = useSetAtom(removeToastAtom);
 
   const isMobile = useMedia('(width < 768px)');
 
@@ -67,7 +69,7 @@ export function App() {
       <TopBar />
       <AppContainer id="app-container">
         <Router />
-        <ToastList />
+        <ToastList toasts={toasts} onDismiss={dismissToast} />
       </AppContainer>
       {!isMobile && <CmdCTA />}
       <AnimatePresence>{showMenu && <MenuOverlay />}</AnimatePresence>

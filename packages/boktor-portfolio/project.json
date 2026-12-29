@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/boktor-portfolio/src",
   "projectType": "application",
-  "tags": ["scope:client"],
+  "tags": ["scope:boktor-portfolio", "type:app", "runtime:web"],
   "targets": {
     "serve": {
       "dependsOn": ["boktor-portfolio:build"],

@@ -1,0 +1,25 @@
+---
+paths:
+  - '**/*.spec.ts'
+  - '**/*.spec.tsx'
+  - '**/*.test.ts'
+  - '**/*.test.tsx'
+  - 'packages/*-e2e/**'
+---
+
+# Testing
+
+| Test             | Use it for                             | What it does                                                                                   |
+| ---------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **Surface test** | `feature` and `data-access` modules    | Uses the module only through its public exports. Replaces external systems with fake adapters. |
+| **Unit test**    | `util` modules, and complex pure logic | Calls one function with different inputs.                                                      |
+| **E2e test**     | The main journeys of a user in an app  | Uses the running app in a browser with Playwright.                                             |
+
+- The surface test is the default. Add a unit test when a surface test cannot easily reach all the cases.
+- Test behavior that a user or a caller can see. A test must still pass after a refactor that keeps the behavior.
+- Find elements by role or label: `getByRole`, `getByLabel`. This also checks accessibility.
+- Use fake adapters for external systems. Do not mock modules inside this repository.
+- For a bug, first write a test that fails because of the bug.
+- E2e tests start their app through `webServer` in `playwright.config.ts`. Each test creates its own data and does not depend on order.
+- In CI, run e2e tests for affected projects only, with Playwright's `--shard` option. PRs use Chromium. Pushes to `develop` and `main`
+  use Chromium, Firefox and WebKit.

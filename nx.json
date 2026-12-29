@@ -35,11 +35,16 @@
       "plugin": "@nx/vite/plugin",
       "options": {
         "buildTargetName": "build",
-        "testTargetName": "test",
         "serveTargetName": "serve",
         "previewTargetName": "preview",
         "serveStaticTargetName": "serve-static",
         "typecheckTargetName": "typecheck"
+      }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test"
       }
     }
   ],
@@ -71,7 +76,7 @@
       "application": {
         "babel": true,
         "style": "styled-components",
-        "linter": "eslint",
+        "linter": "none",
         "bundler": "webpack",
         "e2e": "playwright"
       },
@@ -80,7 +85,7 @@
       },
       "library": {
         "style": "styled-components",
-        "linter": "eslint",
+        "linter": "none",
         "unitTestRunner": "jest"
       }
     },

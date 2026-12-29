@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/boktor-portfolio/features/home-page',
   preset: '../../../../jest.preset.js',
   transform: {

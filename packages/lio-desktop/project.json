@@ -3,6 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/lio-desktop/src",
   "projectType": "application",
+  "tags": ["scope:lio", "type:app", "runtime:node"],
   "targets": {
     "build": {
       "executor": "nx-electron:build",
@@ -51,9 +52,6 @@
         "sourcePath": "dist/apps",
         "outputPath": "dist/executables"
       }
-    },
-    "lint": {
-      "command": "eslint packages/lio-desktop/**/*.ts"
     }
   }
 }

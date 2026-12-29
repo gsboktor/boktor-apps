@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/nomopomo/data-access/hooks',
   preset: '../../../../jest.preset.js',
   transform: {

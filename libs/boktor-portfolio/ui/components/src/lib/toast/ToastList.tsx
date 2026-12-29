@@ -1,8 +1,6 @@
-import { toastsAtom } from '@boktor-apps/boktor-portfolio/data-access/store';
-import { useAtomValue } from 'jotai';
 import { AnimatePresence, motion } from 'motion/react';
 import styled from 'styled-components';
-import { ToastComponent } from './Toast';
+import { ToastComponent, ToastComponentProps, ToastItem } from './Toast';
 
 export const ToastContainer = styled(motion.div)`
   min-width: 250px;
@@ -28,9 +26,12 @@ export const ToastItemSkeleton = styled(motion.div)`
   justify-content: center;
 `;
 
-export const ToastList = () => {
-  const toasts = useAtomValue(toastsAtom);
+export type ToastListProps = {
+  toasts: ToastItem[];
+  onDismiss: ToastComponentProps['onDismiss'];
+};
 
+export const ToastList = ({ toasts, onDismiss }: ToastListProps) => {
   return (
     <AnimatePresence>
       <ToastContainer layout>
@@ -39,7 +40,7 @@ export const ToastList = () => {
             toasts.map((t, idx) => {
               return (
                 <ToastItemSkeleton layout key={t.id}>
-                  <ToastComponent t={t} />
+                  <ToastComponent t={t} onDismiss={onDismiss} />
                 </ToastItemSkeleton>
               );
             })}

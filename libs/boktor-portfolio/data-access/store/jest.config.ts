@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/boktor-portfolio/data-access/store',
   preset: '../../../../jest.preset.js',
   transform: {

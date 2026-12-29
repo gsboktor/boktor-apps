@@ -8,7 +8,7 @@ import { ConfigService } from '@nestjs/config';
 export class LioServicesAuthController {
   private frontendRedirectTarget: string;
   constructor(private configService: ConfigService, private authService: AuthService) {
-    this.frontendRedirectTarget = this.configService.get<string>('NX_PUBLIC_LIO_FRONTEND_BASE_URL');
+    this.frontendRedirectTarget = this.configService.getOrThrow<string>('NX_PUBLIC_LIO_FRONTEND_BASE_URL');
   }
   @Get('login')
   getAuth() {

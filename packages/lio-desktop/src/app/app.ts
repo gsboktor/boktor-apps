@@ -7,13 +7,13 @@ import { rendererAppName, rendererAppPort } from './constants';
 export default class App {
   // Keep a global reference of the window object, if you don't, the window will
   // be closed automatically when the JavaScript object is garbage collected.
-  static mainWindow: Electron.BrowserWindow;
+  static mainWindow: Electron.BrowserWindow | null;
   static application: Electron.App;
   static BrowserWindow: typeof BrowserWindow;
 
   public static isDevelopmentMode() {
     const isEnvironmentSet: boolean = 'ELECTRON_IS_DEV' in process.env;
-    const getFromEnvironment: boolean = parseInt(process.env.ELECTRON_IS_DEV, 10) === 1;
+    const getFromEnvironment: boolean = parseInt(process.env.ELECTRON_IS_DEV ?? '', 10) === 1;
 
     return isEnvironmentSet ? getFromEnvironment : !environment.production;
   }
@@ -32,7 +32,7 @@ export default class App {
   }
 
   private static onRedirect(event: any, url: string) {
-    if (url !== App.mainWindow.webContents.getURL()) {
+    if (url !== App.mainWindow?.webContents.getURL()) {
       // this is a normal external redirect, open it in a new browser window
       event.preventDefault();
       shell.openExternal(url);
@@ -63,7 +63,7 @@ export default class App {
     const height = Math.min(720, workAreaSize.height || 720);
 
     // Create the browser window.
-    App.mainWindow = new BrowserWindow({
+    const mainWindow = new BrowserWindow({
       width: width,
       height: height,
       show: false,
@@ -73,14 +73,15 @@ export default class App {
         preload: join(__dirname, 'main.preload.js'),
       },
     });
-    App.mainWindow.setMenu(null);
-    App.mainWindow.center();
+    App.mainWindow = mainWindow;
+    mainWindow.setMenu(null);
+    mainWindow.center();
     if (App.isDevelopmentMode()) {
-      App.mainWindow.webContents.openDevTools();
+      mainWindow.webContents.openDevTools();
     }
 
-    App.mainWindow.once('ready-to-show', () => {
-      App.mainWindow.show();
+    mainWindow.once('ready-to-show', () => {
+      mainWindow.show();
     });
 
     // handle all external redirects in a new browser window
@@ -89,13 +90,13 @@ export default class App {
     //   App.onRedirect(event, url);
     // });
 
-    App.mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    mainWindow.webContents.setWindowOpenHandler(({ url }) => {
       shell.openExternal(url);
       return { action: 'deny' };
     });
 
     // Emitted when the window is closed.
-    App.mainWindow.on('closed', () => {
+    mainWindow.on('closed', () => {
       // Dereference the window object, usually you would store windows
       // in an array if your app supports multi windows, this is the time
       // when you should delete the corresponding element.
@@ -106,9 +107,9 @@ export default class App {
   private static loadMainWindow() {
     // load the index.html of the app.
     if (!App.application.isPackaged) {
-      App.mainWindow.loadURL(`http://localhost:${rendererAppPort}`);
+      App.mainWindow?.loadURL(`http://localhost:${rendererAppPort}`);
     } else {
-      App.mainWindow.loadURL(
+      App.mainWindow?.loadURL(
         format({
           pathname: join(__dirname, '..', rendererAppName, 'index.html'),
           protocol: 'file:',

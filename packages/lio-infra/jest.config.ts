@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'lio-infra',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

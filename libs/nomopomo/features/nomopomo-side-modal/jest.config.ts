@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/nomopomo/features/nomopomo-side-modal',
   preset: '../../../../jest.preset.js',
   transform: {

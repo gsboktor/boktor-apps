@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/boktor-portfolio/features/menu-overlay',
   preset: '../../../../jest.preset.js',
   transform: {

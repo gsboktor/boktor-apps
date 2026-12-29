@@ -1,4 +1,4 @@
-/* eslint-disable */
+// oxlint-disable-next-line no-var -- a property of globalThis must be declared with var
 var __TEARDOWN_MESSAGE__: string;
 
 module.exports = async function () {
