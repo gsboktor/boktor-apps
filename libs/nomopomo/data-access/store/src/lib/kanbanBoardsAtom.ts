@@ -1,4 +1,5 @@
 import { atomWithStorage } from 'jotai/utils';
+import { parseSavedBoards } from './savedData/parseSavedData';
 import { DefaultKanbanBoards } from './types';
 import { generateKey } from './utils/generateKey';
 import { storage } from './utils/storage';
@@ -24,6 +25,6 @@ export const kanbanBoardsAtom = atomWithStorage<DefaultKanbanBoards>(
     Active: {},
     Done: {},
   },
-  storage<DefaultKanbanBoards>(),
+  storage(parseSavedBoards),
   { getOnInit: true },
 );

@@ -12,14 +12,14 @@ A Pomodoro timer with a kanban board: the user plans tasks, queues them and trac
 ## Structure
 
 - `nomopomo-dashboard` is the main screen. It combines the kanban, task queue, timer and modal features.
-- `data-access/store` contains all state as Jotai atoms. The types are in its `types` folder and the form schemas in its `schema`
+- `data-access/store` contains all state as Jotai atoms. The types are in its `types` folder and the `zod` schemas in its `schema`
   folder.
 - The app has no API. All user data is in `localStorage`, in keys that start with `nomo-`. Use `generateKey` to create a key.
 
 ## Unusual behavior
 
-- **Saved data has no version and no validation.** If you change the shape of a stored atom, the app reads old data with the new type.
-  Add a migration in the same change.
+- **Saved data has no version.** `data-access/store` checks it with `zod` when the app reads it, and replaces only the fields that are
+  wrong. If you change the shape of a stored atom, change its schema and its fallback in the same change.
 - A board's name is its key. A task repeats that key in `parentBoardKey`. Keep both the same when you move a task.
 - A board exists in three atoms: `kanbanBoardsAtom` (tasks), `boardEnumAtom` (order) and `kanbanConfigAtom` (theme). Use
   `createNewBoardAtom`, which updates all three.
