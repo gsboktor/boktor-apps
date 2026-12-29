@@ -20,8 +20,7 @@ paths:
 - `tools/oxlint/comments-plugin.mjs` reports inline comments, also in styled-components CSS. It permits tool directives, and a JSDoc at
   the top of a file or directly above a function or a top-level statement. It does not read YAML, HTML or CSS files.
 - `tools/scripts/check-modules.mjs` checks the tags, the reasons in disable comments, and `docs/module-index.md`.
-- The last blocks in `.oxlintrc.json` that turn a rule `off` are the exception list. It contains files that broke the rule before the
-  rule existed. Only remove files from it. When you repair a file, remove it in the same commit.
+- No file is exempt from a lint rule because of its age. Repair the code instead of adding a file to `.oxlintrc.json`.
 - After you change a lint rule, add a violation temporarily and check that lint reports it.
 
 ## TypeScript versions

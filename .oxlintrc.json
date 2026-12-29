@@ -711,13 +711,6 @@
         "playwright/valid-expect-in-promise": "error",
         "playwright/valid-title": "error"
       }
-    },
-    {
-      "files": ["packages/nomopomo-infra/src/functions/auth-handler/index.ts"],
-      "rules": {
-        "typescript/consistent-type-assertions": "off"
-      },
-      "plugins": ["typescript"]
     }
   ]
 }
