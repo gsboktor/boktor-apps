@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/boktor-playground/src",
   "projectType": "application",
-  "tags": ["scope:client"],
+  "tags": ["scope:boktor-playground", "type:app", "runtime:web"],
   "targets": {
     "serve": {
       "dependsOn": ["boktor-playground:build"],
@@ -12,7 +12,6 @@
         "buildTarget": "boktor-playground:build",
         "hmr": true,
         "webpackConfig": "packages/boktor-playground/webpack.config.js"
-        
       },
       "configurations": {
         "development": {
@@ -28,7 +27,7 @@
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "development",
       "configurations": {
-        "development":{
+        "development": {
           "optimization": false
         },
         "production": {
@@ -42,10 +41,7 @@
         "baseHref": "/",
         "main": "packages/boktor-playground/src/main.tsx",
         "tsConfig": "packages/boktor-playground/tsconfig.app.json",
-        "assets": [
-          "packages/boktor-playground/src/favicon.ico",
-          "packages/boktor-playground/src/assets"
-        ],
+        "assets": ["packages/boktor-playground/src/favicon.ico", "packages/boktor-playground/src/assets"],
         "scripts": [],
         "styles": ["packages/boktor-playground/src/styles.css"],
         "webpackConfig": "packages/boktor-playground/webpack.config.js"

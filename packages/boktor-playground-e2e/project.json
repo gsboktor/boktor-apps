@@ -2,6 +2,7 @@
   "name": "boktor-playground-e2e",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
+  "tags": ["scope:boktor-playground", "type:e2e", "runtime:node"],
   "sourceRoot": "packages/boktor-playground-e2e/src",
   "implicitDependencies": ["boktor-playground"],
   "// targets": "to see all targets run: nx show project boktor-playground-e2e --web",
