@@ -6,7 +6,7 @@ An early-stage product with a web app, a desktop app and an API. Only sign-in ex
 
 - `packages/lio`: the React app, built with Vite and styled with Tailwind. `bunx nx serve lio` uses port 4202, and preview uses 4300.
 - `packages/lio-desktop`: an Electron app that shows the web app. In development it loads http://localhost:4202, so start `lio` first.
-- `packages/lio-services`: the NestJS API, on port 4203.
+- `packages/lio-services`: the NestJS API, on port 4203. `bunx nx serve lio-services` runs it in Docker on port 3000.
 - `packages/lio-infra`: the CDK stack for the Cognito user pool. It does not host the web app or the API.
 - `packages/lio-e2e` (Playwright) and `packages/lio-services-e2e` (Jest): end-to-end tests.
 
@@ -19,12 +19,12 @@ An early-stage product with a web app, a desktop app and an API. Only sign-in ex
 
 ## Known problems
 
-- `NX_PUBLIC_GOOGLE_CLIENT_SECRET` is a secret with a public prefix. Only server code uses it. Do not use it in web code.
-- The API writes sign-in requests to the log, including passwords. Do not copy this pattern.
-- The unit tests of `lio`, `lio-services-auth` and `data-access-lio-services-auth` fail. They failed before the conventions existed.
+- The only test in `lio-services-e2e` is an Nx template that calls `/api`. That route does not exist, so the test fails.
 
 ## Environment variables
 
 - `packages/lio-services/src/app/app.module.ts` validates the API's variables when the API starts. Add new variables to that schema.
+- `GOOGLE_CLIENT_SECRET` is a secret, so it has no `NX_PUBLIC_` prefix. Nx puts `NX_PUBLIC_` values in the web build. The API reads all
+  its variables at runtime.
 - `lio-infra` uses `GOOGLE_AUTH_CLIENT_ID` and `GOOGLE_AUTH_CLIENT_SECRET`. A missing value does not stop the synth, because the PR job
   does not set them.

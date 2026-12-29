@@ -19,14 +19,12 @@ export class LioServicesAuthController {
   @Post('signIn')
   @HttpCode(HttpStatus.OK)
   async signIn(@Body() request: { email: string; password: string }) {
-    console.log('REQUEST =>', request);
     return await this.authService.signIn({ ...request });
   }
 
   @Post('signUp')
   @HttpCode(HttpStatus.OK)
   async signUp(@Body() request: { email: string; password: string; user_name: string }) {
-    console.log('REQUEST for signUp =>', request);
     return await this.authService.signUp({ ...request });
   }
 
