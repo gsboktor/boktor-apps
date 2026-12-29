@@ -1,4 +1,3 @@
-import { NewsFeed } from '@boktor-apps/boktor-playground/features/news-feed';
 import { TodoApp } from '@boktor-apps/boktor-playground/features/todo-app';
 import { VirtualList } from '@boktor-apps/boktor-playground/features/list-virtual';
 import styled from 'styled-components';
@@ -26,7 +25,6 @@ export function App() {
         <DataTreeContainer />
         <RichForm values={f} />
       </FolderBlobProvider> */}
-      <NewsFeed />
       <TodoApp />
       <VirtualList />
     </RootContainer>

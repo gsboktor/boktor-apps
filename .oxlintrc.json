@@ -354,7 +354,6 @@
         "libs/boktor-playground/features/folder-structure/**",
         "libs/boktor-playground/features/form/**",
         "libs/boktor-playground/features/list-virtual/**",
-        "libs/boktor-playground/features/news-feed/**",
         "libs/boktor-playground/features/object-lodash/**",
         "libs/boktor-playground/features/rich-form/**",
         "libs/boktor-playground/features/todo-app/**",
@@ -719,8 +718,6 @@
     },
     {
       "files": [
-        "libs/boktor-playground/features/news-feed/src/lib/store/newsFeedAtom.ts",
-        "libs/boktor-playground/features/news-feed/src/lib/store/searchCacheAtom.ts",
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
         "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
         "libs/nomopomo/data-access/store/src/lib/boardEnumAtom.ts",
@@ -777,8 +774,6 @@
         "libs/boktor-playground/data-access/store/src/lib/userStateAtom.ts",
         "libs/boktor-playground/features/folder-structure/src/lib/DataTreeContainer.tsx",
         "libs/boktor-playground/features/folder-structure/src/lib/FolderBlobContext.tsx",
-        "libs/boktor-playground/features/news-feed/src/lib/service/NewsService.ts",
-        "libs/boktor-playground/features/news-feed/src/lib/store/searchCacheAtom.ts",
         "libs/boktor-playground/features/rich-form/src/lib/RichForm.tsx",
         "libs/boktor-playground/features/rich-form/src/lib/hooks/useForm.ts",
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",

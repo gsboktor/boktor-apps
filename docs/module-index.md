@@ -7,7 +7,6 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/boktor-playground/features/folder-structure` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/form` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/list-virtual` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-playground/features/news-feed` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/object-lodash` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/rich-form` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/todo-app` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)

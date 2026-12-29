@@ -16,7 +16,6 @@
       "@boktor-apps/boktor-playground/features/folder-structure": ["./libs/boktor-playground/features/folder-structure/src/index.ts"],
       "@boktor-apps/boktor-playground/features/form": ["./libs/boktor-playground/features/form/src/index.ts"],
       "@boktor-apps/boktor-playground/features/list-virtual": ["./libs/boktor-playground/features/list-virtual/src/index.ts"],
-      "@boktor-apps/boktor-playground/features/news-feed": ["./libs/boktor-playground/features/news-feed/src/index.ts"],
       "@boktor-apps/boktor-playground/features/object-lodash": ["./libs/boktor-playground/features/object-lodash/src/index.ts"],
       "@boktor-apps/boktor-playground/features/rich-form": ["./libs/boktor-playground/features/rich-form/src/index.ts"],
       "@boktor-apps/boktor-playground/features/todo-app": ["./libs/boktor-playground/features/todo-app/src/index.ts"],
