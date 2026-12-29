@@ -7,7 +7,8 @@ export const useOutOfBounds = (ref: RefObject<HTMLElement>, onOutOfBounds: () =>
 
   useEffect(() => {
     const handleMouseDown = (ev: MouseEvent) => {
-      if (ref && !ref.current?.contains(ev.target as Element)) {
+      const isInside = ev.target instanceof Node && ref.current?.contains(ev.target);
+      if (ref && !isInside) {
         callbackFn.current?.();
       }
     };
