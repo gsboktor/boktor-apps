@@ -1,6 +1,7 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
-import { Status, Todo, TodosContext } from '../context/TodosContext';
+import { Status, Todo } from '../context/todo';
+import { useTodos } from '../context/TodosContext';
 
 const TodoItemContainer = styled.div`
   display: grid;
@@ -63,7 +64,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
   const [editable, setEditable] = useState<boolean>(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
-  const { updateTodo, deleteTodo } = useContext(TodosContext);
+  const { updateTodo, deleteTodo } = useTodos();
 
   useEffect(() => {
     if (inputRef.current) inputRef.current.value = todo.content;
@@ -74,11 +75,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
       <ActionsContainer>
         <button onClick={() => deleteTodo({ id: todo.id })}>Delete</button>
         <button onClick={() => setEditable(!editable)}>Edit</button>
-        <button
-          onClick={() =>
-            updateTodo({ ...todo, status: todo.status === Status.IN_PROGRESS ? Status.DONE : Status.IN_PROGRESS })
-          }
-        >
+        <button onClick={() => updateTodo({ ...todo, status: todo.status === Status.IN_PROGRESS ? Status.DONE : Status.IN_PROGRESS })}>
           {todo.status === Status.IN_PROGRESS ? 'Mark as Done' : 'Mark as In Progress'}
         </button>
         {editable && (
@@ -98,8 +95,7 @@ export const TodoItem = ({ todo }: { todo: Todo }) => {
         ref={inputRef}
         onKeyDown={(e) => {
           if (e.key === 'Enter') {
-            inputRef.current?.value !== todo.content &&
-              updateTodo({ ...todo, content: inputRef.current?.value ?? todo.content });
+            inputRef.current?.value !== todo.content && updateTodo({ ...todo, content: inputRef.current?.value ?? todo.content });
             setEditable(false);
           }
         }}
