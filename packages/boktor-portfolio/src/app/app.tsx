@@ -36,9 +36,9 @@ const RootContainer = styled.div<{ noise: string }>`
   box-sizing: border-box;
   background-color: #1d1d1d;
   background-image: url('${(props) => props.noise}');
-  background-size: 150px 150px; /* Adjust size as needed */
+  background-size: 150px 150px;
   background-blend-mode: soft-light;
-  opacity: 0.25; /* Adjust for subtlety */
+  opacity: 0.25;
 `;
 
 export function App() {

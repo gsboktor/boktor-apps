@@ -18,7 +18,7 @@ const DetailsDivider = styled(motion.div)`
   height: 100%;
   left: 0;
   flex: 1;
-  min-height: 100%; /* Add this to enforce minimum height */
+  min-height: 100%;
 `;
 
 export const ProjectDetailsContainer = ({ children }: { children: React.ReactNode }) => {
@@ -38,9 +38,9 @@ export const ProjectDetailsContainer = ({ children }: { children: React.ReactNod
           filter: 'blur(16px)',
           opacity: 0,
           borderRadius: 2,
-          height: '100%' /* Add explicit height to initial state */,
+          height: '100%',
         }}
-        animate={{ y: 0, filter: 'blur(0px)', opacity: 1, height: '100%', minHeight: '100%' /* Add to animate state as well */ }}
+        animate={{ y: 0, filter: 'blur(0px)', opacity: 1, height: '100%', minHeight: '100%' }}
         exit={{ y: -100, filter: 'blur(16px)', opacity: 0 }}
       />
       {children}

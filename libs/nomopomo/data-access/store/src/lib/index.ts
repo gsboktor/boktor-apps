@@ -6,6 +6,7 @@ export * from './createBoardFormAtom';
 export * from './createTaskFormAtom';
 export * from './defaultStore';
 export * from './kanbanAtom';
+export * from './kanbanBoardsAtom';
 export * from './kanbanConfigAtom';
 export * from './notificationAtom';
 export * from './overlayRefAtom';

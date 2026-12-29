@@ -17,55 +17,39 @@ interface NomopomoCfS3StackProps extends cdk.StackProps {
 }
 
 export class NomopomoCfS3Stack extends cdk.Stack {
-  private readonly provisionLambdaAuthorizer = (envConfig: EnvironmentConfig): cloudfront.experimental.EdgeFunction | undefined => {
-    if (envConfig.environment != 'prod') {
-      const { basicAuthUsername, basicAuthPassword } = envConfig;
-      if (basicAuthUsername === undefined || basicAuthPassword === undefined) {
-        throw new Error('Set LAMBDA_BASIC_AUTH_USERNAME and LAMBDA_BASIC_AUTH_PASSWORD to synthesize a non-production stack');
-      }
-
-      const authSecret = new BasicAuthSecret(this, `nomopomo-basic-auth-construct-${envConfig.environment}`, {
-        env: envConfig.environment,
-        username: basicAuthUsername,
-        password: basicAuthPassword,
-      });
-
-      const authLambdaRole = new iam.Role(this, `nomopomo-auth-lambda-role-${envConfig.environment}`, {
-        assumedBy: new iam.CompositePrincipal(
-          new iam.ServicePrincipal('lambda.amazonaws.com'),
-          new iam.ServicePrincipal('edgelambda.amazonaws.com'),
-        ),
-        managedPolicies: [
-          iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole'),
-          iam.ManagedPolicy.fromAwsManagedPolicyName('SecretsManagerReadWrite'),
-        ],
-      });
-
-      authSecret.basicAuthSecret.grantRead(authLambdaRole);
-      authSecret.encryptKey.grantDecrypt(authLambdaRole);
-
-      const authLambdaAtEdge = new cloudfront.experimental.EdgeFunction(
-        this,
-        `nomopomo-authorizer-function-${envConfig.environment}`,
-        {
-          runtime: lambda.Runtime.NODEJS_18_X,
-          handler: 'index.handler',
-          role: authLambdaRole,
-          code: lambda.Code.fromAsset(path.join(__dirname, './functions/auth-handler')),
-        },
-      );
-
-      return authLambdaAtEdge;
-    }
-    return undefined;
-  };
-
   constructor(scope: Construct, id: string, props: NomopomoCfS3StackProps) {
     super(scope, id, props);
 
-    // Create the S3 bucket
-    const websiteBucket = new s3.Bucket(this, `nomopomo-web-bucket-resource-${props.environmentConfig.environment}`, {
-      bucketName: `nomopomo-web-static-${props.environmentConfig.environment}`,
+    const { environmentConfig } = props;
+    const { environment } = environmentConfig;
+
+    const websiteBucket = this.createWebsiteBucket(environment);
+    const lambdaAuthorizer = this.createLambdaAuthorizer(environmentConfig);
+    const distribution = this.createDistribution(environment, websiteBucket, lambdaAuthorizer);
+
+    const { userPool, userPoolClient } = new CognitoUserPool(this, {
+      id: `nomopomo-cognito-user-pool-construct-${environment}`,
+      env: environment,
+    });
+
+    new s3deploy.BucketDeployment(this, `DeployNomopomoStaticAssets-${environment}`, {
+      sources: [s3deploy.Source.asset('../../dist/packages/nomopomo')],
+      destinationBucket: websiteBucket,
+      distribution: distribution,
+      distributionPaths: ['/*'],
+    });
+
+    this.addOutput('Nomopomo Userpool Id', userPool.userPoolId, 'User pool id for Nomopomo users.');
+    this.addOutput('Nomopomo Userpool Client Id', userPoolClient.userPoolClientId, 'User pool client id for Nomopomo userpool');
+    this.addOutput('DistributionDomainName', distribution.distributionDomainName, 'Website URL');
+    this.addOutput('S3ObjectDomainName', websiteBucket.bucketDomainName, 'Bucket URL');
+
+    this.addTags(environment);
+  }
+
+  private createWebsiteBucket(environment: string): s3.Bucket {
+    return new s3.Bucket(this, `nomopomo-web-bucket-resource-${environment}`, {
+      bucketName: `nomopomo-web-static-${environment}`,
       removalPolicy: cdk.RemovalPolicy.DESTROY,
       autoDeleteObjects: true,
       blockPublicAccess: new s3.BlockPublicAccess({
@@ -77,11 +61,53 @@ export class NomopomoCfS3Stack extends cdk.Stack {
       objectOwnership: s3.ObjectOwnership.BUCKET_OWNER_ENFORCED,
       enforceSSL: true,
     });
+  }
 
-    const lambdaAuthorizer = this.provisionLambdaAuthorizer(props.environmentConfig);
+  private createLambdaAuthorizer(environmentConfig: EnvironmentConfig): cloudfront.experimental.EdgeFunction | undefined {
+    const { environment, basicAuthUsername, basicAuthPassword } = environmentConfig;
+    if (environment === 'prod') return undefined;
 
-    // Create CloudFront distribution
-    const distribution = new cloudfront.Distribution(this, `nomopomo-cfn-distribution-${props.environmentConfig.environment}`, {
+    if (basicAuthUsername === undefined || basicAuthPassword === undefined) {
+      throw new Error('Set LAMBDA_BASIC_AUTH_USERNAME and LAMBDA_BASIC_AUTH_PASSWORD to synthesize a non-production stack');
+    }
+
+    const authSecret = new BasicAuthSecret(this, `nomopomo-basic-auth-construct-${environment}`, {
+      env: environment,
+      username: basicAuthUsername,
+      password: basicAuthPassword,
+    });
+
+    return new cloudfront.experimental.EdgeFunction(this, `nomopomo-authorizer-function-${environment}`, {
+      runtime: lambda.Runtime.NODEJS_18_X,
+      handler: 'index.handler',
+      role: this.createAuthorizerRole(environment, authSecret),
+      code: lambda.Code.fromAsset(path.join(__dirname, './functions/auth-handler')),
+    });
+  }
+
+  private createAuthorizerRole(environment: string, authSecret: BasicAuthSecret): iam.Role {
+    const role = new iam.Role(this, `nomopomo-auth-lambda-role-${environment}`, {
+      assumedBy: new iam.CompositePrincipal(
+        new iam.ServicePrincipal('lambda.amazonaws.com'),
+        new iam.ServicePrincipal('edgelambda.amazonaws.com'),
+      ),
+      managedPolicies: [
+        iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole'),
+        iam.ManagedPolicy.fromAwsManagedPolicyName('SecretsManagerReadWrite'),
+      ],
+    });
+
+    authSecret.basicAuthSecret.grantRead(role);
+    authSecret.encryptKey.grantDecrypt(role);
+    return role;
+  }
+
+  private createDistribution(
+    environment: string,
+    websiteBucket: s3.Bucket,
+    lambdaAuthorizer?: cloudfront.experimental.EdgeFunction,
+  ): cloudfront.Distribution {
+    return new cloudfront.Distribution(this, `nomopomo-cfn-distribution-${environment}`, {
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(websiteBucket),
         edgeLambdas: lambdaAuthorizer && [
@@ -104,42 +130,17 @@ export class NomopomoCfS3Stack extends cdk.Stack {
         },
       ],
     });
+  }
 
-    const userPoolConstruct = new CognitoUserPool(this, {
-      id: `nomopomo-cognito-user-pool-construct-${props.environmentConfig.environment}`,
-      env: props.environmentConfig.environment,
-    });
+  private addOutput(id: string, value: string, description: string): void {
+    new cdk.CfnOutput(this, id, { value, description });
+  }
 
-    new s3deploy.BucketDeployment(this, `DeployNomopomoStaticAssets-${props.environmentConfig.environment}`, {
-      sources: [s3deploy.Source.asset('../../dist/packages/nomopomo')],
-      destinationBucket: websiteBucket,
-      distribution: distribution,
-      distributionPaths: ['/*'],
-    });
-
-    new cdk.CfnOutput(this, 'Nomopomo Userpool Id', {
-      value: userPoolConstruct.userPool.userPoolId,
-      description: 'User pool id for Nomopomo users.',
-    });
-
-    new cdk.CfnOutput(this, 'Nomopomo Userpool Client Id', {
-      value: userPoolConstruct.userPoolClient.userPoolClientId,
-      description: 'User pool client id for Nomopomo userpool',
-    });
-
-    new cdk.CfnOutput(this, 'DistributionDomainName', {
-      value: distribution.distributionDomainName,
-      description: 'Website URL',
-    });
-
-    new cdk.CfnOutput(this, 'S3ObjectDomainName', {
-      value: websiteBucket.bucketDomainName,
-      description: 'Bucket URL',
-    });
-
-    cdk.Tags.of(this).add('Environment', props.environmentConfig.environment);
-    cdk.Tags.of(this).add('Project', 'nomopomo');
-    cdk.Tags.of(this).add('ManagedBy', 'CDK');
-    cdk.Tags.of(this).add('Author', 'George Boktor');
+  private addTags(environment: string): void {
+    const tags = cdk.Tags.of(this);
+    tags.add('Environment', environment);
+    tags.add('Project', 'nomopomo');
+    tags.add('ManagedBy', 'CDK');
+    tags.add('Author', 'George Boktor');
   }
 }

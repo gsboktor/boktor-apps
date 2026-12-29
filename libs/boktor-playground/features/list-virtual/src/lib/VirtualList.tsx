@@ -22,7 +22,7 @@ const ListItem = styled.li`
   position: absolute;
 `;
 
-/*
+/**
  * To implement virtualization, consider these key concepts:
  *
  * 1. Viewport dimensions
@@ -52,7 +52,6 @@ const ListItem = styled.li`
  * - Visible count = Math.ceil(viewportHeight / itemHeight)
  * - Buffer = 1-2 viewports worth of items
  */
-
 export const VirtualList = () => {
   const [items] = useState(() => [...data]);
   const [itemCount, setItemCount] = useState(0);
@@ -80,7 +79,7 @@ export const VirtualList = () => {
 
   const subList = items.slice(itemListRangeStart.current ?? 0, Math.min(itemListRangeStart.current + itemCount, items.length));
 
-  const invisibleHeight = (items.length - (itemListRangeStart.current ?? 0) + itemCount) * height; // 10, start = 2, end = 6
+  const invisibleHeight = (items.length - (itemListRangeStart.current ?? 0) + itemCount) * height;
 
   return (
     <Container ref={containerRef} onScroll={(e) => onScrollChange(e)}>

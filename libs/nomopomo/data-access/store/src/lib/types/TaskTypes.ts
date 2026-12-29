@@ -1,30 +1,10 @@
-export type TaskCheckList = {
-  id: string;
-  estCycleCount: number;
-  name: string;
-  isCompleted: boolean;
-};
+import type { z } from 'zod';
+import type { taskCheckListSchema, taskSchema, taskTagSchema } from '../schema/taskSchema';
 
-export type TaskTag = {
-  id: number;
-  label: string;
-  mainColor: string;
-  icon: string;
-};
+export type TaskCheckList = z.infer<typeof taskCheckListSchema>;
 
-export type Task = {
-  id: string;
-  icon?: string;
-  name: string;
-  createdAt: number;
-  desc: string;
-  completedCycles: number;
-  estimatedCycles?: number;
-  tags: TaskTag[];
-  checklist?: TaskCheckList[];
-  queued?: boolean;
-  index: number;
-  parentBoardKey: string;
-};
+export type TaskTag = z.infer<typeof taskTagSchema>;
+
+export type Task = z.infer<typeof taskSchema>;
 
 export type AccessibleTaskMap = { [id: string]: Task };

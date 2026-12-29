@@ -1,0 +1,209 @@
+name: boktor-apps-checks
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NX_NO_CLOUD: true
+  E2E_EXCLUDE: nomopomo-e2e,lio-e2e,lio-services-e2e,boktor-playground-e2e
+
+jobs:
+  lint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - &checkout
+        name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - &setup-node
+        name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - &setup-bun
+        name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - &install
+        name: Install dependencies
+        run: bun install
+
+      - name: Lint
+        run: bun run lint
+
+  typecheck:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *install
+
+      - name: Typecheck
+        run: bun run typecheck
+
+  test-and-build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *install
+
+      - name: Test and build affected projects
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+        run: bunx nx affected -t test build --base="origin/$BASE_BRANCH" --head=HEAD
+
+  e2e-plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      browsers: ${{ steps.plan.outputs.browsers }}
+      projects: ${{ steps.plan.outputs.projects }}
+    steps:
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *install
+
+      - name: Find affected e2e projects
+        id: plan
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_BRANCH" ]; then
+            base=$(git rev-parse "origin/$BASE_BRANCH")
+            browsers='["chromium"]'
+          else
+            browsers='["chromium","firefox","webkit"]'
+            base=$(git rev-list --max-parents=0 HEAD | tail -n 1)
+          fi
+          projects=$(bunx nx show projects --affected --with-target=e2e --base="$base" --head=HEAD --exclude="$E2E_EXCLUDE" --json)
+          echo "Base: $base. Affected e2e projects: $projects"
+          {
+            echo "base=$base"
+            echo "browsers=$browsers"
+            echo "projects=$projects"
+          } >> "$GITHUB_OUTPUT"
+
+  e2e:
+    needs: e2e-plan
+    if: needs.e2e-plan.outputs.projects != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(needs.e2e-plan.outputs.browsers) }}
+        shard: [1, 2]
+    steps:
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *install
+
+      - name: Install browser
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: bunx playwright install --with-deps "$BROWSER"
+
+      - name: Run e2e tests
+        env:
+          BASE: ${{ needs.e2e-plan.outputs.base }}
+          BROWSER: ${{ matrix.browser }}
+          SHARD: ${{ matrix.shard }}/2
+        run: bunx nx affected -t e2e --base="$BASE" --head=HEAD --exclude="$E2E_EXCLUDE" --parallel=1 -- --project="$BROWSER" --shard="$SHARD"
+
+      - name: Upload blob reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-blob-${{ matrix.browser }}-${{ matrix.shard }}
+          path: dist/.playwright/packages/*/blob-report
+          include-hidden-files: true
+          retention-days: 1
+
+  e2e-report:
+    needs: e2e
+    continue-on-error: true
+    if: ${{ !cancelled() && needs.e2e.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *install
+
+      - name: Download blob reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: e2e-blob-*
+          path: blob-reports
+          merge-multiple: true
+
+      - name: Merge the reports of each project
+        run: |
+          shopt -s nullglob
+          for dir in blob-reports/*/; do
+            project=$(basename "$dir")
+            PLAYWRIGHT_HTML_OUTPUT_DIR="$PWD/e2e-report/$project" bunx playwright merge-reports --reporter=html "$dir/blob-report"
+          done
+
+      - name: Upload HTML reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: e2e-report
+          retention-days: 14
+
+  pr-checks:
+    needs: [lint, typecheck, test-and-build, e2e-plan, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      PR_RESULT: ${{ github.event_name == 'pull_request' && 'success' || 'skipped' }}
+      E2E_RESULT: ${{ needs.e2e-plan.outputs.projects == '[]' && 'skipped' || 'success' }}
+      LINT: ${{ needs.lint.result }}
+      TYPECHECK: ${{ needs.typecheck.result }}
+      TEST_AND_BUILD: ${{ needs.test-and-build.result }}
+      E2E_PLAN: ${{ needs.e2e-plan.result }}
+      E2E: ${{ needs.e2e.result }}
+    steps:
+      - name: Check the result of each job
+        run: |
+          status=0
+          expect() {
+            echo "$1: $2 (expected: $3)"
+            if [ "$2" != "$3" ]; then status=1; fi
+          }
+          expect lint "$LINT" "$PR_RESULT"
+          expect typecheck "$TYPECHECK" "$PR_RESULT"
+          expect test-and-build "$TEST_AND_BUILD" "$PR_RESULT"
+          expect e2e-plan "$E2E_PLAN" success
+          expect e2e "$E2E" "$E2E_RESULT"
+          exit "$status"

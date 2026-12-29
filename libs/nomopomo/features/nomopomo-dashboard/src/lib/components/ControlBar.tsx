@@ -21,9 +21,7 @@ const MainControllersContainer = styled(motion.div)<{ $gradient: string }>`
   margin: auto;
   border-radius: 36px;
   backdrop-filter: blur(8px);
-  /* background: ${({ $gradient }) => $gradient}; */
   background: linear-gradient(#ffcd62a8, #ffcd62a8), url(${Turbulence});
-  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
   z-index: 10000;
 `;
 
@@ -45,9 +43,6 @@ export const ControlBar = () => {
   return (
     <MainControllersContainer
       $gradient={gradientString}
-      // animate={{
-      //   background: gradientString,
-      // }}
       transition={{
         duration: 0.3,
         ease: 'easeInOut',

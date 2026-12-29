@@ -17,7 +17,5 @@ const CONFIG: Record<string, Config> = {
 };
 
 export const getKanbanConfigDefaults = () => {
-  return store
-    .get(boardEnumAtom)
-    .reduce((acc, curr) => ({ ...acc, [curr]: CONFIG[curr] ?? { taskCount: 0 } }), {} as BoardConfig);
+  return store.get(boardEnumAtom).reduce<BoardConfig>((acc, curr) => ({ ...acc, [curr]: CONFIG[curr] ?? { taskCount: 0 } }), {});
 };

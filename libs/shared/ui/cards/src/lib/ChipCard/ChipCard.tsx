@@ -2,12 +2,10 @@ import React from 'react';
 import styled, { keyframes } from 'styled-components';
 
 export const getComplementaryColors = (hexColor: string) => {
-  // Convert hex to RGB
   const r = parseInt(hexColor.slice(1, 3), 16);
   const g = parseInt(hexColor.slice(3, 5), 16);
   const b = parseInt(hexColor.slice(5, 7), 16);
 
-  // Generate complementary colors by rotating hue
   const complement1 = `hsl(${(r + 120) % 360}, ${g}%, ${b}%)`;
   const complement2 = `hsl(${(r + 240) % 360}, ${g}%, ${b}%)`;
 

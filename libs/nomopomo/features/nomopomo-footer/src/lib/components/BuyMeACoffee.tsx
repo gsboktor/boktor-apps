@@ -29,7 +29,7 @@ const BlurObject = styled.div`
 
 const Image = styled.img`
   max-width: 164px;
-  position: relative; // Add this
+  position: relative;
   &:hover {
     transform: scale(1.075);
   }

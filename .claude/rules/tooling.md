@@ -17,6 +17,8 @@ paths:
 - `@nx/enforce-module-boundaries` runs as an oxlint JS plugin. It reads the cached Nx project graph and silently skips itself when
   there is no graph. The lint script runs `nx show projects` first for this reason.
 - `import` must stay in the top-level `plugins` list. Without it, `import/no-cycle` silently reports nothing.
+- `tools/oxlint/comments-plugin.mjs` reports inline comments, also in styled-components CSS. It permits tool directives, and a JSDoc at
+  the top of a file or directly above a function or a top-level statement. It does not read YAML, HTML or CSS files.
 - `tools/scripts/check-modules.mjs` checks the tags, the reasons in disable comments, and `docs/module-index.md`.
 - The last blocks in `.oxlintrc.json` that turn a rule `off` are the exception list. It contains files that broke the rule before the
   rule existed. Only remove files from it. When you repair a file, remove it in the same commit.

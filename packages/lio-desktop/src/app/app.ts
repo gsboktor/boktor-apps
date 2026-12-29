@@ -5,8 +5,6 @@ import { environment } from '../environments/environment';
 import { rendererAppName, rendererAppPort } from './constants';
 
 export default class App {
-  // Keep a global reference of the window object, if you don't, the window will
-  // be closed automatically when the JavaScript object is garbage collected.
   static mainWindow: Electron.BrowserWindow | null;
   static application: Electron.App;
   static BrowserWindow: typeof BrowserWindow;
@@ -25,24 +23,17 @@ export default class App {
   }
 
   private static onClose() {
-    // Dereference the window object, usually you would store windows
-    // in an array if your app supports multi windows, this is the time
-    // when you should delete the corresponding element.
     App.mainWindow = null;
   }
 
-  private static onRedirect(event: any, url: string) {
+  private static onRedirect(event: Electron.Event, url: string) {
     if (url !== App.mainWindow?.webContents.getURL()) {
-      // this is a normal external redirect, open it in a new browser window
       event.preventDefault();
       shell.openExternal(url);
     }
   }
 
   private static onReady() {
-    // This method will be called when Electron has finished
-    // initialization and is ready to create browser windows.
-    // Some APIs can only be used after this event occurs.
     if (rendererAppName) {
       App.initMainWindow();
       App.loadMainWindow();
@@ -50,8 +41,6 @@ export default class App {
   }
 
   private static onActivate() {
-    // On macOS it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
     if (App.mainWindow === null) {
       App.onReady();
     }
@@ -62,7 +51,6 @@ export default class App {
     const width = Math.min(1280, workAreaSize.width || 1280);
     const height = Math.min(720, workAreaSize.height || 720);
 
-    // Create the browser window.
     const mainWindow = new BrowserWindow({
       width: width,
       height: height,
@@ -84,28 +72,17 @@ export default class App {
       mainWindow.show();
     });
 
-    // handle all external redirects in a new browser window
-    // App.mainWindow.webContents.on('will-navigate', App.onRedirect);
-    // App.mainWindow.webContents.on('will-redirect', (event, url, frameName, disposition, options) => {
-    //   App.onRedirect(event, url);
-    // });
-
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
       shell.openExternal(url);
       return { action: 'deny' };
     });
 
-    // Emitted when the window is closed.
     mainWindow.on('closed', () => {
-      // Dereference the window object, usually you would store windows
-      // in an array if your app supports multi windows, this is the time
-      // when you should delete the corresponding element.
       App.mainWindow = null;
     });
   }
 
   private static loadMainWindow() {
-    // load the index.html of the app.
     if (!App.application.isPackaged) {
       App.mainWindow?.loadURL(`http://localhost:${rendererAppPort}`);
     } else {
@@ -120,16 +97,11 @@ export default class App {
   }
 
   static main(app: Electron.App, browserWindow: typeof BrowserWindow) {
-    // we pass the Electron.App object and the
-    // Electron.BrowserWindow into this function
-    // so this class has no dependencies. This
-    // makes the code easier to write tests for
-
     App.BrowserWindow = browserWindow;
     App.application = app;
 
-    App.application.on('window-all-closed', App.onWindowAllClosed); // Quit when all windows are closed.
-    App.application.on('ready', App.onReady); // App is ready to load data
-    App.application.on('activate', App.onActivate); // App is activated
+    App.application.on('window-all-closed', App.onWindowAllClosed);
+    App.application.on('ready', App.onReady);
+    App.application.on('activate', App.onActivate);
   }
 }

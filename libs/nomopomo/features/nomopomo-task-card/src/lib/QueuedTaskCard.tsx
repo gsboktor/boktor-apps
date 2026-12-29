@@ -37,9 +37,6 @@ export const QueuedTaskCard = memo(({ task }: { task: Task; id: string }) => {
         exit={{ scale: 0.7, opacity: 0, transition: { duration: 0.2 } }}
         style={dragStyle}
       >
-        {/* <DragWrapper {...listeners} {...attributes}>
-          <DragAndDropComponent width={24} height={20} />
-        </DragWrapper> */}
         <QueuedTaskCardMainContent theme={theme} task={task} isActive={isActive} />
       </QueuedCardContainer>
       <QueuedTaskDetailsBar task={task} theme={theme ?? '#D6D6D6'} />

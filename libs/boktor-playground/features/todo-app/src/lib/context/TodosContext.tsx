@@ -1,26 +1,8 @@
 import { compareAsc, format } from 'date-fns';
-import { createContext, useCallback, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { fetchTodos } from './fetchTodos';
-
-export enum Status {
-  IN_PROGRESS = 'IN_PROGRESS',
-  DONE = 'DONE',
-}
-
-export type Todo = {
-  id: string;
-  content: string;
-  status: Status;
-  created_at: string;
-  updated_at: string;
-};
-
-export type CreateTodoPayload = Pick<Todo, 'content'>;
-
-export type UpdateTodoPayload = Omit<Todo, 'created_at' | 'updated_at'>;
-
-export type DeleteTodoPayload = Pick<Todo, 'id'>;
+import { CreateTodoPayload, DeleteTodoPayload, Status, Todo, UpdateTodoPayload } from './todo';
 
 export type TodosContextType = {
   addTodo: (todo: CreateTodoPayload) => void;
@@ -32,7 +14,14 @@ export type TodosContextType = {
   setCurrPage: React.Dispatch<React.SetStateAction<number>>;
 };
 
-export const TodosContext = createContext<TodosContextType>({} as TodosContextType);
+const TodosContext = createContext<TodosContextType | null>(null);
+
+export const useTodos = () => {
+  const context = useContext(TodosContext);
+  if (!context) throw new Error('useTodos needs a TodosProvider above it');
+
+  return context;
+};
 
 const OFF_SET = 5;
 
@@ -43,21 +32,15 @@ export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
   const addTodo = useCallback(
     (todo: CreateTodoPayload) => {
       const created_at = format(Date.now(), 'PPpp');
-      const payload = {
+      const payload: Todo = {
         id: uuidv4(),
         created_at: created_at,
         updated_at: created_at,
         content: todo.content,
         status: Status.IN_PROGRESS,
-      } as Todo;
+      };
 
-      if (!sessionStorage.getItem('todos')) {
-        sessionStorage.setItem('todos', JSON.stringify([payload]));
-      } else {
-        const currTodos = JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
-        currTodos.push(payload);
-        sessionStorage.setItem('todos', JSON.stringify(currTodos));
-      }
+      sessionStorage.setItem('todos', JSON.stringify([...fetchTodos(), payload]));
 
       setTodos((prev) => [...prev, payload]);
     },
@@ -71,7 +54,7 @@ export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
 
       todos[idx] = { ...todos[idx], ...updatedTodo, updated_at: updated_at };
 
-      const currTodos = JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
+      const currTodos = fetchTodos();
       const sessionIdx = currTodos.findIndex((todo) => todo.id === updatedTodo.id);
 
       currTodos[sessionIdx] = { ...todos[idx], ...updatedTodo, updated_at: updated_at };
@@ -84,7 +67,7 @@ export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
 
   const deleteTodo = useCallback(
     (deleteTodo: DeleteTodoPayload) => {
-      const cachedTodos = JSON.parse(sessionStorage.getItem('todos')!) as Todo[];
+      const cachedTodos = fetchTodos();
       const removeIdx = cachedTodos.findIndex((todo) => todo.id === deleteTodo.id);
 
       cachedTodos.splice(removeIdx, 1);
@@ -99,19 +82,16 @@ export const TodosProvider = ({ children }: { children: React.ReactNode }) => {
     [todos, setTodos],
   );
 
-  const value = useMemo(
-    () =>
-      ({
-        maxPages: Math.ceil(todos.length / OFF_SET),
-        currPage: currPage,
-        setCurrPage,
-        addTodo: addTodo,
-        updateTodo: updateTodo,
-        deleteTodo: deleteTodo,
-        todos: todos
-          .sort((t1, t2) => compareAsc(t2.updated_at, t1.updated_at))
-          .slice(currPage * OFF_SET, currPage * OFF_SET + OFF_SET),
-      } as TodosContextType),
+  const value = useMemo<TodosContextType>(
+    () => ({
+      maxPages: Math.ceil(todos.length / OFF_SET),
+      currPage: currPage,
+      setCurrPage,
+      addTodo: addTodo,
+      updateTodo: updateTodo,
+      deleteTodo: deleteTodo,
+      todos: todos.sort((t1, t2) => compareAsc(t2.updated_at, t1.updated_at)).slice(currPage * OFF_SET, currPage * OFF_SET + OFF_SET),
+    }),
 
     [addTodo, updateTodo, deleteTodo, todos, currPage, setCurrPage],
   );
