@@ -1,12 +1,8 @@
 import { GetSecretValueCommand, SecretsManagerClient } from '@aws-sdk/client-secrets-manager';
 import { CloudFrontRequest, CloudFrontRequestEvent, CloudFrontResponse } from 'aws-lambda';
+import { AuthCredentials, parseAuthCredentials } from './parseAuthCredentials';
 
 const secretsManager = new SecretsManagerClient({ region: 'us-east-1' });
-
-interface AuthCredentials {
-  username: string;
-  password: string;
-}
 
 const getAuthCredentials = async (): Promise<AuthCredentials> => {
   const secretName = 'nomopomo-basic-auth-secret';
@@ -19,11 +15,7 @@ const getAuthCredentials = async (): Promise<AuthCredentials> => {
     throw new Error('Secret value is empty');
   }
 
-  const parsed = JSON.parse(response.SecretString) as AuthCredentials;
-
-  if (!parsed.username || !parsed.password) throw new Error('Value was not parsed properly');
-
-  return parsed;
+  return parseAuthCredentials(response.SecretString);
 };
 
 const handler = async (event: CloudFrontRequestEvent): Promise<CloudFrontRequest | (CloudFrontResponse & { body?: string })> => {
