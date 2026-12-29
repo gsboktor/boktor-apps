@@ -16,7 +16,7 @@
         "serveTargetName": "serve",
         "previewTargetName": "preview"
       },
-      "exclude": ["packages/lio-services/**/*"]
+      "exclude": ["apps/lio-services/**/*"]
     },
     {
       "plugin": "@nx/playwright/plugin",
@@ -29,7 +29,7 @@
       "options": {
         "targetName": "test"
       },
-      "exclude": ["packages/lio-infra-e2e/**/*", "packages/lio-services-e2e/**/*"]
+      "exclude": ["apps/lio-infra-e2e/**/*", "apps/lio-services-e2e/**/*"]
     },
     {
       "plugin": "@nx/vite/plugin",

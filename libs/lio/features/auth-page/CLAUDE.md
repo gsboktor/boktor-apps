@@ -7,4 +7,4 @@ Exports `AuthPage`, the page where a visitor creates an account or chooses Googl
 - A field shows its error after the user leaves it, and hides it when the user types in it again.
 - Known problem: when the user repairs a password mismatch in the password field, "Passwords do not match" stays on the confirmation
   field, although the submit button is enabled.
-- Tailwind finds the class names through the `@source` lines in `packages/lio/src/styles.css`.
+- Tailwind finds the class names through the `@source` lines in `apps/lio/src/styles.css`.

@@ -36,7 +36,7 @@ function findFiles(dir, matches) {
 }
 
 function findInWorkspace(matches) {
-  return ['libs', 'packages'].flatMap((dir) => findFiles(join(root, dir), matches)).sort();
+  return ['libs', 'apps'].flatMap((dir) => findFiles(join(root, dir), matches)).sort();
 }
 
 function readPurpose(moduleDir) {

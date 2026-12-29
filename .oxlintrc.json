@@ -380,10 +380,10 @@
         "libs/shared/ui/modal/**",
         "libs/shared/ui/pop-over/**",
         "libs/shared/ui/scroll-carousel/**",
-        "packages/boktor-playground/**",
-        "packages/boktor-portfolio/**",
-        "packages/lio/**",
-        "packages/nomopomo/**"
+        "apps/boktor-playground/**",
+        "apps/boktor-portfolio/**",
+        "apps/lio/**",
+        "apps/nomopomo/**"
       ],
       "rules": {
         "array-callback-return": "warn",
@@ -617,12 +617,7 @@
       "plugins": ["react"]
     },
     {
-      "files": [
-        "packages/boktor-playground-e2e/**",
-        "packages/boktor-portfolio-e2e/**",
-        "packages/lio-e2e/**",
-        "packages/nomopomo-e2e/**"
-      ],
+      "files": ["apps/boktor-playground-e2e/**", "apps/boktor-portfolio-e2e/**", "apps/lio-e2e/**", "apps/nomopomo-e2e/**"],
       "jsPlugins": ["eslint-plugin-playwright"],
       "globals": {
         "AbortController": "readonly",
