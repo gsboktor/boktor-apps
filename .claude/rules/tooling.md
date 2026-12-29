@@ -38,7 +38,7 @@ paths:
 ## Vite
 
 - Each React app gets its configuration from `reactAppConfig` in `tools/vite/react-app-config.mts`. Put only the differences of the app
-  in its `vite.config.mts`.
+  in its `vite.config.mts`. `nx sync:check` fails when an app does not use it, and `nx sync` repairs the app.
 - Browser code reads variables from `process.env`, not from `import.meta.env`, because Jest cannot read `import.meta`. Only names that
   start with `NX_PUBLIC_` are available.
 - An SVG import gives the file URL as the default export and the component as `ReactComponent`. `svg-components.mts` does this.
@@ -48,10 +48,10 @@ paths:
 
 ## Lighthouse
 
-- Each project in `apps/` with the tags `type:app` and `runtime:web` gets a `lighthouse` target from `tools/lighthouse/nx-plugin.cjs`.
-  A new app needs no configuration. Run the audit with `bunx nx lighthouse <app>`.
-- `tools/lighthouse/lighthouserc.cjs` has the default limits, which a new app from the Nx generator passes. By default, the audit opens
-  only `/`. Use `APP_SETTINGS` in that file to add the other pages of an app, or to make its limits stricter.
+- Each project in `apps/` with the tags `type:app` and `runtime:web` gets a `lighthouse` target from `tools/nx-plugin`. A new app needs
+  no configuration. Run the audit with `bunx nx lighthouse <app>`.
+- `tools/lighthouse/lighthouserc.cjs` has the default limits, which a new app from `tools/nx-plugin` passes. By default, the audit
+  opens only `/`. Use `APP_SETTINGS` in that file to add the other pages of an app. The lower limits there are for older apps.
 - Do not lower a limit to make a PR pass.
 - A performance score below its limit is only a warning, because it changes between runs. The other limits stop the PR.
 - The plugin entry in `nx.json` excludes the deprecated apps.

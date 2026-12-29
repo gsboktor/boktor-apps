@@ -39,7 +39,7 @@
       }
     },
     {
-      "plugin": "./tools/lighthouse/nx-plugin.cjs",
+      "plugin": "@boktor-apps/nx-plugin",
       "exclude": ["apps/lio/**/*", "apps/nomopomo/**/*"]
     }
   ],
@@ -80,5 +80,13 @@
       }
     }
   },
-  "analytics": false
+  "analytics": false,
+  "sync": {
+    "globalGenerators": ["@boktor-apps/nx-plugin:shared-vite-config"],
+    "generatorOptions": {
+      "@boktor-apps/nx-plugin:shared-vite-config": {
+        "exclude": ["lio"]
+      }
+    }
+  }
 }

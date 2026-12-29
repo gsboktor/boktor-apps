@@ -36,7 +36,7 @@ function findFiles(dir, matches) {
 }
 
 function findInWorkspace(matches) {
-  return ['libs', 'apps'].flatMap((dir) => findFiles(join(root, dir), matches)).sort();
+  return ['libs', 'apps', 'tools'].flatMap((dir) => findFiles(join(root, dir), matches)).sort();
 }
 
 function readPurpose(moduleDir) {
@@ -62,6 +62,7 @@ function readKnownTags() {
 function expectedTags({ path }, knownTags) {
   const [area, name, folder] = path.split('/');
   if (area === 'libs') return [`scope:${productAliases[name] ?? name}`, `type:${typeByFolder[folder]}`];
+  if (area === 'tools') return ['scope:shared'];
   const products = [...knownTags].filter((tag) => tag.startsWith('scope:')).map((tag) => tag.slice('scope:'.length));
   const product = products.find((candidate) => name === candidate || name.startsWith(`${candidate}-`));
   return [`scope:${product}`];

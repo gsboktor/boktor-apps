@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "generators": {
+    "application": {
+      "factory": "./src/generators/application/generator",
+      "schema": "./src/generators/application/schema.json",
+      "description": "Creates a React app that follows the rules of this repository."
+    },
+    "shared-vite-config": {
+      "factory": "./src/generators/shared-vite-config/generator",
+      "schema": "./src/generators/shared-vite-config/schema.json",
+      "description": "Makes each web app use the shared Vite configuration. `nx sync` runs it.",
+      "hidden": true
+    }
+  }
+}

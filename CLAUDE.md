@@ -69,10 +69,13 @@ controls only display behavior, use `ui`.
 - Run tasks through Nx with bun: `bunx nx <target> <project>`. Define targets in `project.json`, or let an Nx plugin infer them.
 - Create, move and remove modules with Nx generators. If the `nx-generate` and `nx-workspace` skills are available, use them. If not,
   run `bunx nx g <generator> --help`, then `--dry-run`, then the generator.
-- After you run a generator, look at the `package.json` diff. Generators can upgrade packages that have nothing to do with the task.
-  Reverse those changes.
-- After you create a module: delete the generated `README.md`, set the three tags, check its layout against the rules in "Modules",
-  write its `CLAUDE.md`, and run `bun run lint:fix`. If it is a React module, add its path to the React rules list in `.oxlintrc.json`.
+- Create a React app only with `bunx nx g @boktor-apps/nx-plugin:application <name> --purpose="<one sentence>"`. It applies the rules
+  for a new module, so you need only `bun run lint:fix` after it. Do not use `@nx/react:application`.
+- After you run a different generator, look at the `package.json` diff. Generators can upgrade packages that have nothing to do with
+  the task. Reverse those changes.
+- After you create a module with a different generator: delete the generated `README.md`, set the three tags, check its layout against
+  the rules in "Modules", write its `CLAUDE.md`, and run `bun run lint:fix`. If it is a React module, add its path to the React rules
+  list in `.oxlintrc.json`.
 - Check a flag with `--help` before you use it. For plugin advice, read `node_modules/@nx/<plugin>/PLUGIN.md` if it exists.
 
 ## Code

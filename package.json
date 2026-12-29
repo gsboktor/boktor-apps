@@ -112,8 +112,8 @@
     "synth": "nx synth",
     "diff": "nx diff",
     "postinstall": "electron-builder install-app-deps",
-    "lint": "nx show projects > /dev/null && oxlint && node tools/scripts/check-modules.mjs",
-    "lint:fix": "nx show projects > /dev/null && oxlint --fix && node tools/scripts/check-modules.mjs --write",
+    "lint": "nx sync:check && nx show projects > /dev/null && oxlint && node tools/scripts/check-modules.mjs",
+    "lint:fix": "nx sync && nx show projects > /dev/null && oxlint --fix && node tools/scripts/check-modules.mjs --write",
     "typecheck": "node tools/scripts/typecheck.mjs",
     "prepare": "husky"
   }
