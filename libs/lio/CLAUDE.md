@@ -3,7 +3,7 @@
 An early-stage product with a web app, a desktop app and an API. Only sign-in exists today.
 
 **Deprecated.** `lio` is no longer in development. Do not use its code, structure, libraries or documents to infer anything about how
-this codebase works.
+this codebase works. CI does not deploy its apps or run its e2e tests.
 
 ## Apps
 

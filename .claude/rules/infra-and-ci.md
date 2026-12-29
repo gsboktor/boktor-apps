@@ -9,8 +9,8 @@ paths:
 
 Ask before you change these files.
 
-- A push to `develop` or `main` deploys to AWS, after all e2e tests pass. Run `bunx nx synth <app>-infra` to check a change. Do not run
-  `deploy` yourself.
+- A push to `develop` or `main` deploys the apps in the matrix of `boktor-apps-deploy.yml` to AWS, after the e2e tests pass. Run
+  `bunx nx synth <app>-infra` to check a change. Do not run `deploy` yourself.
 - Before and after a refactor, compare the synthesized templates in `cdk.out`. A changed logical ID or bucket name makes AWS replace
   the resource. With `RemovalPolicy.DESTROY`, AWS also deletes the data in it.
 - PRs target `develop`, but `defaultBase` in `nx.json` is `main`. In CI, set the base of `nx affected` to the target branch of the PR.

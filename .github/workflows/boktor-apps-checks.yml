@@ -18,8 +18,8 @@ concurrency:
 
 env:
   NX_NO_CLOUD: true
-  # lio-services-e2e needs a running API and credentials. boktor-playground-e2e has only a placeholder test.
-  E2E_EXCLUDE: lio-services-e2e,boktor-playground-e2e
+  # nomopomo and lio are deprecated. boktor-playground-e2e has only a placeholder test.
+  E2E_EXCLUDE: nomopomo-e2e,lio-e2e,lio-services-e2e,boktor-playground-e2e
 
 jobs:
   lint:

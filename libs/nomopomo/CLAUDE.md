@@ -3,7 +3,7 @@
 A Pomodoro timer with a kanban board: the user plans tasks, queues them and tracks work cycles.
 
 **Deprecated.** `nomopomo` is no longer in development. Do not use its code, structure, libraries or documents to infer anything about
-how this codebase works.
+how this codebase works. CI does not deploy its apps or run its e2e tests.
 
 ## Apps
 
