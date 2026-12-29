@@ -7,7 +7,7 @@ import { useMemo, useRef } from 'react';
 import { TaskCardStatic } from '@boktor-apps/nomopomo/features/nomopomo-task-card';
 import { AddIconComponent } from '@boktor-apps/shared/ui/assets/svgs';
 import styled from 'styled-components';
-import { VacantBoard } from './components';
+import { BoardTitle, VacantBoard } from './components';
 import { AddTaskToBoardContainer } from './KanbanBoard.styles';
 
 export type KanbanBoardStaticProps = {
@@ -51,30 +51,6 @@ const BoardHeader = styled(motion.div)<{ $theme: string }>`
   z-index: 10000;
 `;
 
-const Label = styled.p`
-  margin: 0;
-  font-family: Inter;
-  width: fit-content;
-  font-weight: 500;
-  font-size: 16px;
-  color: #2b2b2be6;
-  letter-spacing: -1px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-`;
-
-const BoardCountHint = styled.div<{ $theme: string }>`
-  align-items: center;
-  justify-content: center;
-  display: flex;
-  background-color: ${({ $theme }) => $theme};
-  width: fit-content;
-  height: 24px;
-  min-width: 24px;
-  border-radius: 6px;
-  padding: 2px;
-`;
-
 export const KanbanBoardStatic = ({ boardId, theme = '#d3d3d3' }: KanbanBoardStaticProps) => {
   const containeRef = useRef<HTMLDivElement | undefined>();
   const { getBoardTasksAsArray } = useAtomValue(boardOperations);
@@ -99,10 +75,7 @@ export const KanbanBoardStatic = ({ boardId, theme = '#d3d3d3' }: KanbanBoardSta
         }}
       >
         <BoardHeader $theme={boardTheme}>
-          <Label style={{ flex: 1 }}>{boardId}</Label>
-          <BoardCountHint $theme={boardTheme}>
-            <Label style={{ fontSize: 16, overflow: 'visible' }}>{boardTasks.length}</Label>
-          </BoardCountHint>
+          <BoardTitle boardId={boardId} theme={boardTheme} taskCount={boardTasks.length} />
         </BoardHeader>
         {boardTasks.length === 0 && <VacantBoard reduceMotion expand={false} theme={theme} boardId={boardId} />}
         {boardTasks.map((task) => {

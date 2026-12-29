@@ -1,17 +1,13 @@
-import { activeDragBoardId, activeDragTaskAtom, boardOperations } from '@boktor-apps/nomopomo/data-access/store';
-
+import { activeDragBoardId, boardOperations } from '@boktor-apps/nomopomo/data-access/store';
+import { AddIconComponent } from '@boktor-apps/shared/ui/assets/svgs';
+import { useSortable } from '@dnd-kit/sortable';
 import { useAtomValue } from 'jotai';
 import { AnimatePresence, motion } from 'motion/react';
 import { memo, RefObject, useEffect, useMemo, useRef } from 'react';
-
-import { boardEnumAtom } from '@boktor-apps/nomopomo/data-access/store';
-import { TaskCard } from '@boktor-apps/nomopomo/features/nomopomo-task-card';
-import { AddIconComponent, ClearBoardComponent, DropCardComponent } from '@boktor-apps/shared/ui/assets/svgs';
-import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import styled from 'styled-components';
-import { VacantBoard } from './components';
-import { useHeaderAnimation, useTaskPlaceholderPosition } from './hooks';
-import { AddTaskToBoardContainer, PlaceholderCard } from './KanbanBoard.styles';
+import { BoardHeaderBar, BoardTaskList } from './components';
+import { useHeaderAnimation } from './hooks';
+import { AddTaskToBoardContainer } from './KanbanBoard.styles';
 
 export type KanbanBoardProps = {
   boardId: string;
@@ -37,62 +33,6 @@ const KanbanContainer = styled(motion.div)`
   padding-bottom: 275px;
 `;
 
-const BoardHeaderControlsContainer = styled(motion.div)`
-  position: sticky;
-  top: 0px;
-  width: calc(100% - 24px);
-  /* width: 100%; */
-  height: fit-content;
-  gap: 8px;
-  cursor: move !important;
-
-  display: flex;
-  z-index: 1000;
-  align-items: center;
-  justify-content: space-between;
-  user-select: none;
-`;
-
-const BoardHeader = styled(motion.div)<{ $theme: string }>`
-  position: sticky;
-  top: 0px;
-  width: 100%;
-  height: fit-content;
-  display: flex;
-
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 6px 12px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  background-color: ${({ $theme }) => $theme + `99`};
-`;
-
-const Label = styled.p`
-  margin: 0;
-  font-family: Inter;
-  width: fit-content;
-  font-weight: 500;
-  font-size: 16px;
-  color: #2b2b2be6;
-  letter-spacing: -1px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-`;
-
-const BoardCountHint = styled.div<{ $theme: string }>`
-  align-items: center;
-  justify-content: center;
-  display: flex;
-  background-color: ${({ $theme }) => $theme};
-  width: fit-content;
-  height: 24px;
-  min-width: 24px;
-  border-radius: 6px;
-  padding: 2px;
-`;
-
 export const KanbanBoard = memo(({ overlayRef, boardId, theme = '#d3d3d3' }: KanbanBoardProps) => {
   const containerRef = useRef<HTMLDivElement | undefined>();
 
@@ -100,20 +40,12 @@ export const KanbanBoard = memo(({ overlayRef, boardId, theme = '#d3d3d3' }: Kan
     id: boardId,
   });
 
-  const activeTask = useAtomValue(activeDragTaskAtom);
   const activeBoard = useAtomValue(activeDragBoardId);
-  const boards = useAtomValue(boardEnumAtom);
-
   const { getBoardTasksAsArray } = useAtomValue(boardOperations);
 
   const boardTasks = useMemo(() => getBoardTasksAsArray(boardId) ?? [], [getBoardTasksAsArray, boardId]);
   const { headerAnimationRef, showActions } = useHeaderAnimation({ containerRef });
-  const { placeholderPosition } = useTaskPlaceholderPosition({
-    overlayRef,
-    over,
-  });
 
-  const boardTheme = theme;
   const isActive = activeBoard === boardId;
 
   const appliedFilterStyle = useMemo(() => {
@@ -156,86 +88,15 @@ export const KanbanBoard = memo(({ overlayRef, boardId, theme = '#d3d3d3' }: Kan
           containerRef.current = ref ?? undefined;
         }}
       >
-        <BoardHeaderControlsContainer style={{ willChange: 'width, transform' }} ref={headerAnimationRef}>
-          <AnimatePresence>
-            {showActions && (
-              <motion.div
-                style={{
-                  willChange: 'opacity',
-                  width: 'fit-content',
-                  display: 'flex',
-                  height: 'fit-content',
-                  position: 'absolute',
-                  left: -32,
-                }}
-                transition={{ duration: 0.3 }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-              >
-                <ClearBoardComponent style={{ filter: `brightness(1.2)` }} width={28} height={28} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <BoardHeader $theme={boardTheme} {...attributes} {...listeners}>
-            <Label style={{ flex: 1 }}>{boardId}</Label>
-            <BoardCountHint $theme={boardTheme}>
-              <Label style={{ fontSize: 16, overflow: 'visible' }}>{boardTasks.length}</Label>
-            </BoardCountHint>
-          </BoardHeader>
-          <AnimatePresence>
-            {showActions && (
-              <motion.div
-                transition={{ duration: 0.3 }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                style={{
-                  willChange: 'opacity',
-                  display: 'flex',
-                  width: 'fit-content',
-                  height: 'fit-content',
-                  position: 'absolute',
-                  right: -32,
-                }}
-              >
-                <AddIconComponent style={{ filter: `brightness(.5)` }} width={30} height={30} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </BoardHeaderControlsContainer>
-        <SortableContext strategy={verticalListSortingStrategy} items={boardTasks.map((task) => task.id)}>
-          <AnimatePresence>
-            {boardTasks.length === 0 && (
-              <VacantBoard
-                expand={over?.id === boardId && !boards.includes(String(active?.id))}
-                theme={theme}
-                overlayRef={overlayRef}
-                boardId={boardId}
-              />
-            )}
-            {boardTasks.map((task) => {
-              return (
-                <div key={task.id} style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%', position: 'relative' }}>
-                  <AnimatePresence>
-                    {activeTask && placeholderPosition?.taskId === task.id && placeholderPosition.position === 'above' && (
-                      <PlaceholderCard
-                        $theme={theme + `88`}
-                        initial={{ height: 0, opacity: 0 }}
-                        exit={{ height: 0, display: 'none', opacity: 0 }}
-                        animate={{ height: overlayRef.current?.getBoundingClientRect().height, opacity: 1 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <DropCardComponent width={48} height={48} />
-                      </PlaceholderCard>
-                    )}
-                  </AnimatePresence>
-                  <TaskCard id={task.id} task={task} key={task.id} />
-                </div>
-              );
-            })}
-          </AnimatePresence>
-        </SortableContext>
+        <BoardHeaderBar
+          boardId={boardId}
+          theme={theme}
+          taskCount={boardTasks.length}
+          showActions={showActions}
+          animationRef={headerAnimationRef}
+          dragHandle={{ attributes, listeners }}
+        />
+        <BoardTaskList boardId={boardId} theme={theme} tasks={boardTasks} over={over} active={active} overlayRef={overlayRef} />
       </KanbanContainer>
     </>
   );

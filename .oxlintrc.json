@@ -743,11 +743,6 @@
         "libs/boktor-portfolio/features/resume-page/src/lib/ResumePage.tsx",
         "libs/boktor-portfolio/ui/components/src/lib/Bullet.tsx",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
-        "libs/nomopomo/features/nomopomo-forms/src/lib/SideModalTicketForm/SideModalTicketForm.tsx",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/KanbanBoard.tsx",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/components/VacantBoard.tsx",
-        "libs/nomopomo/features/nomopomo-side-modal/src/lib/components/SideModalBody.tsx",
-        "libs/nomopomo/features/nomopomo-task-card/src/lib/components/TaskPreviewDetails.tsx",
         "libs/shared/infra/aws/src/lib/withCognito/index.ts",
         "packages/boktor-playground/src/app/nx-welcome.tsx",
         "packages/nomopomo-infra/src/stacks/nomopomo-cf-s3-stack.ts"
