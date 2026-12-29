@@ -6,18 +6,11 @@ export class GoogleService {
   constructor(private googleOAuthClient: OAuth2Client) {}
 
   async getGoogleAuthUrl() {
-    try {
-      const url = this.googleOAuthClient.generateAuthUrl({
-        access_type: 'offline',
-        scope: ['email', 'profile', 'openid'],
-        prompt: 'consent',
-      });
-
-      return url;
-    } catch (e) {
-      console.error('Encountered google oauth error', JSON.stringify(e));
-      throw e;
-    }
+    return this.googleOAuthClient.generateAuthUrl({
+      access_type: 'offline',
+      scope: ['email', 'profile', 'openid'],
+      prompt: 'consent',
+    });
   }
 
   async handleGoogleRedirect(code: string) {

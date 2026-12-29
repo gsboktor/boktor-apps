@@ -9,7 +9,6 @@ import {
   CognitoIdentityProviderClient,
   InitiateAuthCommand,
   SignUpCommand,
-  UserNotConfirmedException,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { randomUUID } from 'crypto';
 import { Credentials } from 'google-auth-library';
@@ -35,15 +34,7 @@ export class CognitoService {
       },
     });
 
-    try {
-      return await this.cognitoClient.send(command);
-    } catch (error) {
-      if (error instanceof UserNotConfirmedException) {
-        console.error('ERROR', error.message);
-        throw error;
-      }
-      throw error;
-    }
+    return await this.cognitoClient.send(command);
   }
 
   async validateExistingUser(email: string) {
@@ -74,13 +65,7 @@ export class CognitoService {
       ],
     });
 
-    try {
-      const res = await this.cognitoClient.send(command);
-      console.log('RESPONSE =>', JSON.stringify(res, null, 2));
-    } catch (error) {
-      console.error('ERROR IN SIGN UP', JSON.stringify(error));
-      throw error;
-    }
+    await this.cognitoClient.send(command);
   }
 
   async handleTokenExchange(tokens: Credentials) {
@@ -90,8 +75,6 @@ export class CognitoService {
 
     const userProps = decodeJwt(tokens.id_token) as { email: string; name: string };
     if (!userProps.email) throw new Error('No email');
-
-    console.log('USER PROPS =>', userProps);
 
     // Exchange Google ID token for Cognito tokens
     try {
@@ -133,9 +116,9 @@ export class CognitoService {
         refresh_token: AuthenticationResult.RefreshToken,
         id_token: AuthenticationResult.IdToken,
       };
-    } catch (e) {
-      console.log('Error exchanging tokens', JSON.stringify(e));
-      throw e;
+    } catch (error) {
+      const reason = error instanceof Error ? error.name : 'unknown error';
+      throw new Error(`Cognito could not sign in the Google user (${reason})`, { cause: error });
     }
   }
 }

@@ -110,6 +110,20 @@ const setup = async () => {
   return { cognito, google, authService: module.get(AuthService), cognitoService: module.get(CognitoService) };
 };
 
+afterEach(() => jest.restoreAllMocks());
+
+it('writes no personal data to the console', async () => {
+  const calls = (['log', 'error', 'warn', 'info'] as const).map((method) => jest.spyOn(console, method));
+  const { authService, google } = await setup();
+  google.idTokens.set('code-1', createIdToken({ email: 'zoe@example.com', name: 'Zoe' }));
+
+  await authService.signUp({ email: 'ada@example.com', password: 'Passw0rd!', user_name: 'ada' });
+  await authService.signIn({ email: 'ada', password: 'Passw0rd!' });
+  await authService.handleGoogleCallback('code-1');
+
+  calls.forEach((call) => expect(call).not.toHaveBeenCalled());
+});
+
 describe('password sign-up and sign-in', () => {
   it('creates a Cognito user who can sign in', async () => {
     const { authService, cognito } = await setup();
@@ -172,6 +186,17 @@ describe('Google sign-in', () => {
 
     await expect(authService.handleGoogleCallback('code-1')).rejects.toThrow();
     expect(cognito.users.size).toBe(0);
+  });
+
+  it('explains which step failed when Cognito rejects the user', async () => {
+    const { authService, cognito, google } = await setup();
+    cognito.users.set('Ada', {});
+    google.idTokens.set('code-1', createIdToken({ email: 'ada@example.com', name: 'Ada' }));
+
+    await expect(authService.handleGoogleCallback('code-1')).rejects.toMatchObject({
+      message: 'Cognito could not sign in the Google user (UsernameExistsException)',
+      cause: expect.any(UsernameExistsException),
+    });
   });
 
   it('configures the Google client from the environment', async () => {

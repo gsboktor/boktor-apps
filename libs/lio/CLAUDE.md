@@ -19,7 +19,6 @@ An early-stage product with a web app, a desktop app and an API. Only sign-in ex
 
 ## Known problems
 
-- The API writes sign-in requests to the log, including passwords. Do not copy this pattern.
 - `data-access/hooks`, `data-access/store` and `services/auth-service` contain generated or empty code, and nothing imports them.
 
 ## Environment variables
