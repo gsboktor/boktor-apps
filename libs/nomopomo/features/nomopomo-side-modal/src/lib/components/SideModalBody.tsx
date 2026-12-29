@@ -71,7 +71,7 @@ export const SideModalBody = () => {
         spliced.splice(localSelections.indexOf(id), 1);
         setLocalSelections([...spliced]);
 
-        const oldTags = taskForm.tags;
+        const oldTags = taskForm.tags ?? [];
         oldTags.splice(
           oldTags.findIndex((t) => t.id === id),
           1,

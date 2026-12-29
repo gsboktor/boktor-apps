@@ -23,7 +23,7 @@ export const parseSavedTask = (saved: unknown, id: string, parentBoardKey: strin
 
   return repairFields(taskSchema.passthrough(), saved, () => ({
     id,
-    name: 'Untitled task',
+    name: '',
     desc: '',
     createdAt: parseCreatedAt(saved.createdAt),
     tags: parseTags(saved.tags),

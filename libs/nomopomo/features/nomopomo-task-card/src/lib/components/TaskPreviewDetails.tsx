@@ -49,11 +49,7 @@ export const TaskPreviewDetails = ({ task, theme }: { task: Task; theme?: string
     (e?: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
       e?.preventDefault();
       console.log('jhere?');
-      if (task.queued) {
-        updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: false } as Partial<Task> });
-      } else {
-        updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: true } as Partial<Task> });
-      }
+      updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: !task.queued } });
     },
     [updateTask, task],
   );

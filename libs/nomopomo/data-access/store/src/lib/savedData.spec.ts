@@ -162,6 +162,6 @@ describe('saved data', () => {
     window.dispatchEvent(new StorageEvent('storage', { key: 'nomo-boards', newValue, storageArea: localStorage }));
     unsubscribe();
 
-    expect(store.get(kanbanBoardsAtom)).toEqual({ Active: { a: { ...validTask, name: 'Untitled task' } } });
+    expect(store.get(kanbanBoardsAtom)).toEqual({ Active: { a: { ...validTask, name: '' } } });
   });
 });

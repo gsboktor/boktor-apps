@@ -743,7 +743,6 @@
         "libs/boktor-portfolio/features/resume-page/src/lib/ResumePage.tsx",
         "libs/boktor-portfolio/ui/components/src/lib/Bullet.tsx",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
-        "libs/nomopomo/data-access/store/src/lib/taskBoardDndHandlersAtom.ts",
         "libs/nomopomo/features/nomopomo-forms/src/lib/SideModalTicketForm/SideModalTicketForm.tsx",
         "libs/nomopomo/features/nomopomo-kanban/src/lib/KanbanBoard.tsx",
         "libs/nomopomo/features/nomopomo-kanban/src/lib/components/VacantBoard.tsx",
@@ -770,25 +769,13 @@
         "libs/boktor-portfolio/features/contact-page/src/lib/ContactPage.tsx",
         "libs/lio-services/data-access/lio-services-auth/src/lib/cognito.service.ts",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
-        "libs/nomopomo/data-access/store/src/lib/createBoardFormAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/createTaskFormAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/kanbanAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/taskBoardDndHandlersAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/utils/getKanbanConfigDefaults.ts",
-        "libs/nomopomo/data-access/store/src/lib/utils/getKanbanDefaults.ts",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/KanbanBoard.tsx",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/hooks/useTaskPlaceholderPosition.tsx",
-        "libs/nomopomo/features/nomopomo-task-card/src/lib/components/QueuedTaskActions.tsx",
-        "libs/nomopomo/features/nomopomo-task-card/src/lib/components/TaskPreviewDetails.tsx",
-        "libs/nomopomo/features/nomopomo-task-queue/src/lib/NomopomoTaskQueue.tsx",
         "libs/shared/ui/hooks/src/lib/useOutOfBounds.ts",
         "libs/shared/utils/curry/src/lib/toCurry.ts",
         "packages/boktor-playground/src/main.tsx",
         "packages/boktor-portfolio/src/main.tsx",
         "packages/boktor-portfolio/src/router/router.tsx",
         "packages/lio/src/main.tsx",
-        "packages/nomopomo-infra/src/functions/auth-handler/index.ts",
-        "packages/nomopomo/src/main.tsx"
+        "packages/nomopomo-infra/src/functions/auth-handler/index.ts"
       ],
       "rules": {
         "typescript/consistent-type-assertions": "off"
@@ -811,11 +798,7 @@
     {
       "files": [
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
-        "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
-        "libs/nomopomo/data-access/store/src/lib/activeModalAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/timerAtom.tsx",
-        "libs/nomopomo/features/nomopomo-board-modal/src/lib/components/BoardModalColorPicker.tsx",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/hooks/useTaskPlaceholderPosition.tsx"
+        "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts"
       ],
       "rules": {
         "typescript/no-non-null-assertion": "off"

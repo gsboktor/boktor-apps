@@ -37,7 +37,7 @@ export const timerSelectorAtom = atom<PomoTimerSelector, [Partial<PomoUpdateSele
     const currTimeBase = get(timerBaseAtom);
     const notify = get(notificationAtom);
 
-    Object.prototype.hasOwnProperty.call(update, 'active') && set(timerActiveAtom, update.active!);
+    if (update.active !== undefined) set(timerActiveAtom, update.active);
 
     if (update.newMode !== undefined) {
       set(timerBaseAtom, RESET);

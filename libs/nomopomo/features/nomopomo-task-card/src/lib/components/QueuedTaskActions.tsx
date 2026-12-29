@@ -32,11 +32,7 @@ export const QueuedTaskActions = ({ task, theme }: { task: Task; theme: string }
   const handleToggleTaskToQueue = useCallback(
     (e?: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
       e?.preventDefault();
-      if (task.queued) {
-        updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: false } as Partial<Task> });
-      } else {
-        updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: true } as Partial<Task> });
-      }
+      updateTask({ boardKey: task.parentBoardKey, updateTask: { ...task, queued: !task.queued } });
     },
     [updateTask, task],
   );

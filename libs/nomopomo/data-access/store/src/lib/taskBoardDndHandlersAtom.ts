@@ -1,4 +1,4 @@
-import { DragEndEvent, DragOverEvent, DragStartEvent } from '@dnd-kit/core';
+import { Active, DragEndEvent, DragOverEvent, DragStartEvent, Over } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import { atom } from 'jotai';
 import { RESET } from 'jotai/utils';
@@ -8,9 +8,18 @@ import { activeDragTaskAtom } from './activeDragTask';
 import { boardEnumAtom } from './boardEnumAtom';
 import { boardOperations, moveBoardTaskAtom, setBoardTasksByKey } from './kanbanAtom';
 import { kanbanBoardsAtom } from './kanbanBoardsAtom';
+import { toTaskMap } from './utils/toTaskMap';
 
 type HandleDragEndEvent<T> = DragEndEvent & {
   overlayRef: RefObject<T>;
+};
+
+type TaskDrop = { taskId: string; fromBoard: string; toBoard: string };
+
+/** A task has the key of its board in its drag data. A board has no key there. */
+const readBoardKey = (item: Active | Over): string | undefined => {
+  const key: unknown = item.data.current?.prevBoardKey;
+  return typeof key === 'string' ? key : undefined;
 };
 
 export const handleDragStartAtom = atom<null, [DragStartEvent], void>(null, (get, set, e) => {
@@ -20,99 +29,94 @@ export const handleDragStartAtom = atom<null, [DragStartEvent], void>(null, (get
     return;
   }
 
-  const activeItemBoard = String(e.active.data.current?.prevBoardKey);
-
   const { getBoardTasksAsArray } = get(boardOperations);
 
   set(
     activeDragTaskAtom,
-    getBoardTasksAsArray(activeItemBoard).find((t) => t.id === activeItemId),
+    getBoardTasksAsArray(String(readBoardKey(e.active))).find((t) => t.id === activeItemId),
   );
 });
 
 export const handleBoardsDragOver = atom<null, [DragOverEvent], void>(null, (get, set, e) => {
+  if (!e.over) return;
+
   const boards = get(boardEnumAtom);
-  if (boards.includes(String(e.active?.id)) && e.over?.id) {
-    const startIdx = boards.indexOf(String(e.active.id));
-    const endIdx = boards.includes(String(e.over.id))
-      ? boards.indexOf(String(e.over?.id))
-      : boards.indexOf(String(e.over.data.current?.prevBoardKey));
-    set(boardEnumAtom, [...arrayMove(boards, startIdx, endIdx)]);
+  const activeItemId = String(e.active.id);
+  const overItemId = String(e.over.id);
+  const targetBoard = boards.includes(overItemId) ? overItemId : readBoardKey(e.over);
+
+  if (boards.includes(activeItemId)) {
+    set(boardEnumAtom, arrayMove(boards, boards.indexOf(activeItemId), boards.indexOf(String(targetBoard))));
   }
 
   const activeTask = get(activeDragTaskAtom);
-  const targetBoard = boards.includes(String(e.over?.id)) ? String(e.over?.id) : (e.over?.data.current?.prevBoardKey as string);
   if (activeTask?.id && targetBoard) {
     set(activeDragTaskAtom, { ...activeTask, parentBoardKey: targetBoard });
   }
 });
 
-export const handleDragEndAtom = atom<null, [HandleDragEndEvent<HTMLDivElement>], void>(null, (get, set, e) => {
-  const overItemId = String(e.over?.id);
-  const overItemBoard = String(e.over?.data.current?.prevBoardKey);
-
-  const activeItemId = String(e.active.id);
-  const activeItemBoard = String(e.active.data.current?.prevBoardKey);
-
-  set(activeDragTaskAtom, RESET);
-  set(activeDragBoardId, RESET);
-
-  if (!overItemId || overItemId === activeItemId || !e.over) return;
-
-  const currentBoards = get(boardEnumAtom);
-  const { getBoardTasksAsArray } = get(boardOperations);
-
-  if (currentBoards.includes(overItemId)) {
-    if (overItemId === activeItemBoard) {
-      const newBoardTasks = [...getBoardTasksAsArray(overItemId)];
-
-      const taskIndex = newBoardTasks.findIndex((t) => t.id === e.active.id);
-      const taskToAdd = newBoardTasks[taskIndex];
-
-      newBoardTasks.splice(taskIndex, 1);
-      newBoardTasks.push(taskToAdd);
-
-      set(setBoardTasksByKey, { boardKey: overItemId, tasks: newBoardTasks });
-    } else {
-      set(moveBoardTaskAtom, { oldBoardKey: activeItemBoard, newBoardKey: overItemId, taskId: activeItemId });
-    }
-
+const dropOnBoardAtom = atom<null, [TaskDrop], void>(null, (get, set, { taskId, fromBoard, toBoard }) => {
+  if (fromBoard !== toBoard) {
+    set(moveBoardTaskAtom, { oldBoardKey: fromBoard, newBoardKey: toBoard, taskId });
     return;
   }
 
-  const newTasks = getBoardTasksAsArray(overItemBoard);
-  const oldTasks = getBoardTasksAsArray(activeItemBoard);
+  const tasks = get(boardOperations).getBoardTasksAsArray(toBoard);
+  const oldIdx = tasks.findIndex((t) => t.id === taskId);
+  set(setBoardTasksByKey, { boardKey: toBoard, tasks: arrayMove(tasks, oldIdx, tasks.length - 1) });
+});
 
-  const newIdx = newTasks.findIndex((t) => t.id === overItemId);
-  const oldIdx = oldTasks.findIndex((t) => t.id === activeItemId);
+const dropOnTaskAtom = atom<null, [TaskDrop & { overTaskId: string; isBelowTask: boolean }], void>(
+  null,
+  (get, set, { taskId, fromBoard, toBoard, overTaskId, isBelowTask }) => {
+    const { getBoardTasksAsArray } = get(boardOperations);
+    const newTasks = getBoardTasksAsArray(toBoard);
+    const oldTasks = getBoardTasksAsArray(fromBoard);
 
-  const isBelowItem = (e.overlayRef?.current?.getBoundingClientRect().top ?? 0) > e.over.rect.top;
-  const insertIdx = newIdx >= 0 ? (isBelowItem ? newIdx + 1 : newIdx) : newTasks.length + 1;
+    const newIdx = newTasks.findIndex((t) => t.id === overTaskId);
+    const oldIdx = oldTasks.findIndex((t) => t.id === taskId);
+    const idxNextToTask = isBelowTask ? newIdx + 1 : newIdx;
+    const insertIdx = newIdx >= 0 ? idxNextToTask : newTasks.length;
 
-  if (activeItemBoard === overItemBoard) {
-    const taskToMove = newTasks[oldIdx];
-    const newArr = [...newTasks];
-
-    newArr.splice(oldIdx, 1);
-    newArr.splice(oldIdx < insertIdx ? insertIdx - 1 : insertIdx, 0, taskToMove);
-
-    set(setBoardTasksByKey, { boardKey: overItemBoard, tasks: newArr });
-  } else {
-    const removeOldIdxArr = oldTasks.filter((t) => t.id !== oldTasks[oldIdx].id);
-    const newInsertedArr = [
-      ...newTasks.slice(0, insertIdx),
-      { ...oldTasks[oldIdx], parentBoardKey: overItemBoard },
-      ...newTasks.slice(insertIdx),
-    ];
+    if (fromBoard === toBoard) {
+      const tasks = arrayMove(newTasks, oldIdx, oldIdx < insertIdx ? insertIdx - 1 : insertIdx);
+      set(setBoardTasksByKey, { boardKey: toBoard, tasks });
+      return;
+    }
 
     set(kanbanBoardsAtom, {
       ...get(kanbanBoardsAtom),
-      [activeItemBoard]: removeOldIdxArr.reduce((acc, curr) => {
-        return { ...acc, [curr.id]: curr };
-      }, {}),
-      [overItemBoard]: newInsertedArr.reduce((acc, curr) => {
-        return { ...acc, [curr.id]: curr };
-      }, {}),
+      [fromBoard]: toTaskMap(oldTasks.filter((t) => t.id !== taskId)),
+      [toBoard]: toTaskMap([
+        ...newTasks.slice(0, insertIdx),
+        { ...oldTasks[oldIdx], parentBoardKey: toBoard },
+        ...newTasks.slice(insertIdx),
+      ]),
     });
+  },
+);
+
+export const handleDragEndAtom = atom<null, [HandleDragEndEvent<HTMLDivElement>], void>(null, (get, set, e) => {
+  set(activeDragTaskAtom, RESET);
+  set(activeDragBoardId, RESET);
+
+  const taskId = String(e.active.id);
+  const overItemId = String(e.over?.id);
+  if (!e.over || overItemId === taskId) return;
+
+  const fromBoard = String(readBoardKey(e.active));
+
+  if (get(boardEnumAtom).includes(overItemId)) {
+    set(dropOnBoardAtom, { taskId, fromBoard, toBoard: overItemId });
+    return;
   }
+
+  const overlayTop = e.overlayRef.current?.getBoundingClientRect().top ?? 0;
+  set(dropOnTaskAtom, {
+    taskId,
+    fromBoard,
+    toBoard: String(readBoardKey(e.over)),
+    overTaskId: overItemId,
+    isBelowTask: overlayTop > e.over.rect.top,
+  });
 });

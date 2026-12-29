@@ -204,10 +204,7 @@ export const KanbanBoard = memo(({ overlayRef, boardId, theme = '#d3d3d3' }: Kan
             )}
           </AnimatePresence>
         </BoardHeaderControlsContainer>
-        <SortableContext
-          strategy={verticalListSortingStrategy}
-          items={boardTasks.reduce((acc, curr) => [...acc, curr.id], [] as string[])}
-        >
+        <SortableContext strategy={verticalListSortingStrategy} items={boardTasks.map((task) => task.id)}>
           <AnimatePresence>
             {boardTasks.length === 0 && (
               <VacantBoard

@@ -4,16 +4,17 @@ import { ZodError } from 'zod';
 import { activeModalAtom } from './activeModalAtom';
 import { createNewBoardAtom } from './kanbanAtom';
 import { createBoardFormSchema } from './schema';
+import { FieldError, getFieldErrors } from './schema/getFieldErrors';
 
 type BoardForm = {
   boardName?: string;
   boardTheme?: string;
 };
 
-type BoardFormValidationError = Record<keyof Pick<BoardForm, 'boardName'>, { message: string; valid: boolean }>;
+type BoardFormValidationError = Partial<Record<'boardName', FieldError>>;
 
-const _boardFormValues = atomWithReset<BoardForm>({} as BoardForm);
-const _boardFormFieldErrors = atomWithReset<BoardFormValidationError>({} as BoardFormValidationError);
+const _boardFormValues = atomWithReset<BoardForm>({});
+const _boardFormFieldErrors = atomWithReset<BoardFormValidationError>({});
 
 export const setBoardFormValues = atom<BoardForm | undefined, [Partial<BoardForm>], void>(
   (get) => get(_boardFormValues),
@@ -50,12 +51,7 @@ export const validateBoardForm = atom<null, [undefined], void>(null, (get, set) 
   } catch (e) {
     if (e instanceof ZodError) {
       console.log(e);
-      const errors = e.errors;
-      const fieldErrors = errors.reduce(
-        (acc, e) => ({ ...acc, [e.path[0]]: { message: e.message, valid: false } }),
-        {} as BoardFormValidationError,
-      );
-      set(boardFormErrors, fieldErrors);
+      set(boardFormErrors, getFieldErrors(e));
     }
   }
 });

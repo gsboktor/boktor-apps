@@ -27,7 +27,7 @@ export const ColorPicker = styled(motion.div)<{ $dir?: Direction; $height?: numb
   overflow: visible;
   z-index: 10000;
 
-  ${({ $dir, $height }) => {
+  ${({ $dir, $height = 0 }) => {
     if ($dir === Direction.UP)
       return css`
         bottom: 100%;
@@ -38,7 +38,7 @@ export const ColorPicker = styled(motion.div)<{ $dir?: Direction; $height?: numb
     return css`
       left: 50%;
       transform: translateX(-50%);
-      top: ${$height! + 6}px;
+      top: ${$height + 6}px;
     `;
   }}
 `;
