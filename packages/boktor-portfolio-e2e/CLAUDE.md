@@ -1,10 +1,7 @@
 # boktor-portfolio-e2e
 
-Playwright tests for the portfolio app. It contains only the generated example test.
+Playwright tests of the portfolio app: each route, the menu, copying a contact detail, and the fallback page.
 
-- The configuration starts `boktor-portfolio:serve-static` on port 4200. On a local machine, it uses a server that already runs there.
-- `BASE_URL` changes the address that the tests open. It does not stop the local server from starting.
-
-## Known problems
-
-- The example test cannot pass. It looks for an `h1` with the text `Welcome`, and the website has no `h1`.
+- Each run builds the app and serves it on port 4450. Set `BOKTOR_PORTFOLIO_E2E_PORT` to use a different port.
+- If something else uses the port, the run stops. It never tests a server that already runs.
+- `block-external-requests.ts` stops requests to other websites, so that they cannot affect the tests.

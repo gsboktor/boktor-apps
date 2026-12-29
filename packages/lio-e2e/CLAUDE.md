@@ -1,6 +1,6 @@
 # lio-e2e
 
-Playwright end-to-end tests for the lio web app.
+Playwright tests of the lio web app: the validation errors of the create-account form.
 
-- Known problem: the only test expects the text "Test", which the app does not show. The test is from the Nx template.
-- The tests start `lio:preview` on port 4300. `BASE_URL` changes the address of the tests, but the preview still starts.
+- Each run builds the app and serves it on port 4452. Set `LIO_E2E_PORT` to use a different port.
+- If something else uses the port, the run stops. It never tests a server that already runs.
