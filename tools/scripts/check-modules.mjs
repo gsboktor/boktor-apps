@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Checks the module rules that oxlint cannot check, and keeps docs/module-index.md current.
-//
-//   node tools/scripts/check-modules.mjs          fail if a rule is broken or the index is out of date
-//   node tools/scripts/check-modules.mjs --write  write the index, then check the rules
+/**
+ * Checks the module rules that oxlint cannot check, and checks that `docs/module-index.md` is current.
+ * With `--write`, it first writes the index.
+ */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,6 @@ const indexPath = join(root, 'docs', 'module-index.md');
 const skipDirs = new Set(['node_modules', 'dist', 'cdk.out', 'coverage']);
 const dimensions = ['scope', 'type', 'runtime'];
 
-// lio-services is the server side of the lio product, so both use scope:lio.
 const productAliases = { 'lio-services': 'lio' };
 const typeByFolder = {
   features: 'feature',
@@ -21,7 +20,6 @@ const typeByFolder = {
   utils: 'util',
   types: 'types',
   infra: 'infra',
-  // Older folder name. Put new clients for external systems in data-access.
   services: 'data-access',
 };
 
@@ -55,7 +53,6 @@ function readModule(projectFile) {
   return { path, tags, purpose: readPurpose(dir) };
 }
 
-// The products and types are the ones that have a dependency rule in .oxlintrc.json.
 function readKnownTags() {
   const { overrides } = JSON.parse(readFileSync(join(root, '.oxlintrc.json'), 'utf8'));
   const rule = overrides.map(({ rules }) => rules?.['@nx/enforce-module-boundaries']).find(Boolean);
