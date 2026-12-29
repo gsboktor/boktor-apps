@@ -117,7 +117,8 @@ jobs:
   e2e:
     needs: e2e-plan
     if: needs.e2e-plan.outputs.projects != '[]'
-    runs-on: ubuntu-latest
+    # Playwright 1.52 does not support Ubuntu 26.04, which ubuntu-latest uses. Use ubuntu-latest again after a Playwright upgrade.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
