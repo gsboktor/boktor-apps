@@ -7,7 +7,7 @@ how this codebase works. CI does not deploy its apps or run its e2e tests.
 
 ## Apps
 
-- `apps/nomopomo`: the React app, built with webpack and styled with styled-components. `bunx nx serve nomopomo` uses port 4201.
+- `apps/nomopomo`: the React app, built with Vite and styled with styled-components. `bunx nx serve nomopomo` uses port 4201.
 - `apps/nomopomo-infra`: the CDK stack for S3, CloudFront, Cognito and a Lambda@Edge function. The function asks for basic auth in
   every environment except production.
 - `apps/nomopomo-e2e`: Playwright tests.

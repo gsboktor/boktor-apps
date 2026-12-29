@@ -4,7 +4,7 @@ George Boktor's public portfolio website, at https://georgeboktor.me.
 
 ## Apps
 
-- `apps/boktor-portfolio`: the React app, built with webpack. `bunx nx serve boktor-portfolio` uses port 4200.
+- `apps/boktor-portfolio`: the React app, built with Vite. `bunx nx serve boktor-portfolio` uses port 4200.
 - `apps/boktor-portfolio-infra`: the CDK stack for S3, CloudFront, the certificate and DNS. `develop` deploys to
   https://dev.georgeboktor.me.
 - `apps/boktor-portfolio-e2e`: Playwright tests.
@@ -22,7 +22,7 @@ George Boktor's public portfolio website, at https://georgeboktor.me.
   not import `data-access`.
 - `useNav` closes the menu, then waits 175 ms before it changes the route. The delay lets the exit animation finish. Use `useNav` for
   navigation from the menu.
-- The resume page displays a PDF. The webpack config copies the `pdfjs-dist` worker and character maps to the output folder.
+- The resume page displays a PDF. The Vite config copies the `pdfjs-dist` worker and character maps to the output folder.
 - `Noise.default` in `app.tsx` causes a build warning. The warning is known and has no effect.
 
 ## Environment variables

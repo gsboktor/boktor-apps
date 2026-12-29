@@ -6,12 +6,10 @@
   "tags": ["scope:boktor-playground", "type:app", "runtime:web"],
   "targets": {
     "serve": {
-      "dependsOn": ["boktor-playground:build"],
-      "executor": "@nx/webpack:dev-server",
+      "executor": "@nx/vite:dev-server",
+      "defaultConfiguration": "development",
       "options": {
-        "buildTarget": "boktor-playground:build",
-        "hmr": true,
-        "webpackConfig": "apps/boktor-playground/webpack.config.js"
+        "buildTarget": "boktor-playground:build"
       },
       "configurations": {
         "development": {
@@ -23,28 +21,20 @@
       }
     },
     "build": {
-      "executor": "@nx/webpack:webpack",
+      "executor": "@nx/vite:build",
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "development",
+      "options": {
+        "outputPath": "dist/apps/boktor-playground",
+        "tsConfig": "apps/boktor-playground/tsconfig.app.json"
+      },
       "configurations": {
         "development": {
-          "optimization": false
+          "mode": "development"
         },
         "production": {
-          "optimization": true
+          "mode": "production"
         }
-      },
-      "options": {
-        "compiler": "babel",
-        "outputPath": "dist/apps/boktor-playground",
-        "index": "apps/boktor-playground/src/index.html",
-        "baseHref": "/",
-        "main": "apps/boktor-playground/src/main.tsx",
-        "tsConfig": "apps/boktor-playground/tsconfig.app.json",
-        "assets": ["apps/boktor-playground/src/favicon.ico", "apps/boktor-playground/src/assets"],
-        "scripts": [],
-        "styles": ["apps/boktor-playground/src/styles.css"],
-        "webpackConfig": "apps/boktor-playground/webpack.config.js"
       }
     }
   }

@@ -15,6 +15,9 @@
         "assets": ["apps/lio-desktop/src/assets"]
       },
       "configurations": {
+        "development": {
+          "optimization": false
+        },
         "production": {
           "optimization": true,
           "extractLicenses": true,
@@ -29,6 +32,7 @@
       }
     },
     "serve": {
+      "dependsOn": ["build"],
       "executor": "nx-electron:execute",
       "options": {
         "buildTarget": "lio-desktop:build"
