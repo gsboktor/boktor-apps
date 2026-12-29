@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
-import { AuthFormData } from '../authFormSchema';
 import { useAuthForm } from '../useAuthForm';
 import { AuthOptions } from './AuthOptions';
 import { CreateAccountForm } from './CreateAccountForm';
@@ -10,8 +9,7 @@ export const AuthForm = () => {
   // The state is here, so the entered values stay when the user goes back to the options.
   const form = useAuthForm();
 
-  const handleSubmit = (data: AuthFormData) => {
-    console.log('Form submitted:', data);
+  const handleSubmit = () => {
     // Handle form submission here
     alert('Form submitted successfully!');
   };

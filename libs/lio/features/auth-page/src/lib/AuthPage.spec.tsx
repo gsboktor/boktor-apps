@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { AuthPage } from '../index';
 
 const typeInto = (label: string, value: string) => {
@@ -16,6 +16,8 @@ const openCreateAccountForm = async () => {
 };
 
 describe('AuthPage', () => {
+  afterEach(() => jest.restoreAllMocks());
+
   it('starts with the sign-in options', () => {
     render(<AuthPage />);
 
@@ -68,6 +70,20 @@ describe('AuthPage', () => {
 
     expect(screen.queryByRole('alert')).toBeNull();
     expect(isSubmitEnabled()).toBe(true);
+  });
+
+  it('does not write the password to the console on submit', async () => {
+    const log = jest.spyOn(console, 'log').mockImplementation();
+    const alert = jest.spyOn(window, 'alert').mockImplementation();
+    await openCreateAccountForm();
+    typeInto('Email Address', 'ada@example.com');
+    typeInto('Password', 'Passw0rd!');
+    typeInto('Confirm Password', 'Passw0rd!');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Create Account' }));
+
+    await waitFor(() => expect(alert).toHaveBeenCalled());
+    expect(log).not.toHaveBeenCalled();
   });
 
   it('keeps the entered values when the user goes back to the options', async () => {
