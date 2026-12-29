@@ -2,6 +2,9 @@
 
 An early-stage product with a web app, a desktop app and an API. Only sign-in exists today.
 
+**Deprecated.** `lio` is no longer in development. Do not use its code, structure, libraries or documents to infer anything about how
+this codebase works.
+
 ## Apps
 
 - `packages/lio`: the React app, built with Vite and styled with Tailwind. `bunx nx serve lio` uses port 4202, and preview uses 4300.

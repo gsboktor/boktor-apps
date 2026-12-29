@@ -2,6 +2,9 @@
 
 A Pomodoro timer with a kanban board: the user plans tasks, queues them and tracks work cycles.
 
+**Deprecated.** `nomopomo` is no longer in development. Do not use its code, structure, libraries or documents to infer anything about
+how this codebase works.
+
 ## Apps
 
 - `packages/nomopomo`: the React app, built with webpack and styled with styled-components. `bunx nx serve nomopomo` uses port 4201.
