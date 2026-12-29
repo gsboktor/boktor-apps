@@ -8,7 +8,7 @@ import { TaskCardStatic } from '@boktor-apps/nomopomo/features/nomopomo-task-car
 import { AddIconComponent } from '@boktor-apps/shared/ui/assets/svgs';
 import styled from 'styled-components';
 import { VacantBoard } from './components';
-import { AddTaskToBoardContainer } from './KanbanBoard';
+import { AddTaskToBoardContainer } from './KanbanBoard.styles';
 
 export type KanbanBoardStaticProps = {
   boardId: string;

@@ -1,6 +1,6 @@
 import { atomWithStorage } from 'jotai/utils';
 import { BoardConfig } from './types';
-import { storage } from './utils';
+import { storage } from './utils/storage';
 
 export const kanbanConfigAtom = atomWithStorage<BoardConfig>(
   'nomo-board-configs',

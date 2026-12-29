@@ -1,5 +1,6 @@
 import { atomWithStorage } from 'jotai/utils';
-import { generateKey, storage } from './utils';
+import { generateKey } from './utils/generateKey';
+import { storage } from './utils/storage';
 
 export const boardEnumAtom = atomWithStorage<string[]>(
   generateKey('board-keys'),

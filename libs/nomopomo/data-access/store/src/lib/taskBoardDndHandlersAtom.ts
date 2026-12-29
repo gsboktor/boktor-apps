@@ -6,7 +6,8 @@ import { RefObject } from 'react';
 import { activeDragBoardId } from './activeDragBoard';
 import { activeDragTaskAtom } from './activeDragTask';
 import { boardEnumAtom } from './boardEnumAtom';
-import { boardOperations, kanbanBoardsAtom, moveBoardTaskAtom, setBoardTasksByKey } from './kanbanAtom';
+import { boardOperations, moveBoardTaskAtom, setBoardTasksByKey } from './kanbanAtom';
+import { kanbanBoardsAtom } from './kanbanBoardsAtom';
 
 type HandleDragEndEvent<T> = DragEndEvent & {
   overlayRef: RefObject<T>;

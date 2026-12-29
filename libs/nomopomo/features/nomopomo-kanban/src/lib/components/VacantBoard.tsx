@@ -4,7 +4,7 @@ import { useAtomValue } from 'jotai';
 import { AnimatePresence, motion, useAnimate } from 'motion/react';
 import { RefObject, useEffect } from 'react';
 import styled, { keyframes } from 'styled-components';
-import { PlaceholderCard } from '../KanbanBoard';
+import { PlaceholderCard } from '../KanbanBoard.styles';
 
 const VacantBoardContainer = styled(motion.div)<{ $theme: string }>`
   position: absolute;

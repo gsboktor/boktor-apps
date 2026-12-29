@@ -720,17 +720,6 @@
       "files": [
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
         "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
-        "libs/nomopomo/data-access/store/src/lib/boardEnumAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/kanbanAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/kanbanConfigAtom.ts",
-        "libs/nomopomo/data-access/store/src/lib/utils/getBoardTasksAsArray.ts",
-        "libs/nomopomo/data-access/store/src/lib/utils/getBoardTasksByKey.ts",
-        "libs/nomopomo/data-access/store/src/lib/utils/getKanbanConfigDefaults.ts",
-        "libs/nomopomo/data-access/store/src/lib/utils/getKanbanDefaults.ts",
-        "libs/nomopomo/data-access/store/src/lib/utils/index.ts",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/KanbanBoard.tsx",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/components/VacantBoard.tsx",
-        "libs/nomopomo/features/nomopomo-kanban/src/lib/components/index.ts",
         "libs/shared/services/auth-service/src/lib/AuthService.ts",
         "libs/shared/services/auth-service/src/lib/CognitoAuthClient.ts"
       ],

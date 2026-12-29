@@ -1,35 +1,10 @@
-import { atomWithStorage } from 'jotai/utils';
 import { atom } from 'jotai/vanilla';
 import { boardEnumAtom } from './boardEnumAtom';
+import { kanbanBoardsAtom } from './kanbanBoardsAtom';
 import { kanbanConfigAtom } from './kanbanConfigAtom';
 import { AccessibleTaskMap, DefaultKanbanBoards, PublicBoardOperations, Task } from './types';
-import { generateKey, getBoardTasksByKey, storage } from './utils';
+import { getBoardTasksByKey } from './utils';
 import { getBoardTasksAsArray } from './utils/getBoardTasksAsArray';
-
-const default_id = crypto.randomUUID();
-
-export const kanbanBoardsAtom = atomWithStorage<DefaultKanbanBoards>(
-  generateKey('boards'),
-  {
-    Backlog: {
-      [default_id]: {
-        id: default_id,
-        name: 'Welcome to Nomopomo!',
-        desc: 'Open this task to learn the ropes of Nomopomo!',
-        createdAt: Date.now(),
-        parentBoardKey: 'Backlog',
-        completedCycles: 0,
-        estimatedCycles: 0,
-        index: 0,
-        tags: [],
-      } as Task,
-    },
-    Active: {},
-    Done: {},
-  },
-  storage<DefaultKanbanBoards>(),
-  { getOnInit: true },
-);
 
 export const boardOperations = atom<PublicBoardOperations>((get) => ({
   getBoardTasksByKey: (key: keyof DefaultKanbanBoards) => getBoardTasksByKey(key, get),
