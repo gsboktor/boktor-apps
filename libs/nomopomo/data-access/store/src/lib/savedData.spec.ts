@@ -123,6 +123,12 @@ describe('saved data', () => {
     expect(boards['Active']['a'].tags).toEqual([validTask.tags[0], { id: 2, label: 'Code', mainColor: '#d3d3d3', icon: '🕛' }]);
   });
 
+  it('keeps a name and a description that are numbers', async () => {
+    const boards = await loadBoards({ Active: { a: { ...validTask, name: 5, desc: 7 } } });
+
+    expect(boards['Active']['a']).toEqual({ ...validTask, name: '5', desc: '7' });
+  });
+
   it('does not write to storage when it repairs a value', async () => {
     const saved = JSON.stringify({ Active: { a: { ...validTask, name: 5 } } });
     const { store, kanbanBoardsAtom } = await loadStore({ 'nomo-boards': saved });

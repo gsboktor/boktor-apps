@@ -14,6 +14,8 @@ const parseTags = (saved: unknown) => (Array.isArray(saved) ? saved.flatMap((tag
 // The first versions of the app saved the creation time as a date string.
 const parseCreatedAt = (saved: unknown) => (typeof saved === 'string' && Date.parse(saved)) || 0;
 
+const parseText = (saved: unknown) => (typeof saved === 'number' ? String(saved) : '');
+
 /** Returns undefined only when the saved value is not an object, so it contains no task. */
 export const parseSavedTask = (saved: unknown, id: string, parentBoardKey: string): Task | undefined => {
   if (!isRecord(saved)) {
@@ -23,8 +25,8 @@ export const parseSavedTask = (saved: unknown, id: string, parentBoardKey: strin
 
   return repairFields(taskSchema.passthrough(), saved, () => ({
     id,
-    name: '',
-    desc: '',
+    name: parseText(saved.name),
+    desc: parseText(saved.desc),
     createdAt: parseCreatedAt(saved.createdAt),
     tags: parseTags(saved.tags),
     completedCycles: 0,
