@@ -75,7 +75,11 @@ controls only display behavior, use `ui`.
 ## Code
 
 - Let the types prove that the code is correct. Rules for types, errors and size load from `.claude/rules/` when you open a file.
-- Each function does one thing. Choose names that explain the code. Write a comment only for a reason that the code cannot show.
+- Each function does one thing. Choose names that explain the code.
+- **No inline comments, in any file.** Make the code explain itself: rename, extract a function or a constant, or use a stricter type.
+  As a last resort, write a JSDoc at the top of the file or directly above the function. In a format without JSDoc, such as YAML, write
+  the reason in the rule or the module document. Directives that a tool reads, such as `oxlint-disable`, are permitted.
+- Before you write or change a React component, hook or provider, read `docs/react/react-best-practices.md`.
 - When code appears a second time, extract it.
 - Test every behavior that you add or change. See `.claude/rules/testing.md`.
 - Never commit a secret. This repository is public. Never give a secret the `NX_PUBLIC_` prefix: Nx puts those values in browser code.
