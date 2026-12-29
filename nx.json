@@ -94,5 +94,6 @@
         "flat": true
       }
     }
-  }
+  },
+  "analytics": false
 }

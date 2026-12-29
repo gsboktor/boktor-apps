@@ -19,16 +19,19 @@ Simplified Technical English:
 - Use one name for one thing. Define a term before you use it.
 - State facts and numbers. Say which checks you ran and which you did not run.
 
-## Before you write code
+## Before you plan or write code
 
-1. Search `docs/module-index.md` for the task's keywords. It has one line for each module: import path, tags and purpose. Search it; do
-   not read all of it.
-2. Search the code for the behavior that you need. Extend or combine code that follows the rules before you write a new version of it.
-3. Read the `CLAUDE.md` of each product and module that you will change.
-4. Before you import a module that is new to the file, check its place in the dependency graph:
+1. Always read the module graph first. It has one line for each module, with the modules that it imports. It shows what exists now, not
+   a structure to copy.
    ```sh
-   bunx nx graph --focus=<project> --print 2>/dev/null | jq -r '.graph.dependencies[][] | "\(.source) -> \(.target)"' | sort -u
+   bunx nx graph --print 2>/dev/null | jq -r '.graph.dependencies | to_entries[] | "\(.key) -> \([.value[].target | select(startswith("npm:") | not)] | unique | join(", "))"' | sort
    ```
+2. Search `docs/module-index.md` for the task's keywords. It has one line for each module: import path, tags and purpose. Search it; do
+   not read all of it.
+3. Search the code for the behavior that you need. Extend or combine code that follows the rules before you write a new version of it.
+4. Read the `CLAUDE.md` of each product and module that you will change.
+5. Before you import a module that is new to the file, find both modules in the graph. Check that the tags permit the import and that
+   it does not make a cycle.
 
 ## Modules
 
