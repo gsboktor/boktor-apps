@@ -10,15 +10,15 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/boktor-playground/features/object-lodash` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/rich-form` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/todo-app` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/data-access/hooks` [runtime:web scope:boktor-portfolio type:data-access] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/data-access/store` [runtime:web scope:boktor-portfolio type:data-access] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/features/contact-page` [runtime:web scope:boktor-portfolio type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/features/home-page` [runtime:web scope:boktor-portfolio type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/features/menu-overlay` [runtime:web scope:boktor-portfolio type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/features/projects-page` [runtime:web scope:boktor-portfolio type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/features/resume-page` [runtime:web scope:boktor-portfolio type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/ui/components` [runtime:web scope:boktor-portfolio type:ui] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-portfolio/ui/providers` [runtime:web scope:boktor-portfolio type:ui] (no CLAUDE.md yet)
+- `@boktor-apps/boktor-portfolio/data-access/hooks` [runtime:web scope:boktor-portfolio type:data-access] `useNav`: closes the menu, then changes the route.
+- `@boktor-apps/boktor-portfolio/data-access/store` [runtime:web scope:boktor-portfolio type:data-access] Jotai atoms for the menu (`showMenuAtom`) and the toasts (`toastsAtom`, `pushToastsAtom`, `removeToastAtom`).
+- `@boktor-apps/boktor-portfolio/features/contact-page` [runtime:web scope:boktor-portfolio type:feature] `ContactPage`: four contact cards. A hover shows the contact details, and a click copies them.
+- `@boktor-apps/boktor-portfolio/features/home-page` [runtime:web scope:boktor-portfolio type:feature] `HomePage`, and the `TopBar` and `CmdCTA` that the app shows on every route.
+- `@boktor-apps/boktor-portfolio/features/menu-overlay` [runtime:web scope:boktor-portfolio type:feature] `MenuOverlay`: the full-screen navigation menu.
+- `@boktor-apps/boktor-portfolio/features/projects-page` [runtime:web scope:boktor-portfolio type:feature] `ProjectsPage`: a card for each project. A hover on a card shows the project's details.
+- `@boktor-apps/boktor-portfolio/features/resume-page` [runtime:web scope:boktor-portfolio type:feature] `ResumePage`: shows the resume PDF, tilts it toward the mouse, and opens the file on a click.
+- `@boktor-apps/boktor-portfolio/ui/components` [runtime:web scope:boktor-portfolio type:ui] The portfolio's UI elements: text, `Bullet`, `HoverCard`, `PageHeader`, `StyledHoverButton`, `ToastList` and logos.
+- `@boktor-apps/boktor-portfolio/ui/providers` [runtime:web scope:boktor-portfolio type:ui] `PersonalDetailsProvider`: a React context that holds the `Detail` card that the home page shows.
 - `@boktor-apps/lio-services/data-access/lio-services-auth` [runtime:node scope:lio type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/lio-services/features/lio-services-auth` [runtime:node scope:lio type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/lio/data-access/hooks` [runtime:web scope:lio type:data-access] (no CLAUDE.md yet)
@@ -52,9 +52,9 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/shared/utils/curry` [runtime:agnostic scope:shared type:util] (no CLAUDE.md yet)
 - `packages/boktor-playground-e2e` [runtime:node scope:boktor-playground type:e2e] (no CLAUDE.md yet)
 - `packages/boktor-playground` [runtime:web scope:boktor-playground type:app] (no CLAUDE.md yet)
-- `packages/boktor-portfolio-e2e` [runtime:node scope:boktor-portfolio type:e2e] (no CLAUDE.md yet)
-- `packages/boktor-portfolio-infra` [runtime:node scope:boktor-portfolio type:infra] (no CLAUDE.md yet)
-- `packages/boktor-portfolio` [runtime:web scope:boktor-portfolio type:app] (no CLAUDE.md yet)
+- `packages/boktor-portfolio-e2e` [runtime:node scope:boktor-portfolio type:e2e] Playwright tests for the portfolio app. It contains only the generated example test.
+- `packages/boktor-portfolio-infra` [runtime:node scope:boktor-portfolio type:infra] The CDK app that hosts the portfolio: one stack with S3, CloudFront, a certificate and a DNS record.
+- `packages/boktor-portfolio` [runtime:web scope:boktor-portfolio type:app] The React app for georgeboktor.me: the routes, the toasts, the menu shortcut and the analytics.
 - `packages/lio-desktop` [runtime:node scope:lio type:app] (no CLAUDE.md yet)
 - `packages/lio-e2e` [runtime:node scope:lio type:e2e] (no CLAUDE.md yet)
 - `packages/lio-infra` [runtime:node scope:lio type:infra] (no CLAUDE.md yet)
