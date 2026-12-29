@@ -12,7 +12,10 @@ import {
 } from '@aws-sdk/client-cognito-identity-provider';
 import { randomUUID } from 'crypto';
 import { Credentials } from 'google-auth-library';
+import { z } from 'zod';
 import { decodeJwt } from './utils';
+
+const googleUserSchema = z.object({ email: z.string().min(1), name: z.string() });
 
 @Injectable()
 export class CognitoService {
@@ -73,15 +76,15 @@ export class CognitoService {
       throw new Error('No ID token received from Google');
     }
 
-    const userProps = decodeJwt(tokens.id_token) as { email: string; name: string };
-    if (!userProps.email) throw new Error('No email');
+    const googleUser = decodeJwt(tokens.id_token, googleUserSchema);
+    const username = googleUser.name.split(' ').join('');
 
     // Exchange Google ID token for Cognito tokens
     try {
       const command = new AdminCreateUserCommand({
         UserPoolId: this.cognitoUserPoolId,
-        Username: userProps.name.split(' ').join(''),
-        UserAttributes: [{ Name: 'email', Value: userProps.email }],
+        Username: username,
+        UserAttributes: [{ Name: 'email', Value: googleUser.email }],
         MessageAction: 'SUPPRESS',
       });
 
@@ -91,7 +94,7 @@ export class CognitoService {
 
       const setPasswordCommand = new AdminSetUserPasswordCommand({
         UserPoolId: this.cognitoUserPoolId,
-        Username: userProps.name.split(' ').join(''),
+        Username: username,
         Password: tempPassword,
         Permanent: true,
       });
@@ -103,8 +106,8 @@ export class CognitoService {
         ClientId: this.cognitoClientId,
         AuthFlow: 'ADMIN_NO_SRP_AUTH',
         AuthParameters: {
-          USERNAME: userProps.name.split(' ').join(''),
-          PASSWORD: tempPassword || tokens.id_token, // Use the password if we created it, otherwise try the token
+          USERNAME: username,
+          PASSWORD: tempPassword,
         },
       });
 

@@ -184,7 +184,7 @@ describe('Google sign-in', () => {
     const { authService, cognito, google } = await setup();
     google.idTokens.set('code-1', createIdToken({ name: 'Ada' }));
 
-    await expect(authService.handleGoogleCallback('code-1')).rejects.toThrow();
+    await expect(authService.handleGoogleCallback('code-1')).rejects.toThrow('The token payload does not have the expected fields');
     expect(cognito.users.size).toBe(0);
   });
 

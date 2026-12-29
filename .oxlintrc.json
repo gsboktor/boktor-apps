@@ -779,7 +779,6 @@
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
         "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
         "libs/boktor-portfolio/features/contact-page/src/lib/ContactPage.tsx",
-        "libs/lio-services/data-access/lio-services-auth/src/lib/cognito.service.ts",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
         "libs/nomopomo/data-access/store/src/lib/createBoardFormAtom.ts",
         "libs/nomopomo/data-access/store/src/lib/createTaskFormAtom.ts",
