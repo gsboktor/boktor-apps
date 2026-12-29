@@ -14,3 +14,7 @@ Ask before you change these files.
   the resource. The website buckets use `RemovalPolicy.DESTROY`, so their contents are deleted.
 - PRs target `develop`, but `defaultBase` in `nx.json` is `main`. In CI, set the base of `nx affected` to the target branch of the PR.
 - `github.base_ref` is empty when a push starts the workflow. For a push, use `github.ref`.
+- `boktor-apps-checks.yml` checks each PR. Branch protection needs only its last job, `pr-checks`. When you add a job, add it to the
+  `needs` and to the script of `pr-checks`.
+- This repository is public, so a PR can run any code in that workflow. Do not give it secrets or write permissions, and do not use
+  `pull_request_target`. Pass values such as branch names to a `run:` script through `env:`.

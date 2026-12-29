@@ -23,3 +23,6 @@ paths:
 - E2e tests start their app through `webServer` in `playwright.config.ts`. Each test creates its own data and does not depend on order.
 - In CI, run e2e tests for affected projects only, with Playwright's `--shard` option. PRs use Chromium. Pushes to `develop` and `main`
   use Chromium, Firefox and WebKit.
+- `boktor-apps-checks.yml` runs the e2e tests. It needs the projects `chromium`, `firefox` and `webkit` in each Playwright config, and
+  the blob report that `nxE2EPreset` writes when `CI` is set. Its `E2E_EXCLUDE` variable lists the e2e projects that CI does not run.
+- A shard without tests passes. Without `--shard`, Playwright fails when it finds no tests.
