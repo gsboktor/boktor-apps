@@ -259,7 +259,6 @@
         "libs/boktor-playground/features/news-feed/**",
         "libs/boktor-playground/features/object-lodash/**",
         "libs/boktor-playground/features/rich-form/**",
-        "libs/boktor-playground/features/spotify-search/**",
         "libs/boktor-playground/features/todo-app/**",
         "libs/lio/data-access/hooks/**",
         "libs/lio/data-access/store/**",

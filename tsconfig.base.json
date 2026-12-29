@@ -19,7 +19,6 @@
       "@boktor-apps/boktor-playground/features/news-feed": ["./libs/boktor-playground/features/news-feed/src/index.ts"],
       "@boktor-apps/boktor-playground/features/object-lodash": ["./libs/boktor-playground/features/object-lodash/src/index.ts"],
       "@boktor-apps/boktor-playground/features/rich-form": ["./libs/boktor-playground/features/rich-form/src/index.ts"],
-      "@boktor-apps/boktor-playground/features/spotify-search": ["./libs/boktor-playground/features/spotify-search/src/index.ts"],
       "@boktor-apps/boktor-playground/features/todo-app": ["./libs/boktor-playground/features/todo-app/src/index.ts"],
       "@boktor-apps/boktor-portfolio/data-access/hooks": ["./libs/boktor-portfolio/data-access/hooks/src/index.ts"],
       "@boktor-apps/boktor-portfolio/data-access/store": ["./libs/boktor-portfolio/data-access/store/src/index.ts"],
