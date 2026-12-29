@@ -12,10 +12,20 @@ env:
   AWS_REGION: us-east-1
   ENVIRONMENT: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
 
+# Runs for one branch go one after the other, so that an older commit cannot deploy after a newer one.
+concurrency:
+  group: deploy-${{ github.ref }}
+
 jobs:
+  checks:
+    uses: ./.github/workflows/boktor-apps-checks.yml
+    permissions:
+      contents: read
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
-    environment: ${{ github.base_ref == 'main' && 'production' || 'development' }}
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
     strategy:
       matrix:
         config:
