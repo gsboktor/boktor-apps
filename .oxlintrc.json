@@ -350,7 +350,6 @@
         "libs/boktor-portfolio/features/resume-page/**",
         "libs/boktor-portfolio/ui/components/**",
         "libs/boktor-portfolio/ui/providers/**",
-        "libs/boktor-playground/data-access/store/**",
         "libs/boktor-playground/features/list-virtual/**",
         "libs/boktor-playground/features/todo-app/**",
         "libs/lio/features/auth-page/**",
@@ -761,7 +760,6 @@
 
     {
       "files": [
-        "libs/boktor-playground/data-access/store/src/lib/userStateAtom.ts",
         "libs/boktor-playground/features/todo-app/src/lib/context/TodosContext.tsx",
         "libs/boktor-playground/features/todo-app/src/lib/context/fetchTodos.ts",
         "libs/boktor-portfolio/features/contact-page/src/lib/ContactPage.tsx",
