@@ -10,12 +10,12 @@ import { AnimatePresence } from 'motion/react';
 import { Route, Routes, useLocation } from 'react-router';
 import { Fallback } from './Fallback';
 
-const route_title = {
+const route_title: Record<string, string> = {
   '/': 'Home',
   '/resume': 'Resume',
   '/contact': 'Contact me',
   '/projects': 'Projects',
-} as Record<string, string>;
+};
 
 export const Router = () => {
   const location = useLocation();
