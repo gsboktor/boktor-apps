@@ -4,7 +4,7 @@ A Pomodoro timer with a kanban board: the user plans tasks, queues them and trac
 
 ## Apps
 
-- `packages/nomopomo`: the React app, built with webpack. `bunx nx serve nomopomo` uses port 4201.
+- `packages/nomopomo`: the React app, built with webpack and styled with styled-components. `bunx nx serve nomopomo` uses port 4201.
 - `packages/nomopomo-infra`: the CDK stack for S3, CloudFront, Cognito and a Lambda@Edge function. The function asks for basic auth in
   every environment except production.
 - `packages/nomopomo-e2e`: Playwright tests.

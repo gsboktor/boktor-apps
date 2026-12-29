@@ -30,8 +30,8 @@ paths:
 - Do not add `baseUrl`, alias paths without `./`, or `esModuleInterop: false`. TypeScript 7 rejects them.
 - `tsconfig.base.json` sets `rootDir` to the workspace root, because the aliases point to source files in other projects. Without it,
   TypeScript 6 fails with TS6059.
-- `lio-desktop` and `lio-services` build with ts-loader in transpile-only mode, which removes `rootDir`. Do not add `outDir` to their
-  `tsconfig.app.json`: the build then fails with TS5011 or TS6059.
+- ts-loader in transpile-only mode removes `rootDir`. In an app that builds this way, do not add `outDir` to `tsconfig.app.json`: the
+  build then fails with TS5011 or TS6059.
 
 ## Webpack
 

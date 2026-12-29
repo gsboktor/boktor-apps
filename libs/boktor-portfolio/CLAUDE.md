@@ -14,7 +14,7 @@ George Boktor's public portfolio website, at https://georgeboktor.me.
 - Each route has one feature module: `home-page`, `resume-page`, `contact-page`, `projects-page`. The routes are in
   `packages/boktor-portfolio/src/router/router.tsx`. `menu-overlay` is the navigation menu, not a route.
 - `home-page` also exports `TopBar` and `CmdCTA`, which the app shows on every route.
-- The Jotai atoms are in `data-access/store`. No portfolio state is saved between visits.
+- State uses Jotai, and styles use styled-components. The atoms are in `data-access/store`. No portfolio state is saved between visits.
 
 ## Unusual behavior
 

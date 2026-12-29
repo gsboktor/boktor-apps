@@ -3,9 +3,12 @@
 An Nx monorepo for George Boktor's apps. It uses TypeScript, bun (`bun.lock`) and Node 22. `yarn.lock` is stale: do not commit changes
 to it.
 
-- A **product** is a top-level folder in `libs/`, with its apps in `packages/`: `boktor-portfolio`, `nomopomo`, `lio`,
-  `boktor-playground` and `shared`. `libs/lio-services` is part of the `lio` product.
-- A **module** is one Nx project, such as `libs/nomopomo/ui/cards`.
+- A **product** is a top-level folder in `libs/`, with its apps in `packages/`. `shared` is the product for common code. The `scope:`
+  tag of a module names its product.
+- A **module** is one Nx project, such as `libs/<product>/ui/cards`.
+
+**The rules decide, not the existing code.** The current products are older than these rules. Do not use them as a reference for
+structure, patterns or libraries. Inside an existing product, stay consistent with it only where no rule applies.
 
 ## Writing
 
@@ -20,7 +23,7 @@ Simplified Technical English:
 
 1. Search `docs/module-index.md` for the task's keywords. It has one line for each module: import path, tags and purpose. Search it; do
    not read all of it.
-2. Search the code for the behavior that you need. Extend or combine existing code before you write a new version of it.
+2. Search the code for the behavior that you need. Extend or combine code that follows the rules before you write a new version of it.
 3. Read the `CLAUDE.md` of each product and module that you will change.
 4. Before you import a module that is new to the file, check its place in the dependency graph:
    ```sh
@@ -65,8 +68,8 @@ controls only display behavior, use `ui`.
   run `bunx nx g <generator> --help`, then `--dry-run`, then the generator.
 - After you run a generator, look at the `package.json` diff. Generators can upgrade packages that have nothing to do with the task.
   Reverse those changes.
-- After you create a module: delete the generated `README.md`, set the three tags, compare its layout with a similar module, write its
-  `CLAUDE.md`, and run `bun run lint:fix`. If it is a React module, add its path to the React rules list in `.oxlintrc.json`.
+- After you create a module: delete the generated `README.md`, set the three tags, check its layout against the rules in "Modules",
+  write its `CLAUDE.md`, and run `bun run lint:fix`. If it is a React module, add its path to the React rules list in `.oxlintrc.json`.
 - Check a flag with `--help` before you use it. For plugin advice, read `node_modules/@nx/<plugin>/PLUGIN.md` if it exists.
 
 ## Code
