@@ -1,45 +1,31 @@
-# Domain Docs
+# Domain documents
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+Three kinds of document describe a product. Each fact goes in only one of them.
 
-## Before exploring, read these
+| Document      | Contents                                                                 | Location                                      |
+| ------------- | ------------------------------------------------------------------------ | --------------------------------------------- |
+| `CLAUDE.md`   | How the code works now, its constraints and short reasons                | The folder of each product and module         |
+| `GLOSSARY.md` | What the words of the product mean, without code details                 | `libs/<product>/GLOSSARY.md`                  |
+| ADR           | Why we chose one option over another, when the choice is hard to reverse | `libs/<product>/docs/adr/<number>-<title>.md` |
 
-- **`GLOSSARY-MAP.md`** at the repo root: it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
-- **`docs/adr/`** at the repo root: repo-wide decisions (Nx, shared infra, tooling). Read ADRs that touch the area you're about to work
-  in.
-- **`libs/<context>/docs/adr/`**: context-scoped decisions for the context you're working in.
+- An ADR is an architecture decision record. ADRs that apply to the whole repository are in `docs/adr/`.
+- The paths show where each glossary is, so there is no `GLOSSARY-MAP.md`. The root has no `GLOSSARY.md`: each product has its own.
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The
-`/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or
-decisions actually get resolved.
+## Read
 
-## File structure
+Before you explore or change a product, read these in this order:
 
-This is a multi-context Nx monorepo:
+1. The `CLAUDE.md` of the product, and of each module that you will change.
+2. The `GLOSSARY.md` of the product.
+3. The ADRs of the product and of the repository that apply to the task. Select them by title.
 
-```
-/
-├── GLOSSARY-MAP.md                      ← points at each context's glossary
-├── docs/adr/                            ← repo-wide decisions (Nx, shared infra, tooling)
-└── libs/
-    ├── boktor-portfolio/   GLOSSARY.md + docs/adr/   (also covers packages/boktor-portfolio*)
-    ├── lio/                GLOSSARY.md + docs/adr/   (also covers libs/lio-services, packages/lio*)
-    ├── nomopomo/           GLOSSARY.md + docs/adr/   (also covers packages/nomopomo*)
-    └── shared/             GLOSSARY.md + docs/adr/   (shared infra, UI, utils)
-```
+A glossary or an ADR exists only when someone needed it. If there is none, continue without a message about it.
 
-The playground (`packages/boktor-playground*`, `libs/boktor-playground`) is practice code and has no context.
+## Write
 
-## Use the glossary's vocabulary
-
-When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in
-the relevant `GLOSSARY.md`. Don't drift to synonyms the glossary explicitly avoids.
-
-If the concept you need isn't in the glossary yet, that's a signal: either you're inventing language the project doesn't use
-(reconsider) or there's a real gap (note it for `/domain-modeling`).
-
-## Flag ADR conflicts
-
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
-
-> _Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_
+- **Terms:** use the words of the glossary in code, tests, tickets and documents. If a term is missing or has two meanings, use the
+  `/domain-modeling` skill to define it. The skill creates the glossary with the first term.
+- **Decisions:** write an ADR only for a choice that is hard to reverse, that surprises a reader, and that had real alternatives. Put
+  every other reason in the `CLAUDE.md` of the module.
+- **No copies:** when an ADR exists, `CLAUDE.md` states only the rule that comes from it, and links to the ADR.
+- **Conflicts:** when your work goes against an ADR, say which ADR and why. Do not ignore it silently.
