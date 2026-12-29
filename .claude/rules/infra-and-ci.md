@@ -17,8 +17,9 @@ Ask before you change these files.
 - `github.base_ref` is empty when a push starts the workflow. For a push, use `github.ref`.
 - `boktor-apps-checks.yml` checks each PR, and `boktor-apps-deploy.yml` calls it before a deploy. Its `pull_request` trigger has no
   branch filter, because a stacked PR targets the branch of another PR.
-- Branch protection needs only the last job, `pr-checks`. Do not rename it. When you add a job, add it to the `needs` and to the script
-  of `pr-checks`. Lint, typecheck, test and build run only on PRs, so a deploy expects the result `skipped` for them.
+- A GitHub ruleset for `main` and `develop` requires the last job, `pr-checks`, and the portfolio and nomopomo `validate` jobs of
+  `boktor-apps-infra-synth.yml`. Do not rename them. When you add a job, add it to the `needs` and to the script of `pr-checks`. Lint,
+  typecheck, test and build run only on PRs, so a deploy expects the result `skipped` for them.
 - This repository is public, so a PR can run any code in that workflow. Do not give it secrets or write permissions, and do not use
   `pull_request_target`. Pass values such as branch names to a `run:` script through `env:`.
 - `E2E_EXCLUDE` lists the e2e projects of deprecated products, and projects that have only a placeholder test.
@@ -28,3 +29,13 @@ Ask before you change these files.
 - The `e2e-report` job makes one HTML report for each e2e project, because Playwright cannot merge reports from different configs. A
   failure in this job does not stop a deploy.
 - Deploys of one branch run one after the other, so that an older commit cannot replace a newer one.
+
+## Releases
+
+- `boktor-apps-release.yml` opens a PR from a new `release/<date>-<run number>` branch to `main` each Monday, or when you start it by
+  hand. It does nothing when a `release/` PR to `main` is open, or when `develop` has no new commits.
+- Merge a release PR with a merge commit. A GitHub ruleset permits no other method for `main`. After a squash merge, Git does not know
+  that `main` contains the commits of `develop`, and the next release has conflicts.
+- GitHub reads the schedule only from the workflow file on `main`.
+- The checks of a PR that this workflow opens start only after a person selects "Approve workflows to run" on the PR.
+- When you commit a fix to a release branch, also merge the fix into `develop`.
