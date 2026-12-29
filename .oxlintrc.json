@@ -741,7 +741,7 @@
     },
 
     {
-      "files": ["libs/lio/features/auth-page/src/lib/AuthPage.tsx", "packages/boktor-playground/src/app/nx-welcome.tsx"],
+      "files": ["libs/lio/features/auth-page/src/lib/AuthPage.tsx"],
       "rules": {
         "max-lines": "off"
       }
@@ -760,7 +760,6 @@
         "libs/nomopomo/features/nomopomo-kanban/src/lib/components/VacantBoard.tsx",
         "libs/nomopomo/features/nomopomo-side-modal/src/lib/components/SideModalBody.tsx",
         "libs/nomopomo/features/nomopomo-task-card/src/lib/components/TaskPreviewDetails.tsx",
-        "packages/boktor-playground/src/app/nx-welcome.tsx",
         "packages/nomopomo-infra/src/stacks/nomopomo-cf-s3-stack.ts"
       ],
       "rules": {
