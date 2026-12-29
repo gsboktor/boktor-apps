@@ -6,10 +6,10 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/boktor-playground/data-access/store` [runtime:web scope:boktor-playground type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/folder-structure` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/form` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-playground/features/list-virtual` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
+- `@boktor-apps/boktor-playground/features/list-virtual` [runtime:web scope:boktor-playground type:feature] `VirtualList`: a virtualization exercise that shows 1600 items but renders only the rows that fit in the list.
 - `@boktor-apps/boktor-playground/features/object-lodash` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-playground/features/rich-form` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/boktor-playground/features/todo-app` [runtime:web scope:boktor-playground type:feature] (no CLAUDE.md yet)
+- `@boktor-apps/boktor-playground/features/todo-app` [runtime:web scope:boktor-playground type:feature] `TodoApp`: a todo list exercise with pages, where the user adds, edits, completes and deletes todos.
 - `@boktor-apps/boktor-portfolio/data-access/hooks` [runtime:web scope:boktor-portfolio type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-portfolio/data-access/store` [runtime:web scope:boktor-portfolio type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/boktor-portfolio/features/contact-page` [runtime:web scope:boktor-portfolio type:feature] (no CLAUDE.md yet)
@@ -50,8 +50,8 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/shared/ui/pop-over` [runtime:web scope:shared type:ui] `Popover`: a tooltip that shows content when the mouse is over an icon.
 - `@boktor-apps/shared/ui/scroll-carousel` [runtime:web scope:shared type:ui] `ScrollCarousel`: a horizontal row of items that the user drags, with an animated entrance.
 - `@boktor-apps/shared/utils/curry` [runtime:agnostic scope:shared type:util] (no CLAUDE.md yet)
-- `packages/boktor-playground-e2e` [runtime:node scope:boktor-playground type:e2e] (no CLAUDE.md yet)
-- `packages/boktor-playground` [runtime:web scope:boktor-playground type:app] (no CLAUDE.md yet)
+- `packages/boktor-playground-e2e` [runtime:node scope:boktor-playground type:e2e] Playwright tests for the playground app.
+- `packages/boktor-playground` [runtime:web scope:boktor-playground type:app] The React app that shows the playground exercises `TodoApp` and `VirtualList` on one page.
 - `packages/boktor-portfolio-e2e` [runtime:node scope:boktor-portfolio type:e2e] (no CLAUDE.md yet)
 - `packages/boktor-portfolio-infra` [runtime:node scope:boktor-portfolio type:infra] (no CLAUDE.md yet)
 - `packages/boktor-portfolio` [runtime:web scope:boktor-portfolio type:app] (no CLAUDE.md yet)
