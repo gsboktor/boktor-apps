@@ -14,7 +14,7 @@ const configSchema = z.object({
   NX_PUBLIC_COGNITO_CLIENT_ID: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_COGNITO_CLIENT_ID')),
   NX_PUBLIC_COGNITO_USER_POOL_ID: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_COGNITO_USER_POOL_ID')),
   NX_PUBLIC_GOOGLE_CLIENT_ID: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_GOOGLE_CLIENT_ID')),
-  NX_PUBLIC_GOOGLE_CLIENT_SECRET: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_GOOGLE_CLIENT_SECRET')),
+  GOOGLE_CLIENT_SECRET: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'GOOGLE_CLIENT_SECRET')),
 });
 
 @Module({

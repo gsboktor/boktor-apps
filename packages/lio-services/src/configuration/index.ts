@@ -2,7 +2,7 @@ export default () => ({
   port: 4203,
   baseUrl: process.env.NX_PUBLIC_LIO_SERVICES_BASE_URL,
   google: {
-    clientSecret: process.env.NX_PUBLIC_GOOGLE_CLIENT_SECRET,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     clientId: process.env.NX_PUBLIC_GOOGLE_CLIENT_ID,
     redirectUri: process.env.NX_PUBLIC_GOOGLE_REDIRECT_URI,
   },

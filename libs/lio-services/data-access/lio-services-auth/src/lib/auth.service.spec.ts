@@ -19,7 +19,7 @@ const config = {
   NX_PUBLIC_COGNITO_CLIENT_ID: 'test-client',
   NX_PUBLIC_COGNITO_USER_POOL_ID: 'test-pool',
   NX_PUBLIC_GOOGLE_CLIENT_ID: 'google-client',
-  NX_PUBLIC_GOOGLE_CLIENT_SECRET: 'google-secret',
+  GOOGLE_CLIENT_SECRET: 'google-secret',
   NX_PUBLIC_GOOGLE_REDIRECT_URI: 'http://localhost:4203/auth/google/callback',
 };
 

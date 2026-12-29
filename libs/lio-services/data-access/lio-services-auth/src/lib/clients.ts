@@ -16,7 +16,7 @@ export const googleClientProvider: FactoryProvider<OAuth2Client> = {
   useFactory: (configService: ConfigService) =>
     new OAuth2Client({
       clientId: configService.get<string>('NX_PUBLIC_GOOGLE_CLIENT_ID'),
-      clientSecret: configService.get<string>('NX_PUBLIC_GOOGLE_CLIENT_SECRET'),
+      clientSecret: configService.get<string>('GOOGLE_CLIENT_SECRET'),
       redirectUri: configService.get<string>('NX_PUBLIC_GOOGLE_REDIRECT_URI'),
     }),
 };

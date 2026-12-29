@@ -19,12 +19,13 @@ An early-stage product with a web app, a desktop app and an API. Only sign-in ex
 
 ## Known problems
 
-- `NX_PUBLIC_GOOGLE_CLIENT_SECRET` is a secret with a public prefix. Only server code uses it. Do not use it in web code.
 - The API writes sign-in requests to the log, including passwords. Do not copy this pattern.
 - `data-access/hooks`, `data-access/store` and `services/auth-service` contain generated or empty code, and nothing imports them.
 
 ## Environment variables
 
 - `packages/lio-services/src/app/app.module.ts` validates the API's variables when the API starts. Add new variables to that schema.
+- `GOOGLE_CLIENT_SECRET` is a secret, so it has no `NX_PUBLIC_` prefix. Nx puts `NX_PUBLIC_` values in the web build. The API reads all
+  its variables at runtime.
 - `lio-infra` uses `GOOGLE_AUTH_CLIENT_ID` and `GOOGLE_AUTH_CLIENT_SECRET`. A missing value does not stop the synth, because the PR job
   does not set them.
