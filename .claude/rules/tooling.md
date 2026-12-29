@@ -4,6 +4,7 @@ paths:
   - '**/project.json'
   - '**/webpack.config.js'
   - '**/vite.config.mts'
+  - '**/lighthouserc.cjs'
   - '.oxlintrc.json'
   - 'nx.json'
   - 'package.json'
@@ -45,3 +46,13 @@ paths:
 - Put a file that needs a fixed address in the `public` folder of the app. `public/assets/a.png` has the address `/assets/a.png`.
 - Vite 7 needs Node 20.19 or 22.12. The repository uses Node 22: run `nvm use`.
 - NestJS APIs stay on webpack, with the `@nx/webpack:webpack` executor.
+
+## Lighthouse
+
+- Each active React app has an empty `lighthouse` target in its `project.json`, and its pages and limits in `lighthouserc.cjs`. The
+  command is in the `targetDefaults` of `nx.json`. Add both to a new React app. Run it with `bunx nx lighthouse <app>`.
+- The limits are the scores of today, so that a change cannot make them worse. When you improve a score, raise its limit in the same
+  commit. Do not lower a limit to make a PR pass.
+- A performance score below its limit is only a warning, because it changes between runs. The other limits stop the PR.
+- Nx does not connect files in `tools/` to a project. Add such a folder to the `inputs` of the target that uses it in `nx.json`, or a
+  change to it does not start the checks of the apps.
