@@ -6,7 +6,8 @@ Issues and specs for this repo live in Linear: workspace **Boktor Apps** (https:
 ## Conventions
 
 - **Create an issue**: `CreateIssue` with `team: { key: "BOK" }`, a `title`, and a Markdown `description`. Portfolio work goes in the
-  project **Refactor Boktor-Portfolio** (`P-BOK-1`); look up its UUID with `SearchEntities` or `ListProjects`.
+  project **Refactor Boktor-Portfolio** (`P-BOK-1`); look up its UUID with `SearchEntities` or `ListProjects`. Repairs of code, tests,
+  CI or documents that do not follow `CLAUDE.md` go in the project **Codebase Modernization** (`P-BOK-2`).
 - **Read an issue**: `RetrieveEntities` with `{ type: "Issue", id: "BOK-123" }`, selecting `description`, `labels`, `comments` and
   `relations` as needed.
 - **List issues**: `ListIssues` with `view: { type: "Team", teamId: <BOK team UUID>, facet: "all" }` (or

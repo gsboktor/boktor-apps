@@ -1,31 +1,122 @@
-<!-- nx configuration start-->
-<!-- Leave the start & end comments to automatically receive updates. -->
+# boktor-apps
 
-# General Guidelines for working with Nx
+An Nx monorepo for George Boktor's apps. It uses TypeScript, bun (`bun.lock`) and Node 22. `yarn.lock` is stale: do not commit changes
+to it.
 
-- For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and
-  dependencies
-- When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`,
-  `nx run-many`, `nx affected`) instead of using the underlying tooling directly
-- Prefix nx commands with the workspace's package manager (e.g., `pnpm nx build`, `npm exec nx test`) - avoids using globally installed
-  CLI
-- You have access to the Nx MCP server and its tools, use them to help the user
-- For Nx plugin best practices, check `node_modules/@nx/<plugin>/PLUGIN.md`. Not all plugins have this file - proceed without it if
-  unavailable.
-- NEVER guess CLI flags - always check nx_docs or `--help` first when unsure
+- A **product** is a top-level folder in `libs/`, with its apps in `packages/`: `boktor-portfolio`, `nomopomo`, `lio`,
+  `boktor-playground` and `shared`. `libs/lio-services` is part of the `lio` product.
+- A **module** is one Nx project, such as `libs/nomopomo/ui/cards`.
 
-## Scaffolding & Generators
+## Writing
 
-- For scaffolding tasks (creating apps, libs, project structure, setup), ALWAYS invoke the `nx-generate` skill FIRST before exploring
-  or calling MCP tools
+Write every response, document, comment, ticket and PR description so that a reader understands it the first time. Follow the style of
+Simplified Technical English:
 
-## When to use nx_docs
+- Use short sentences, common words and the active voice. Put one idea in each sentence.
+- Use one name for one thing. Define a term before you use it.
+- State facts and numbers. Say which checks you ran and which you did not run.
 
-- USE for: advanced config options, unfamiliar flags, migration guides, plugin configuration, edge cases
-- DON'T USE for: basic generator syntax (`nx g @nx/react:app`), standard commands, things you already know
-- The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
+## Before you write code
 
-<!-- nx configuration end-->
+1. Search `docs/module-index.md` for the task's keywords. It has one line for each module: import path, tags and purpose. Search it; do
+   not read all of it.
+2. Search the code for the behavior that you need. Extend or combine existing code before you write a new version of it.
+3. Read the `CLAUDE.md` of each product and module that you will change.
+4. Before you import a module that is new to the file, check its place in the dependency graph:
+   ```sh
+   bunx nx graph --focus=<project> --print 2>/dev/null | jq -r '.graph.dependencies[][] | "\(.source) -> \(.target)"' | sort -u
+   ```
+
+## Modules
+
+Every module has exactly three tags in its `project.json`. Lint enforces them.
+
+| Tag                | Meaning                                              | May import                       |
+| ------------------ | ---------------------------------------------------- | -------------------------------- |
+| `scope:<product>`  | The product that owns the module                     | The same product, and `shared`   |
+| `scope:shared`     | Code that more than one product uses                 | `shared`                         |
+| `runtime:web`      | Runs in a browser                                    | `web`, `agnostic`                |
+| `runtime:node`     | Runs in Node, Lambda, Electron's main process or CDK | `node`, `agnostic`               |
+| `runtime:agnostic` | Runs anywhere                                        | `agnostic`                       |
+| `type:app`         | Connects features, state and routes                  | All library types except `infra` |
+| `type:feature`     | A page, a screen or a large piece of functionality   | All library types except `infra` |
+| `type:ui`          | A component that gets its data from props            | `ui`, `util`, `types`            |
+| `type:data-access` | State, and clients for external systems              | `data-access`, `util`, `types`   |
+| `type:util`        | Pure functions                                       | `util`, `types`                  |
+| `type:types`       | Types only                                           | `types`                          |
+| `type:infra`       | AWS CDK code                                         | `infra`, `util`, `types`         |
+| `type:e2e`         | End-to-end tests                                     | `util`, `types`                  |
+
+- Put libraries in `libs/<product>/<folder>/<name>`. The folders are `features`, `ui`, `data-access`, `utils`, `types` and `infra`.
+- Import a module only through its alias, `@boktor-apps/<product>/<folder>/<name>`. Export its public API from `src/index.ts`.
+- When an import breaks a rule, change the design. Pass data down as props, or move the shared part to a lower layer.
+- Import cycles are errors, both between modules and between files.
+
+**Where to put hooks and providers:** if it reads or changes application state, or uses an external system, use `data-access`. If it
+controls only display behavior, use `ui`.
+
+**When to use `shared`:** move code there when a second product needs it. Generic UI elements are the exception: create them in
+`shared/ui`. A product's `ui` modules extend `shared/ui` elements.
+
+## Nx
+
+- Run tasks through Nx with bun: `bunx nx <target> <project>`. Define targets in `project.json`, or let an Nx plugin infer them.
+- Create, move and remove modules with Nx generators. If the `nx-generate` and `nx-workspace` skills are available, use them. If not,
+  run `bunx nx g <generator> --help`, then `--dry-run`, then the generator.
+- After you run a generator, look at the `package.json` diff. Generators can upgrade packages that have nothing to do with the task.
+  Reverse those changes.
+- After you create a module: delete the generated `README.md`, set the three tags, compare its layout with a similar module, write its
+  `CLAUDE.md`, and run `bun run lint:fix`. If it is a React module, add its path to the React rules list in `.oxlintrc.json`.
+- Check a flag with `--help` before you use it. For plugin advice, read `node_modules/@nx/<plugin>/PLUGIN.md` if it exists.
+
+## Code
+
+- Let the types prove that the code is correct. Rules for types, errors and size load from `.claude/rules/` when you open a file.
+- Each function does one thing. Choose names that explain the code. Write a comment only for a reason that the code cannot show.
+- When code appears a second time, extract it.
+- Test every behavior that you add or change. See `.claude/rules/testing.md`.
+- Never commit a secret. This repository is public. Never give a secret the `NX_PUBLIC_` prefix: Nx puts those values in browser code.
+
+## Module documents
+
+Each product and module has a `CLAUDE.md`. Claude Code loads it when you work in that folder. Some modules do not have one yet: write
+it when you change that module.
+
+- Line 1 is a heading. The next line is one sentence, on one line, that states the purpose. The module index copies this sentence.
+- Then list only what the code does not show: reasons, constraints, unusual behavior and known problems. The limit is 40 lines.
+- Update the document in the same commit when you change the public exports, the state shape, an external system, an environment
+  variable or a behavior that the document describes. Then run `bun run lint:fix` to update the index.
+
+## Use few tokens
+
+- Search first, then read only the lines that you need.
+- Do not open lock files, `dist`, or generated files. Send long command output to a file, and read only the result and the errors.
+- Put a new rule in one place: a tool if a tool can check it, then `.claude/rules/` if it applies to one kind of file, then this file.
+  Keep this file under 200 lines.
+
+## Ask first
+
+Stop and ask before you do any of these:
+
+- Add, remove or upgrade a dependency.
+- Create a product or a tag, or add an exception to a rule.
+- Change infrastructure, CI, deployment or authentication.
+- Delete code that is not part of the task.
+
+For everything else, choose a sensible option and say what you chose.
+
+## Finish
+
+Work is done when all of these pass:
+
+1. `bun run lint`. The pre-commit hook also runs it.
+2. `bun run typecheck`
+3. `bunx nx affected -t test build --base=origin/develop`
+
+Report every check that failed or that you did not run.
+
+- Name branches `BOK-<number>/<description>`, after the Linear issue. PRs target `develop`, not the default branch `main`.
+- Each PR has one purpose. Create a Linear issue for other problems that you find.
 
 ## Agent skills
 
@@ -41,23 +132,3 @@ The five default triage labels, applied as Linear issue labels in the BOK team. 
 ### Domain docs
 
 Multi-context: one glossary and set of ADRs per product, plus repo-wide ADRs at the root. See `docs/agents/domain.md`.
-
-## Linting
-
-Linting uses oxlint with a single root `.oxlintrc.json` (there is no ESLint). Run `bun run lint` (or `bun run lint:fix`); the husky
-pre-commit hook runs the same command and blocks commits on errors. Nx module boundaries and `depConstraints` are enforced by
-`@nx/enforce-module-boundaries`, loaded from `@nx/eslint-plugin` as an oxlint JS plugin. That rule reads Nx's cached project graph and
-silently skips itself when none exists, which is why the lint script runs `nx show projects` first.
-
-## Type checking
-
-Run `bun run typecheck` to check every app and lib with TypeScript 7 (`tools/scripts/typecheck.mjs`). TS 7 is installed as
-`typescript-7` alongside TypeScript 6, because Nx, ts-jest, ts-loader 9 and typescript-eslint don't support TS 7 yet; `tsc` and the
-`typescript` package are TypeScript 6.
-
-- `tsconfig.base.json` sets `rootDir` to the workspace root. TS 6+ defaults it to each project's folder, and the path aliases point at
-  other projects' source, which fails with TS6059.
-- Spec configs keep `moduleResolution: node10` for ts-jest, with `ignoreDeprecations: "6.0"`, so TS 7 doesn't check them.
-- `lio-desktop` and `lio-services` build with ts-loader in transpile-only mode, which strips `rootDir`; their `tsconfig.app.json` has
-  no `outDir`, because with one TS 6 fails those builds (TS5011/TS6059).
-- Don't add `baseUrl`, alias paths without `./`, or `esModuleInterop: false` to tsconfigs: TS 7 rejects them.
