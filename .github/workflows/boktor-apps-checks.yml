@@ -1,10 +1,8 @@
 name: boktor-apps-checks
 
 on:
+  # No branch filter: a stacked PR targets the branch of another PR, and it needs these checks too.
   pull_request:
-    branches:
-      - main
-      - develop
   # boktor-apps-deploy.yml calls this workflow and deploys only if it passes.
   workflow_call:
 
