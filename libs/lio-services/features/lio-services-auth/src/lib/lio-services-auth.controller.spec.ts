@@ -13,7 +13,6 @@ const testConfig = () => ({
   NX_PUBLIC_COGNITO_USER_POOL_ID: 'test-pool',
 });
 
-// Keeps the users in memory instead of in Cognito.
 class FakeAuthService {
   readonly passwords = new Map<string, string>();
 

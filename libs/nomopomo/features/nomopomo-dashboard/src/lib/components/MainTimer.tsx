@@ -86,16 +86,14 @@ export const MainTimer = () => {
     if (elapsedRef.current >= 1000) {
       const secondsToDecrease = Math.floor(elapsedRef.current / 1000);
       setTimeSelector({ newTime: timeSelector.time - secondsToDecrease });
-      elapsedRef.current = elapsedRef.current % 1000; // Keep remainder
+      elapsedRef.current = elapsedRef.current % 1000;
     }
   });
 
   const getDocumentTitle = useCallback(() => {
-    if (timeSelector.active && timeSelector.mode === PomoTimerMode.WORK)
-      return `⏱️ ${displayHour}:${displayMinute} • Nomopomo.io`;
+    if (timeSelector.active && timeSelector.mode === PomoTimerMode.WORK) return `⏱️ ${displayHour}:${displayMinute} • Nomopomo.io`;
 
-    if (timeSelector.active && timeSelector.mode === PomoTimerMode.BREAK)
-      return `🏖️ ${displayHour}:${displayMinute} • Nomopomo.io`;
+    if (timeSelector.active && timeSelector.mode === PomoTimerMode.BREAK) return `🏖️ ${displayHour}:${displayMinute} • Nomopomo.io`;
 
     return `⏸️ Paused • Nomopomo.io`;
   }, [timeSelector]);
@@ -122,7 +120,6 @@ export const MainTimer = () => {
         <TimerColon>:</TimerColon>
         <TimerMinute>{displayMinute}</TimerMinute>
       </TimerContainer>
-      {/* <TimerControls /> */}
     </TimerLayoutContainer>
   );
 };

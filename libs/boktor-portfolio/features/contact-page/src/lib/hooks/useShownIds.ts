@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 
-/** The ids to show, in the order in which they were added. */
 export const useShownIds = () => {
   const [shownIds, setShownIds] = useState<Set<string>>(new Set<string>());
 

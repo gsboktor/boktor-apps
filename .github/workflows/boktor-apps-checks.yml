@@ -1,12 +1,9 @@
 name: boktor-apps-checks
 
 on:
-  # No branch filter: a stacked PR targets the branch of another PR, and it needs these checks too.
   pull_request:
-  # boktor-apps-deploy.yml calls this workflow and deploys only if it passes.
   workflow_call:
 
-# This repository is public, and a PR can contain any code. Keep the token read-only and do not use secrets here.
 permissions:
   contents: read
 
@@ -16,7 +13,6 @@ concurrency:
 
 env:
   NX_NO_CLOUD: true
-  # nomopomo and lio are deprecated. boktor-playground-e2e has only a placeholder test.
   E2E_EXCLUDE: nomopomo-e2e,lio-e2e,lio-services-e2e,boktor-playground-e2e
 
 jobs:
@@ -29,7 +25,6 @@ jobs:
         name: Checkout
         uses: actions/checkout@v4
         with:
-          # nx affected compares with the target branch, so it needs the full history.
           fetch-depth: 0
           persist-credentials: false
 
@@ -103,7 +98,6 @@ jobs:
             browsers='["chromium"]'
           else
             browsers='["chromium","firefox","webkit"]'
-            # A deploy contains every earlier push, also one whose tests failed. Compare with the first commit, to test everything.
             base=$(git rev-list --max-parents=0 HEAD | tail -n 1)
           fi
           projects=$(bunx nx show projects --affected --with-target=e2e --base="$base" --head=HEAD --exclude="$E2E_EXCLUDE" --json)
@@ -117,7 +111,6 @@ jobs:
   e2e:
     needs: e2e-plan
     if: needs.e2e-plan.outputs.projects != '[]'
-    # Playwright 1.52 does not support Ubuntu 26.04, which ubuntu-latest uses. Use ubuntu-latest again after a Playwright upgrade.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -143,7 +136,6 @@ jobs:
           SHARD: ${{ matrix.shard }}/2
         run: bunx nx affected -t e2e --base="$BASE" --head=HEAD --exclude="$E2E_EXCLUDE" --parallel=1 -- --project="$BROWSER" --shard="$SHARD"
 
-      # The Nx Playwright preset writes a blob report for each e2e project when CI is set.
       - name: Upload blob reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -155,7 +147,6 @@ jobs:
 
   e2e-report:
     needs: e2e
-    # A problem with the report must not stop a deploy.
     continue-on-error: true
     if: ${{ !cancelled() && needs.e2e.result != 'skipped' }}
     runs-on: ubuntu-latest
@@ -173,7 +164,6 @@ jobs:
           path: blob-reports
           merge-multiple: true
 
-      # Playwright cannot merge reports from different configs, so each e2e project gets its own HTML report.
       - name: Merge the reports of each project
         run: |
           shopt -s nullglob
@@ -189,7 +179,6 @@ jobs:
           path: e2e-report
           retention-days: 14
 
-  # Branch protection requires only this job. Do not rename it.
   pr-checks:
     needs: [lint, typecheck, test-and-build, e2e-plan, e2e]
     if: always()
@@ -197,7 +186,6 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     env:
-      # Lint, typecheck, test and build run only on PRs. The e2e tests run only when they are affected.
       PR_RESULT: ${{ github.event_name == 'pull_request' && 'success' || 'skipped' }}
       E2E_RESULT: ${{ needs.e2e-plan.outputs.projects == '[]' && 'skipped' || 'success' }}
       LINT: ${{ needs.lint.result }}

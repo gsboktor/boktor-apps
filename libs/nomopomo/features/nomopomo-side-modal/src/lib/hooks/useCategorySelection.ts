@@ -3,7 +3,6 @@ import { useAtom } from 'jotai';
 import { useCallback, useState } from 'react';
 import { DEFAULTS } from '../components/consts';
 
-/** Keeps the selected work categories, and saves them as the tags of the task form. */
 export const useCategorySelection = () => {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [{ tags = [] }, setTaskForm] = useAtom(setTaskFormValues);

@@ -14,6 +14,8 @@ export const taskTagSchema = z.object({
   icon: z.string(),
 });
 
+const numberOrInputText = z.union([z.number(), z.string()]);
+
 export const taskSchema = z.object({
   id: z.string(),
   icon: z.string().optional(),
@@ -21,8 +23,7 @@ export const taskSchema = z.object({
   createdAt: z.number(),
   desc: z.string(),
   completedCycles: z.number(),
-  // The task form saves the text of its number input, so saved tasks contain both types.
-  estimatedCycles: z.union([z.number(), z.string()]).optional(),
+  estimatedCycles: numberOrInputText.optional(),
   tags: z.array(taskTagSchema),
   checklist: z.array(taskCheckListSchema).optional(),
   queued: z.boolean().optional(),

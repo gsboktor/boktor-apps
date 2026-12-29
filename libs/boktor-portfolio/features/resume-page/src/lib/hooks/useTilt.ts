@@ -1,7 +1,6 @@
 import { useMotionValue, useSpring, useTransform } from 'motion/react';
 import { RefObject } from 'react';
 
-/** Tilts an element, and moves its shadow, toward the position of the mouse. */
 export const useTilt = (elementRef: RefObject<HTMLElement>) => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);

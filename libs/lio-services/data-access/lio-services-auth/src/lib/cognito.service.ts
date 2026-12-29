@@ -79,7 +79,6 @@ export class CognitoService {
     const googleUser = decodeJwt(tokens.id_token, googleUserSchema);
     const username = googleUser.name.split(' ').join('');
 
-    // Exchange Google ID token for Cognito tokens
     try {
       const command = new AdminCreateUserCommand({
         UserPoolId: this.cognitoUserPoolId,

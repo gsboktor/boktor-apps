@@ -13,10 +13,8 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    // vite preview can serve any static folder, and it answers client-side routes with index.html.
     command: `bunx nx build nomopomo && bunx vite preview --outDir dist/packages/nomopomo --port ${port} --strictPort`,
     url: baseURL,
-    // If something else already uses the port, the run must stop. It must not test a different app or an old build.
     reuseExistingServer: false,
     timeout: 180_000,
     cwd: workspaceRoot,

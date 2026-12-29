@@ -1,4 +1,4 @@
-import { expect, Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 
 /** The accessible name of a board header is the board name and its number of tasks. */
 export const boardHeader = (page: Page, board: string, taskCount?: number) =>
@@ -7,9 +7,6 @@ export const boardHeader = (page: Page, board: string, taskCount?: number) =>
 const anyBoardHeader = (page: Page) => page.getByRole('button', { name: /^.+ \d+$/ });
 
 const otherBoardHeader = (page: Page, board: string) => page.getByRole('button', { name: new RegExp(`^(?!${board} \\d+$).+ \\d+$`) });
-
-// Boards, tasks and modals have no role or name. Each locator below finds the largest element that contains
-// the known content of one of them, but not the content of its neighbors.
 
 export const boardColumn = (page: Page, board: string) =>
   page
@@ -35,12 +32,14 @@ const taskForm = (page: Page) =>
 /** The header icons have no role. Each icon is next to its visible label. */
 const headerIcon = (page: Page, label: string) => page.getByText(label, { exact: true }).locator('xpath=..').locator('svg');
 
-export const openDashboard = async (page: Page) => {
-  // The footer loads an image from another website, which must not affect the tests.
-  await page.route(
+const blockExternalRequests = (page: Page) =>
+  page.route(
     (url) => url.hostname !== 'localhost',
     (route) => route.abort(),
   );
+
+export const openDashboard = async (page: Page) => {
+  await blockExternalRequests(page);
   await page.goto('/');
   await expect(boardHeader(page, 'Backlog')).toBeVisible();
 };
@@ -66,12 +65,13 @@ export const createBoard = async (page: Page, name: string) => {
   await expect(nameField).toBeHidden();
 };
 
+const dragHandle = (card: Locator) => card.locator('[aria-roledescription="sortable"]');
+
 export const dragTask = async (page: Page, { name, toBoard }: { name: string; toBoard: string }) => {
   const target = await boardHeader(page, toBoard).boundingBox();
   if (!target) throw new Error(`The board "${toBoard}" is not visible`);
 
-  // The drag handle has no name. The drag library gives it this description for screen readers.
-  await taskCard(page, name).locator('[aria-roledescription="sortable"]').hover();
+  await dragHandle(taskCard(page, name)).hover();
   await page.mouse.down();
   await page.mouse.move(target.x + target.width / 2, target.y + 150, { steps: 20 });
   await page.mouse.up();

@@ -2,7 +2,6 @@ import { DropCardComponent } from '@boktor-apps/shared/ui/assets/svgs';
 import { RefObject } from 'react';
 import { PlaceholderCard } from '../KanbanBoard.styles';
 
-/** Shows where the dragged task will go. It has the height of the dragged card. */
 export const DropPlaceholder = ({ theme, overlayRef }: { theme: string; overlayRef?: RefObject<HTMLDivElement> }) => (
   <PlaceholderCard
     $theme={theme}

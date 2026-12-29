@@ -12,7 +12,6 @@ env:
   AWS_REGION: us-east-1
   ENVIRONMENT: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
 
-# Runs for one branch go one after the other, so that an older commit cannot deploy after a newer one.
 concurrency:
   group: deploy-${{ github.ref }}
 

@@ -43,10 +43,8 @@ const ContentContainer = styled.div`
 
 const LeftContent = styled.div`
   display: flex;
-  /* position: absolute; */
   width: 12px;
   height: 12px;
-  /* left: 24px; */
   flex: 1;
   align-items: center;
   justify-content: center;

@@ -133,7 +133,6 @@ export const TaskPreviewDetailsContainer = styled.div`
   width: calc(100% - 58px);
   bottom: 10px;
   right: 8px;
-  /* height: 36px; */
 
   display: flex;
   flex-direction: row;

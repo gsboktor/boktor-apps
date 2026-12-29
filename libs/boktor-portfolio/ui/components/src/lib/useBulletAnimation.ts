@@ -25,8 +25,7 @@ export const useBulletAnimation = () => {
   const controls = useAnimationControls();
   const [isHovered, setIsHovered] = useState(false);
   const [content, setShowContent] = useState(false);
-  // A hover that starts while the bullet collapses is ignored.
-  const suspendHover = useRef<boolean>(false);
+  const isCollapsing = useRef<boolean>(false);
 
   useEffect(() => {
     if (isHovered) {
@@ -34,9 +33,9 @@ export const useBulletAnimation = () => {
       expand(controls, () => !content && setShowContent(true));
     } else {
       setShowContent(false);
-      suspendHover.current = true;
+      isCollapsing.current = true;
       collapse(controls, () => {
-        suspendHover.current = false;
+        isCollapsing.current = false;
         pulse(controls);
       });
     }
@@ -48,8 +47,8 @@ export const useBulletAnimation = () => {
 
   return {
     controls,
-    showContent: content && !suspendHover.current,
-    onHoverStart: () => !suspendHover.current && setIsHovered(true),
+    showContent: content && !isCollapsing.current,
+    onHoverStart: () => !isCollapsing.current && setIsHovered(true),
     onHoverEnd: () => setIsHovered(false),
   };
 };

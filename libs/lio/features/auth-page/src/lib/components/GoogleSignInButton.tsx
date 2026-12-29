@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 export const GoogleSignInButton = () => {
   const handleGoogleSignIn = () => {
     console.log('Google sign-in clicked');
-    // Handle Google OAuth integration here
     alert('Google sign-in would be implemented here');
   };
 

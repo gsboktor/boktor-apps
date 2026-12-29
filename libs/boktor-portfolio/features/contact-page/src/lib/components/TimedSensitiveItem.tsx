@@ -63,7 +63,7 @@ export const TimedSensitiveItem = ({
       }
     };
 
-    cleanup(); // Clear any existing interval before setting up a new one
+    cleanup();
 
     intervalRef.current = setInterval(() => {
       setTime((prevTime) => {

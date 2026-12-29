@@ -2,7 +2,7 @@ import type { ZodType, ZodTypeDef } from 'zod';
 
 export const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 
-// Logs field names only, because the values are the user's own text.
+/** Do not pass a saved value to this function: the values are the user's own text. */
 export const warnAboutSavedData = (problem: string) => console.warn(`Saved nomopomo data has an unexpected format: ${problem}`);
 
 /** Keeps each field that the schema accepts. A field that it rejects gets its fallback, or is left out if it has none. */

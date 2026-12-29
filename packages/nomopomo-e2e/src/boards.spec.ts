@@ -38,7 +38,6 @@ test('deletes a task and keeps the other tasks', async ({ page }) => {
   await createTask(page, { name: 'Delete this task', board: 'Active' });
   await expect(boardHeader(page, 'Active', 2)).toBeVisible();
 
-  // The delete control is the first button on the card. It has no name, but it shows a tooltip.
   const card = taskCard(page, 'Delete this task');
   const deleteButton = card.getByRole('button').first();
   await deleteButton.hover();

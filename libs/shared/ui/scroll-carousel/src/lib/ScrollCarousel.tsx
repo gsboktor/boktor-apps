@@ -4,8 +4,8 @@ import styled from 'styled-components';
 
 const Boundary = styled.div`
   display: flex;
-  width: 100%; // Changed from fit-content to 100%
-  overflow-x: hidden; // Added overflow-x
+  width: 100%;
+  overflow-x: hidden;
   overflow-y: visible;
   scrollbar-width: none;
   cursor: grabbing;
@@ -16,15 +16,11 @@ const Boundary = styled.div`
 `;
 
 export type ScrollCarouselProps<T> = {
-  // Generic type T for the data items
   items: T[];
-  // Render prop that receives the item and animation controls
   render: (item: T, controls: AnimationControls) => React.ReactNode;
-  // Animation options
   direction?: 'left' | 'right';
   stagger?: boolean;
   staggerDelay?: number;
-  // Carousel behavior
   gap?: number;
   snap?: boolean;
   marginFactor?: number;
@@ -97,8 +93,8 @@ export const ScrollCarousel = <T,>({
           cursor: 'grabbing',
         }}
         drag="x"
-        dragElastic={0.2} // Prevents elastic dragging beyond constraints
-        dragMomentum={true} // Disables momentum after drag
+        dragElastic={0.2}
+        dragMomentum={true}
         dragConstraints={{
           left: -(scrollWidth - containerWidth) - 30,
           right: 0,
@@ -115,9 +111,9 @@ export const ScrollCarousel = <T,>({
             }}
             animate={controls}
             style={{
-              minWidth: 'fit-content', // Add fixed minimum width
-              flexShrink: 1, // Prevent shrinking
-              display: 'flex', // Ensure proper flex layout
+              minWidth: 'fit-content',
+              flexShrink: 1,
+              display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}

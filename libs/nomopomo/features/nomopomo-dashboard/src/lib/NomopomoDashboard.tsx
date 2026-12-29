@@ -51,7 +51,6 @@ const NomopomoMainDashboard = styled.div`
   position: relative;
   width: 100%;
   height: calc(100% - 64px);
-  /* margin-bottom: 52px; */
   gap: 8px;
   padding: 16px 0px;
   overflow-x: scroll;
@@ -106,7 +105,6 @@ export const NomopomoDashboard = () => {
         <div
           style={{
             position: 'absolute',
-            // bottom: 0,
             right: 36,
             display: 'flex',
             flexDirection: 'row',

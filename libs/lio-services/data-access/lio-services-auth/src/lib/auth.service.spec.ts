@@ -28,7 +28,6 @@ interface FakeUser {
   password?: string;
 }
 
-// Answers the Cognito commands from users that it keeps in memory.
 class FakeCognitoClient {
   readonly users = new Map<string, FakeUser>();
 
@@ -81,7 +80,6 @@ class FakeCognitoClient {
   }
 }
 
-// Exchanges each registered code for the ID token of one Google user.
 class FakeGoogleClient {
   readonly idTokens = new Map<string, string | undefined>();
 

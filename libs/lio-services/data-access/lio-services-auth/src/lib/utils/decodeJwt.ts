@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
+/** Hides the original parse error, because it quotes the payload, which contains personal data. */
 const parsePayload = (token: string): unknown => {
   const payload = token.split('.')[1] ?? '';
 
   try {
     return JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
   } catch {
-    // The original error quotes the payload, which contains personal data, so it is not the cause here.
     throw new Error('The token does not contain a JSON payload');
   }
 };

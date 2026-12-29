@@ -2,6 +2,7 @@ import { expect, Page, test } from '@playwright/test';
 import { blockExternalRequests } from './block-external-requests';
 
 const homeContent = (page: Page) => page.getByText('george boktor', { exact: true });
+const resumeCanvas = (page: Page) => page.locator('canvas');
 const menuItem = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 
 const pages = [
@@ -12,8 +13,7 @@ const pages = [
     content: (page: Page) => page.getByRole('button', { name: 'email address' }),
   },
   { path: '/projects', title: 'George Boktor • Projects', content: (page: Page) => page.getByRole('button', { name: 'nomopomo.io' }) },
-  // The page draws the resume PDF on a canvas, which has no role or name.
-  { path: '/resume', title: 'George Boktor • Resume', content: (page: Page) => page.locator('canvas') },
+  { path: '/resume', title: 'George Boktor • Resume', content: resumeCanvas },
 ];
 
 test.beforeEach(async ({ page }) => {

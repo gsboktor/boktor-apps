@@ -16,7 +16,6 @@ import { motion } from 'motion/react';
 const TimerControlsContainer = styled.div`
   display: flex;
   flex-direction: row;
-  /* justify-content: space-between; */
 
   align-items: center;
 
@@ -64,14 +63,11 @@ const AddBoardButtonContainer = styled.div`
 `;
 
 const MainPlayButtonContainer = styled(motion.div)`
-  /* border-radius: 50%; */
   width: 34px;
   height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  /* padding: 6px; */
-  /* background: #aeaeae; */
 `;
 
 export const TimerControls = () => {
@@ -96,7 +92,6 @@ export const TimerControls = () => {
             scale: 1.15,
             y: -8,
 
-            // boxShadow: `0px 4px 16px 2px #66666643`,
             transition: { delay: 0, duration: 0.1 },
           }}
         >
@@ -111,7 +106,6 @@ export const TimerControls = () => {
             scale: 1.3,
 
             y: -8,
-            // boxShadow: `0px 4px 16px 2px #66666643`,
             transition: { delay: 0, duration: 0.1 },
           }}
         >
@@ -133,7 +127,6 @@ export const TimerControls = () => {
           whileHover={{
             scale: 1.15,
             y: -8,
-            // boxShadow: `0px 4px 16px 2px #66666643`,
             transition: { delay: 0, duration: 0.1 },
           }}
         >

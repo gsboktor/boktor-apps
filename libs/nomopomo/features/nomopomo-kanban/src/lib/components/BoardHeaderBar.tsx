@@ -9,7 +9,6 @@ const BoardHeaderControlsContainer = styled(motion.div)`
   position: sticky;
   top: 0px;
   width: calc(100% - 24px);
-  /* width: 100%; */
   height: fit-content;
   gap: 8px;
   cursor: move !important;

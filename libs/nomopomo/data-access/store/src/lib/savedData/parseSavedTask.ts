@@ -2,16 +2,16 @@ import { taskSchema, taskTagSchema } from '../schema/taskSchema';
 import { Task, TaskTag } from '../types';
 import { isRecord, repairFields, warnAboutSavedData } from './repairFields';
 
+/** The first versions of the app saved a tag as its label. */
 const parseTag = (saved: unknown, index: number): TaskTag | undefined => {
   const fallback = { id: index, label: '', mainColor: '#d3d3d3', icon: '🕛' };
-  // The first versions of the app saved a tag as its label.
   if (typeof saved === 'string') return { ...fallback, label: saved };
   return isRecord(saved) ? repairFields(taskTagSchema.passthrough(), saved, () => fallback) : undefined;
 };
 
 const parseTags = (saved: unknown) => (Array.isArray(saved) ? saved.flatMap((tag: unknown, index) => parseTag(tag, index) ?? []) : []);
 
-// The first versions of the app saved the creation time as a date string.
+/** The first versions of the app saved the creation time as a date string. */
 const parseCreatedAt = (saved: unknown) => (typeof saved === 'string' && Date.parse(saved)) || 0;
 
 const parseText = (saved: unknown) => (typeof saved === 'number' ? String(saved) : '');

@@ -10,7 +10,6 @@ import { environment } from '../../environments/environment';
 export default class SquirrelEvents {
   private static isAppFirstRun = false;
 
-  // app paths
   private static appFolder = resolve(process.execPath, '..');
   private static appRootFolder = resolve(SquirrelEvents.appFolder, '..');
   private static updateExe = resolve(join(SquirrelEvents.appRootFolder, 'Update.exe'));
@@ -24,13 +23,11 @@ export default class SquirrelEvents {
     switch (process.argv[1]) {
       case '--squirrel-install':
       case '--squirrel-updated':
-        // Install desktop and start menu shortcuts
         SquirrelEvents.update(['--createShortcut', SquirrelEvents.exeName]);
 
         return true;
 
       case '--squirrel-uninstall':
-        // Remove desktop and start menu shortcuts
         SquirrelEvents.update(['--removeShortcut', SquirrelEvents.exeName]);
 
         return true;
@@ -40,7 +37,6 @@ export default class SquirrelEvents {
         return true;
 
       case '--squirrel-firstrun':
-        // Check if it the first run of the software
         SquirrelEvents.isAppFirstRun = true;
         return false;
     }

@@ -6,11 +6,9 @@ import { CreateAccountForm } from './CreateAccountForm';
 
 export const AuthForm = () => {
   const [showCreateForm, setShowCreateForm] = useState(false);
-  // The state is here, so the entered values stay when the user goes back to the options.
   const form = useAuthForm();
 
   const handleSubmit = () => {
-    // Handle form submission here
     alert('Form submitted successfully!');
   };
 

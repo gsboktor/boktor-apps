@@ -37,6 +37,7 @@ function createUserPool({ ctx, config }: Context, { userPoolName, passwordLength
   });
 }
 
+/** Registers the provider a second time, after the constructor. Without the second call, the deployed template changes. */
 function addGoogleProvider({ ctx, config }: Context, userPool: aws_cognito.UserPool, provider: IdentityProviderConfig) {
   const googleProvider = new aws_cognito.UserPoolIdentityProviderGoogle(ctx, `${config.domainName}-google-idp-${config.environment}`, {
     clientId: provider.clientId,
@@ -50,8 +51,6 @@ function addGoogleProvider({ ctx, config }: Context, userPool: aws_cognito.UserP
     },
   });
 
-  // The constructor already registers the provider. This second call puts it twice in lio's "UserPool Providers" output.
-  // Without the call, the deployed template changes.
   userPool.registerIdentityProvider(googleProvider);
 
   return googleProvider;
@@ -95,7 +94,6 @@ export function withCognito(this: Context, params: WithCognitoParams) {
   const googleProvider = googleConfig && addGoogleProvider(this, userPool, googleConfig);
   const userPoolClient = createUserPoolClient(this, userPool, params.userPoolName, googleProvider ? [GOOGLE, COGNITO] : [COGNITO]);
 
-  // CloudFormation must create the provider before a client that names it.
   if (googleProvider) userPoolClient.node.addDependency(googleProvider);
 
   return { userPool, userPoolClient };

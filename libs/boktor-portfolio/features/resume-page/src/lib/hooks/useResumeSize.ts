@@ -1,6 +1,6 @@
 import { useMedia } from 'react-use';
 
-const RESUME_ASPECT_RATIO = 1.33; // height/width ratio of the PDF
+const RESUME_HEIGHT_TO_WIDTH = 1.33;
 
 const getWidth = (isMobile: boolean, isMobileSmall: boolean) => {
   if (isMobileSmall) return 265;
@@ -19,7 +19,7 @@ export const useResumeSize = () => {
   return {
     isMobileSmall,
     width,
-    height: Math.round(width * RESUME_ASPECT_RATIO),
+    height: Math.round(width * RESUME_HEIGHT_TO_WIDTH),
     headerHeight: isMobile && !isMobileHeight ? 128 : 48,
   };
 };

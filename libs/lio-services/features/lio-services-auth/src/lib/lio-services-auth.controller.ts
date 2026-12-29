@@ -52,7 +52,6 @@ export class LioServicesAuthController {
       secure: process.env.NODE_ENV === 'production',
     });
 
-    // Redirect to frontend after successful auth
     return res.redirect(this.frontendRedirectTarget || '/');
   }
 }

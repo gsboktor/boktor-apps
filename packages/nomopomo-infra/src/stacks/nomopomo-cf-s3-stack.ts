@@ -16,8 +16,6 @@ interface NomopomoCfS3StackProps extends cdk.StackProps {
   environmentConfig: EnvironmentConfig;
 }
 
-// The logical ID of each resource comes from its scope and its construct ID. Keep both when you move a resource,
-// because AWS replaces a resource when its logical ID changes.
 export class NomopomoCfS3Stack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: NomopomoCfS3StackProps) {
     super(scope, id, props);
@@ -65,7 +63,6 @@ export class NomopomoCfS3Stack extends cdk.Stack {
     });
   }
 
-  /** Production is public, so it has no authorizer. */
   private createLambdaAuthorizer(environmentConfig: EnvironmentConfig): cloudfront.experimental.EdgeFunction | undefined {
     const { environment, basicAuthUsername, basicAuthPassword } = environmentConfig;
     if (environment === 'prod') return undefined;

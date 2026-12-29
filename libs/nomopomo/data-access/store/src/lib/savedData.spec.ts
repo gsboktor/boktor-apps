@@ -26,7 +26,6 @@ const validTask = {
   queued: true,
 };
 
-// The content of localStorage after a session with the last build that did not validate saved data.
 const savedByUnvalidatedBuild = {
   'nomo-timer-mode': '"break"',
   'nomo-timer': '{"work":1500,"break":57}',
