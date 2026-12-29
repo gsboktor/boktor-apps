@@ -25,18 +25,18 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/lio/data-access/store` [runtime:web scope:lio type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/lio/features/auth-page` [runtime:web scope:lio type:feature] (no CLAUDE.md yet)
 - `@boktor-apps/lio/services/auth-service` [runtime:node scope:lio type:data-access] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/data-access/hooks` [runtime:web scope:nomopomo type:data-access] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/data-access/store` [runtime:web scope:nomopomo type:data-access] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-board-modal` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-dashboard` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-footer` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-forms` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-kanban` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-side-modal` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-task-card` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-task-queue` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/features/nomopomo-timer` [runtime:web scope:nomopomo type:feature] (no CLAUDE.md yet)
-- `@boktor-apps/nomopomo/ui/cards` [runtime:web scope:nomopomo type:ui] (no CLAUDE.md yet)
+- `@boktor-apps/nomopomo/data-access/hooks` [runtime:web scope:nomopomo type:data-access] `useTimer` calls a function at an interval with the real time since the last call.
+- `@boktor-apps/nomopomo/data-access/store` [runtime:web scope:nomopomo type:data-access] All nomopomo state as Jotai atoms, such as `kanbanBoardsAtom`, `boardOperations`, `timerSelectorAtom` and `activeModalAtom`.
+- `@boktor-apps/nomopomo/features/nomopomo-board-modal` [runtime:web scope:nomopomo type:feature] `BoardModal` is the dialog that creates a board from a name and a color.
+- `@boktor-apps/nomopomo/features/nomopomo-dashboard` [runtime:web scope:nomopomo type:feature] `NomopomoDashboard` is the main screen: timer, boards with drag and drop, queue button and timer controls.
+- `@boktor-apps/nomopomo/features/nomopomo-footer` [runtime:web scope:nomopomo type:feature] `NomopomoFooter` shows the author credits and the Buy Me a Coffee button.
+- `@boktor-apps/nomopomo/features/nomopomo-forms` [runtime:web scope:nomopomo type:feature] `SideModalTicketForm` contains the fields of a new task: name, description, board and estimated cycles.
+- `@boktor-apps/nomopomo/features/nomopomo-kanban` [runtime:web scope:nomopomo type:feature] `KanbanBoard` shows one board with its tasks, and `KanbanBoardStatic` is its copy for the drag overlay.
+- `@boktor-apps/nomopomo/features/nomopomo-side-modal` [runtime:web scope:nomopomo type:feature] `NomopomoSideModal` is the welcome panel where the user selects work categories and creates a task.
+- `@boktor-apps/nomopomo/features/nomopomo-task-card` [runtime:web scope:nomopomo type:feature] `TaskCard`, `TaskCardStatic` and `QueuedTaskCard` show a task on a board, in the drag overlay and in the queue.
+- `@boktor-apps/nomopomo/features/nomopomo-task-queue` [runtime:web scope:nomopomo type:feature] `NomopomoTaskQueue` is the modal with the queued tasks of all boards and the task that the user tracks.
+- `@boktor-apps/nomopomo/features/nomopomo-timer` [runtime:web scope:nomopomo type:feature] `MainTimer` shows the time that is left, and writes it to the title of the browser tab.
+- `@boktor-apps/nomopomo/ui/cards` [runtime:web scope:nomopomo type:ui] `AnimatedSelectionCard` is the shared `SelectionCard` with an animation when it appears and disappears.
 - `@boktor-apps/shared/infra/aws` [runtime:node scope:shared type:infra] (no CLAUDE.md yet)
 - `@boktor-apps/shared/services/auth-service` [runtime:node scope:shared type:data-access] (no CLAUDE.md yet)
 - `@boktor-apps/shared/types/curry` [runtime:agnostic scope:shared type:types] (no CLAUDE.md yet)
@@ -61,6 +61,6 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `packages/lio-services-e2e` [runtime:node scope:lio type:e2e] (no CLAUDE.md yet)
 - `packages/lio-services` [runtime:node scope:lio type:app] (no CLAUDE.md yet)
 - `packages/lio` [runtime:web scope:lio type:app] (no CLAUDE.md yet)
-- `packages/nomopomo-e2e` [runtime:node scope:nomopomo type:e2e] (no CLAUDE.md yet)
-- `packages/nomopomo-infra` [runtime:node scope:nomopomo type:infra] (no CLAUDE.md yet)
-- `packages/nomopomo` [runtime:web scope:nomopomo type:app] (no CLAUDE.md yet)
+- `packages/nomopomo-e2e` [runtime:node scope:nomopomo type:e2e] The Playwright tests of the nomopomo app.
+- `packages/nomopomo-infra` [runtime:node scope:nomopomo type:infra] The CDK stack for the nomopomo website: S3, CloudFront, a Cognito user pool and the basic auth Lambda@Edge function.
+- `packages/nomopomo` [runtime:web scope:nomopomo type:app] The React app: it runs the timer, shows the dashboard and opens the active modal.
