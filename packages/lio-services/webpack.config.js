@@ -1,6 +1,7 @@
 const { NxAppWebpackPlugin } = require('@nx/webpack/app-plugin');
 
 module.exports = {
+  output: { clean: true },
   plugins: [
     new NxAppWebpackPlugin({
       target: 'node',

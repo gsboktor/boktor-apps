@@ -74,7 +74,7 @@ export const SideModalMainContent = () => {
           />
         </StyledPrimaryButton>
         <StyledSecondaryButton>
-          <SecondaryButton label="Skip" onClick={() => {}} />
+          <SecondaryButton label="Skip" />
         </StyledSecondaryButton>
       </ButtonGroupContainer>
     </SideModalContentContainer>

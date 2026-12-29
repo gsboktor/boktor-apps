@@ -63,7 +63,6 @@ const ModalContainer = styled.div`
   z-index: 1001;
   @media screen and (width < 748px) {
     border-radius: 36px 36px 0px 0px;
-    /* padding: 16px 32px; */
   }
 `;
 

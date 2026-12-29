@@ -1,15 +1,13 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import { expect, it } from 'vitest';
 
 import App from './app';
 
-describe('App', () => {
-  it('should render successfully', () => {
-    const { baseElement } = render(<App />);
-    expect(baseElement).toBeTruthy();
-  });
+it('shows the logo and the sign-in options', () => {
+  render(<App />);
 
-  it('should have a greeting as the title', () => {
-    const { getByText } = render(<App />);
-    expect(getByText(/Welcome lio/gi)).toBeTruthy();
-  });
+  expect(screen.getByRole('img', { name: 'logo' }).getAttribute('src')).toBe('/lio.png');
+  expect(screen.getByRole('heading', { name: 'Create Your Account' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Create Account' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeTruthy();
 });

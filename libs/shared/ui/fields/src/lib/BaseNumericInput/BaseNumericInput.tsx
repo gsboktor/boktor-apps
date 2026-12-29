@@ -49,7 +49,6 @@ const Input = styled.input<{ $placeholderColor?: string }>`
     margin: 0;
   }
 
-  /* Firefox */
   &[type='number'] {
     -moz-appearance: textfield;
     appearance: textfield;

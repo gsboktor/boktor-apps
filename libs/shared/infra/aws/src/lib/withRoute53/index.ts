@@ -3,7 +3,7 @@ import * as targets from 'aws-cdk-lib/aws-route53-targets';
 import { WithRoute53Params } from '../types';
 import { Context } from '../types/environment';
 
-export function withRoute53(this: Context, { distribution, hostedZone, then }: WithRoute53Params) {
+export function withRoute53(this: Context, { distribution, hostedZone }: WithRoute53Params) {
   const fullDomainName = this.config.subDomain ? `${this.config.subDomain}.${this.config.domainName}` : this.config.domainName;
 
   const aRecord = new route53.ARecord(this.ctx, 'AliasRecord', {
@@ -12,5 +12,5 @@ export function withRoute53(this: Context, { distribution, hostedZone, then }: W
     recordName: fullDomainName,
   });
 
-  then?.({ out: aRecord });
+  return aRecord;
 }

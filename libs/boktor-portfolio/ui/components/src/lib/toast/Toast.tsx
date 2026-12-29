@@ -1,7 +1,5 @@
-import { removeToastAtom, Toast } from '@boktor-apps/boktor-portfolio/data-access/store';
-import { useSetAtom } from 'jotai';
 import { motion, useAnimationControls } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { AnimatedBlurBox } from '../AnimatedBlurBox';
 import { ReactComponent as LightningComponent } from '../assets/lightning.svg';
@@ -29,10 +27,20 @@ const ToastComponentIconContainer = styled.div`
   margin: auto;
 `;
 
-export const ToastComponent = ({ t }: { t: Toast }) => {
+export type ToastItem = {
+  id: string;
+  message: string;
+  icon?: ReactNode;
+};
+
+export type ToastComponentProps = {
+  t: ToastItem;
+  onDismiss: (toast: { id: string }) => void;
+};
+
+export const ToastComponent = ({ t, onDismiss }: ToastComponentProps) => {
   const containerCtrl = useAnimationControls();
   const [content, showContent] = useState<boolean>(false);
-  const dismissToast = useSetAtom(removeToastAtom);
 
   useEffect(() => {
     containerCtrl
@@ -43,11 +51,11 @@ export const ToastComponent = ({ t }: { t: Toast }) => {
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      dismissToast({ id: t.id });
+      onDismiss({ id: t.id });
     }, 4000);
 
     return () => clearTimeout(timeout);
-  }, [dismissToast, t]);
+  }, [onDismiss, t]);
 
   return (
     <ToastComponentContainer

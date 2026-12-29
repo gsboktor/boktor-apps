@@ -10,11 +10,14 @@ import { pdfjs } from 'react-pdf';
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.mjs';
 
-const options = {
+const options: Partial<PostHogConfig> = {
   api_host: process.env.NX_PUBLIC_POSTHOG_HOST,
-} as PostHogConfig;
+};
 
-const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
+const rootElement = document.getElementById('root');
+if (!rootElement) throw new Error('index.html has no #root element');
+
+const root = ReactDOM.createRoot(rootElement);
 
 root.render(
   <StrictMode>

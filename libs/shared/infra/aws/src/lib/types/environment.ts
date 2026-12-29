@@ -6,12 +6,11 @@ export interface EnvironmentConfig {
   subDomain?: string;
   hostedZoneId?: string;
   certificateArn?: string;
-  basicAuthUsername?: string; // Optional basic auth credentials
+  basicAuthUsername?: string;
   basicAuthPassword?: string;
 }
 
 export type Context = {
   ctx: Construct;
   config: EnvironmentConfig;
-  resources: Record<string, Construct>;
 };

@@ -8,7 +8,7 @@ import { ConfigService } from '@nestjs/config';
 export class LioServicesAuthController {
   private frontendRedirectTarget: string;
   constructor(private configService: ConfigService, private authService: AuthService) {
-    this.frontendRedirectTarget = this.configService.get<string>('NX_PUBLIC_LIO_FRONTEND_BASE_URL');
+    this.frontendRedirectTarget = this.configService.getOrThrow<string>('NX_PUBLIC_LIO_FRONTEND_BASE_URL');
   }
   @Get('login')
   getAuth() {
@@ -19,14 +19,12 @@ export class LioServicesAuthController {
   @Post('signIn')
   @HttpCode(HttpStatus.OK)
   async signIn(@Body() request: { email: string; password: string }) {
-    console.log('REQUEST =>', request);
     return await this.authService.signIn({ ...request });
   }
 
   @Post('signUp')
   @HttpCode(HttpStatus.OK)
   async signUp(@Body() request: { email: string; password: string; user_name: string }) {
-    console.log('REQUEST for signUp =>', request);
     return await this.authService.signUp({ ...request });
   }
 
@@ -54,7 +52,6 @@ export class LioServicesAuthController {
       secure: process.env.NODE_ENV === 'production',
     });
 
-    // Redirect to frontend after successful auth
     return res.redirect(this.frontendRedirectTarget || '/');
   }
 }

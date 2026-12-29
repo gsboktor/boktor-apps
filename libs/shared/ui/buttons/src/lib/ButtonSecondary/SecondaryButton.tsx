@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 type SecondaryButtonProps = {
-  onClick: (p: unknown) => void | unknown;
+  onClick?: (p: unknown) => void | unknown;
   label?: string;
   affixLeft?: string | React.ReactNode;
   labelAttr?: React.HTMLAttributes<HTMLParagraphElement>;
@@ -43,10 +43,8 @@ const ContentContainer = styled.div`
 
 const LeftContent = styled.div`
   display: flex;
-  /* position: absolute; */
   width: 12px;
   height: 12px;
-  /* left: 24px; */
   flex: 1;
   align-items: center;
   justify-content: center;

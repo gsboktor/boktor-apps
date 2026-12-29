@@ -1,5 +1,6 @@
 import * as cdk from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
+import * as path from 'path';
 import { Chainable } from './Chainable';
 
 class ChainableTestStack extends cdk.Stack {
@@ -22,32 +23,23 @@ class ChainableTestStack extends cdk.Stack {
       },
     );
 
-    // Create the infrastructure chain
-    withS3({
-      then: ({ out: webBucket }) => {
-        withCloudFront<cdk.aws_s3.Bucket>({
-          source: webBucket,
-          then: ({ out: distro }) => {
-            withBucketDeployment({
-              assetPath: './libs/shared/infra/aws/src/lib/chainable/asset',
-              bucket: webBucket,
-              distribution: distro,
-              then: ({ out: dp }) => {
-                outputs({
-                  key: 'BucketArn',
-                  value: webBucket.bucketArn,
-                  description: 'S3 Bucket ARN',
-                });
-                outputs({
-                  key: 'Deployed',
-                  value: dp.deployedBucket.bucketName,
-                  description: 'Deployed bucket name',
-                });
-              },
-            });
-          },
-        });
-      },
+    const webBucket = withS3();
+    const distro = withCloudFront<cdk.aws_s3.Bucket>({ source: webBucket });
+    const dp = withBucketDeployment({
+      assetPath: path.join(__dirname, 'asset'),
+      bucket: webBucket,
+      distribution: distro,
+    });
+
+    outputs({
+      key: 'BucketArn',
+      value: webBucket.bucketArn,
+      description: 'S3 Bucket ARN',
+    });
+    outputs({
+      key: 'Deployed',
+      value: dp.deployedBucket.bucketName,
+      description: 'Deployed bucket name',
     });
   }
 }
@@ -89,6 +81,11 @@ describe('Chainable Infrastructure Test', () => {
         CustomErrorResponses: [
           {
             ErrorCode: 404,
+            ResponseCode: 200,
+            ResponsePagePath: '/index.html',
+          },
+          {
+            ErrorCode: 403,
             ResponseCode: 200,
             ResponsePagePath: '/index.html',
           },

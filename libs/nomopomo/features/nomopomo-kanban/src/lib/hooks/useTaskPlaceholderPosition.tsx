@@ -29,18 +29,18 @@ export const useTaskPlaceholderPosition = ({ overlayRef, over }: PlaceholderPosi
     let isThrottled = false;
 
     const updatePlaceholder = () => {
+      isThrottled = false;
       if (!over?.id || over.id === activeTask.id) {
         setPlaceholderPosition(null);
-        isThrottled = false;
         return;
       }
+      if (!overlayRef.current) return;
 
-      const isBelowTask = overlayRef.current!.getBoundingClientRect().top > over.rect.top;
+      const isBelowTask = overlayRef.current.getBoundingClientRect().top > over.rect.top;
       setPlaceholderPosition({
-        taskId: over.id as string,
+        taskId: String(over.id),
         position: isBelowTask ? 'below' : 'above',
       });
-      isThrottled = false;
     };
 
     const handleMouseMove = (e: MouseEvent) => {

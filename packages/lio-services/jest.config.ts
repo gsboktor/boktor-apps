@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'lio-services',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

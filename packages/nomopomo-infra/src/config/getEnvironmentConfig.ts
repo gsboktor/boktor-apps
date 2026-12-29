@@ -4,7 +4,7 @@ export interface EnvironmentConfig {
   subDomain?: string;
   hostedZoneId?: string;
   certificateArn?: string;
-  basicAuthUsername?: string; // Optional basic auth credentials
+  basicAuthUsername?: string;
   basicAuthPassword?: string;
 }
 

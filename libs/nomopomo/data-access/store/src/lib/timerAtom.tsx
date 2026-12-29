@@ -1,22 +1,23 @@
 import { atomWithStorage, RESET } from 'jotai/utils';
 import { atom } from 'jotai/vanilla';
 import { notificationAtom } from './notificationAtom';
+import { parseSavedTimer, parseSavedTimerActive, parseSavedTimerMode } from './savedData/parseSavedData';
 import { PomoTimer, PomoTimerMode, PomoTimerSelector, PomoUpdateSelector } from './types';
 import { generateKey, mapModeToMessage } from './utils';
 import { storage } from './utils/storage';
 
-const timerActiveAtom = atomWithStorage<boolean>(generateKey('timer-active'), false, storage<boolean>(), {
+const timerActiveAtom = atomWithStorage<boolean>(generateKey('timer-active'), false, storage(parseSavedTimerActive), {
   getOnInit: true,
 });
 
-const timerModeAtom = atomWithStorage<PomoTimerMode>(generateKey('timer-mode'), PomoTimerMode.WORK, storage<PomoTimerMode>(), {
+const timerModeAtom = atomWithStorage<PomoTimerMode>(generateKey('timer-mode'), PomoTimerMode.WORK, storage(parseSavedTimerMode), {
   getOnInit: true,
 });
 
 const timerBaseAtom = atomWithStorage<PomoTimer>(
   generateKey('timer'),
   { [PomoTimerMode.WORK]: 25 * 60, [PomoTimerMode.BREAK]: 60 },
-  storage<PomoTimer>(),
+  storage(parseSavedTimer),
   {
     getOnInit: true,
   },
@@ -36,7 +37,7 @@ export const timerSelectorAtom = atom<PomoTimerSelector, [Partial<PomoUpdateSele
     const currTimeBase = get(timerBaseAtom);
     const notify = get(notificationAtom);
 
-    Object.prototype.hasOwnProperty.call(update, 'active') && set(timerActiveAtom, update.active!);
+    if (update.active !== undefined) set(timerActiveAtom, update.active);
 
     if (update.newMode !== undefined) {
       set(timerBaseAtom, RESET);

@@ -1,6 +1,6 @@
 import { boardEnumAtom } from '../boardEnumAtom';
 import { store } from '../defaultStore';
-import { AccessibleTaskMap, DefaultKanbanBoards, Task } from '../types';
+import { AccessibleTaskMap, DefaultKanbanBoards } from '../types';
 
 const default_id = crypto.randomUUID();
 
@@ -15,14 +15,14 @@ const DEFAULT: Record<keyof DefaultKanbanBoards, AccessibleTaskMap> = {
       completedCycles: 0,
       index: 0,
       tags: [],
-    } as Task,
+    },
   },
   Active: {},
   Done: {},
 };
 
 export const getKanbanDefaults = () => {
-  return store.get(boardEnumAtom).reduce((acc, curr, idx) => {
+  return store.get(boardEnumAtom).reduce<DefaultKanbanBoards>((acc, curr) => {
     return { ...acc, [curr]: DEFAULT[curr] ?? {} };
-  }, {} as DefaultKanbanBoards);
+  }, {});
 };

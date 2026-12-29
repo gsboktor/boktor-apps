@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/shared/ui/fields',
   preset: '../../../../jest.preset.js',
   transform: {

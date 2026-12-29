@@ -3,11 +3,8 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/lio-services/src",
   "projectType": "application",
-  "tags": ["scope:services"],
+  "tags": ["scope:lio", "type:app", "runtime:node"],
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
     "build-root-yarn-lock": {
       "executor": "nx:run-commands",
       "options": {

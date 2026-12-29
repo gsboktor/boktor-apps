@@ -27,7 +27,7 @@ export const ColorPicker = styled(motion.div)<{ $dir?: Direction; $height?: numb
   overflow: visible;
   z-index: 10000;
 
-  ${({ $dir, $height }) => {
+  ${({ $dir, $height = 0 }) => {
     if ($dir === Direction.UP)
       return css`
         bottom: 100%;
@@ -38,7 +38,7 @@ export const ColorPicker = styled(motion.div)<{ $dir?: Direction; $height?: numb
     return css`
       left: 50%;
       transform: translateX(-50%);
-      top: ${$height! + 6}px;
+      top: ${$height + 6}px;
     `;
   }}
 `;
@@ -66,7 +66,6 @@ const ColorPickerButtonContent = styled.div`
 `;
 
 const ColorSample = styled(motion.div)<{ $color: string }>`
-  /* position: sticky; */
   width: 36px;
   height: 36px;
   display: flex;
@@ -78,30 +77,21 @@ const ColorSample = styled(motion.div)<{ $color: string }>`
   filter: brightness(1.025);
 `;
 const defaultColors = [
-  '#FFB5B5', // Soft pink
-  '#FFD4B2', // Peach
-  '#FFF4BD', // Soft yellow
-  '#C1E1C1', // Mint green
-  '#B5D8EB', // Sky blue
-  //   '#C9B6E4', // Lavender
-  '#FFCACC', // Light coral
-  //   '#E8D5C4', // Warm beige
-  //   '#B7E5D9', // Seafoam
-  '#CCE2CB', // Sage green
-  //   '#C5D5EA', // Powder blue
-  '#E6B8C2', // Dusty rose
-  '#B8D8BE', // Pistachio
-  '#F7D1BA', // Apricot
-  '#A6CCE6', // Baby blue
-  //   '#E6D7EE', // Lilac mist
-  //   '#FFE2B8', // Pale marigold
-  //   '#B8E6D4', // Mint frost
-  //   '#E6C9C9', // Vintage mauve
-  '#D1E6B8', // Celery
-  '#B8C2E6', // Periwinkle
-  '#E6E6B8', // Lemon chiffon
+  '#FFB5B5',
+  '#FFD4B2',
+  '#FFF4BD',
+  '#C1E1C1',
+  '#B5D8EB',
+  '#FFCACC',
+  '#CCE2CB',
+  '#E6B8C2',
+  '#B8D8BE',
+  '#F7D1BA',
+  '#A6CCE6',
+  '#D1E6B8',
+  '#B8C2E6',
+  '#E6E6B8',
   '#D4B8E6',
-  //   '#D44444',
 ];
 
 export const BoardModalColorPicker = () => {

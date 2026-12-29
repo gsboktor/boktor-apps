@@ -26,9 +26,7 @@ const getAuthCredentials = async (): Promise<AuthCredentials> => {
   return parsed;
 };
 
-const handler = async (
-  event: CloudFrontRequestEvent,
-): Promise<CloudFrontRequest | (CloudFrontResponse & { body?: string })> => {
+const handler = async (event: CloudFrontRequestEvent): Promise<CloudFrontRequest | (CloudFrontResponse & { body?: string })> => {
   const request = event.Records[0].cf.request;
   const headers = request.headers;
 
@@ -38,7 +36,7 @@ const handler = async (
     const expectedAuth = 'Basic ' + Buffer.from(`${credentials.username}:${credentials.password}`).toString('base64');
 
     if (authHeader && authHeader[0].value === expectedAuth) {
-      return request; // Pass the request to the origin if authentication succeeds
+      return request;
     }
   } catch (e) {
     console.error('Error fetching credentials:', e);

@@ -26,10 +26,10 @@ function appendTags(scope: Construct, tags?: ValidTags) {
 }
 
 export function Chainable(scope: Construct, config: EnvironmentConfig, tags?: ValidTags): ChainableConstructs {
-  const context = {
+  const context: Context = {
     ctx: scope,
     config: config,
-  } as Context;
+  };
 
   appendTags(scope, tags);
 

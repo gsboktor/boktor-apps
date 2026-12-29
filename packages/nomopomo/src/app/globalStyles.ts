@@ -41,17 +41,3 @@ export const GlobalStyles = createGlobalStyle`
     background-color: #FFEAD2;
   }
 `;
-
-// linear-gradient(
-//   45deg,
-//   #f3ebe5,
-//   #f3c5c5,
-//   #ef98a1,
-//   #d5d2fe,
-//   #bff0db,
-//   #fae0c1,
-//   #a7d6c8,
-//   #ffcd62,
-//   #fbb3b3,
-//   #fbf8f6
-// );

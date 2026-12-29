@@ -1,6 +1,7 @@
 import { atomWithStorage } from 'jotai/utils';
+import { parseSavedBoardConfigs } from './savedData/parseSavedData';
 import { BoardConfig } from './types';
-import { storage } from './utils';
+import { storage } from './utils/storage';
 
 export const kanbanConfigAtom = atomWithStorage<BoardConfig>(
   'nomo-board-configs',
@@ -17,7 +18,7 @@ export const kanbanConfigAtom = atomWithStorage<BoardConfig>(
       taskCount: 0,
     },
   },
-  storage<BoardConfig>(),
+  storage(parseSavedBoardConfigs),
   {
     getOnInit: true,
   },

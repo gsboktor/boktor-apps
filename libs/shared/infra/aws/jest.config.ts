@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'libs/shared/infra/aws',
   preset: '../../../../jest.preset.js',
   transform: {

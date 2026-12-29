@@ -6,7 +6,7 @@ import configuration from '../configuration';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
-const errorMessage = (env: string, key: string) => `[${env}:${key}]: A valid value needs to be configured.`;
+const errorMessage = (env: string | undefined, key: string) => `[${env}:${key}]: A valid value needs to be configured.`;
 
 const configSchema = z.object({
   NX_PUBLIC_GOOGLE_REDIRECT_URI: z.string().url(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_GOOGLE_REDIRECT_URI')),
@@ -14,7 +14,7 @@ const configSchema = z.object({
   NX_PUBLIC_COGNITO_CLIENT_ID: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_COGNITO_CLIENT_ID')),
   NX_PUBLIC_COGNITO_USER_POOL_ID: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_COGNITO_USER_POOL_ID')),
   NX_PUBLIC_GOOGLE_CLIENT_ID: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_GOOGLE_CLIENT_ID')),
-  NX_PUBLIC_GOOGLE_CLIENT_SECRET: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'NX_PUBLIC_GOOGLE_CLIENT_SECRET')),
+  GOOGLE_CLIENT_SECRET: z.string().nonempty(errorMessage(process.env.NODE_ENV, 'GOOGLE_CLIENT_SECRET')),
 });
 
 @Module({

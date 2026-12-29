@@ -3,7 +3,7 @@
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/boktor-portfolio/ui/components/src",
   "projectType": "library",
-  "tags": ["scope:client"],
+  "tags": ["scope:boktor-portfolio", "type:ui", "runtime:web"],
   "// targets": "to see all targets run: nx show project libs/boktor-portfolio/ui/components --web",
   "targets": {}
 }

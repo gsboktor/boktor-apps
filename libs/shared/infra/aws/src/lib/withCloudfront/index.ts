@@ -1,4 +1,3 @@
-import * as acm from 'aws-cdk-lib/aws-certificatemanager';
 import * as cf from 'aws-cdk-lib/aws-cloudfront';
 import * as origins from 'aws-cdk-lib/aws-cloudfront-origins';
 import * as s3 from 'aws-cdk-lib/aws-s3';
@@ -8,7 +7,7 @@ import { Context } from '../types/environment';
 
 export function withCloudFront<TOrigin extends Construct>(
   this: Context,
-  { source, certificateArn, then, plugins }: WithCloudFrontParams<TOrigin>,
+  { source, certificate, plugins }: WithCloudFrontParams<TOrigin>,
 ) {
   let auth: cf.experimental.EdgeFunction | undefined = undefined;
 
@@ -36,8 +35,8 @@ export function withCloudFront<TOrigin extends Construct>(
       cachedMethods: cf.CachedMethods.CACHE_GET_HEAD,
       compress: true,
     },
-    domainNames: certificateArn ? [fullDomainName] : undefined,
-    certificate: certificateArn ? acm.Certificate.fromCertificateArn(this.ctx, 'DistributionCertificate', certificateArn) : undefined,
+    domainNames: certificate ? [fullDomainName] : undefined,
+    certificate,
     defaultRootObject: 'index.html',
     errorResponses: [
       {
@@ -53,5 +52,5 @@ export function withCloudFront<TOrigin extends Construct>(
     ],
   });
 
-  then?.({ out: distro });
+  return distro;
 }

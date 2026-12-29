@@ -9,26 +9,22 @@ import {
   CognitoIdentityProviderClient,
   InitiateAuthCommand,
   SignUpCommand,
-  UserNotConfirmedException,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { randomUUID } from 'crypto';
 import { Credentials } from 'google-auth-library';
-import { GoogleService } from './google.service';
+import { z } from 'zod';
 import { decodeJwt } from './utils';
+
+const googleUserSchema = z.object({ email: z.string().min(1), name: z.string() });
 
 @Injectable()
 export class CognitoService {
-  private cognitoClient: CognitoIdentityProviderClient;
   private cognitoClientId: string;
   private cognitoUserPoolId: string;
 
-  constructor(private configService: ConfigService, private googleService: GoogleService) {
-    this.cognitoClient = new CognitoIdentityProviderClient({
-      region: this.configService.get<string>('NX_PUBLIC_AWS_REGION'),
-    });
-
-    this.cognitoClientId = this.configService.get<string>('NX_PUBLIC_COGNITO_CLIENT_ID');
-    this.cognitoUserPoolId = this.configService.get<string>('NX_PUBLIC_COGNITO_USER_POOL_ID');
+  constructor(private configService: ConfigService, private cognitoClient: CognitoIdentityProviderClient) {
+    this.cognitoClientId = this.configService.getOrThrow<string>('NX_PUBLIC_COGNITO_CLIENT_ID');
+    this.cognitoUserPoolId = this.configService.getOrThrow<string>('NX_PUBLIC_COGNITO_USER_POOL_ID');
   }
 
   async initiateSignIn(email: string, password: string) {
@@ -41,15 +37,7 @@ export class CognitoService {
       },
     });
 
-    try {
-      return await this.cognitoClient.send(command);
-    } catch (error) {
-      if (error instanceof UserNotConfirmedException) {
-        console.error('ERROR', error.message);
-        throw error;
-      }
-      throw error;
-    }
+    return await this.cognitoClient.send(command);
   }
 
   async validateExistingUser(email: string) {
@@ -62,7 +50,7 @@ export class CognitoService {
       await this.cognitoClient.send(command);
       return true;
     } catch (error) {
-      if (error.name === 'UserNotFoundException') {
+      if (error instanceof Error && error.name === 'UserNotFoundException') {
         return false;
       }
       throw error;
@@ -80,13 +68,7 @@ export class CognitoService {
       ],
     });
 
-    try {
-      const res = await this.cognitoClient.send(command);
-      console.log('RESPONSE =>', JSON.stringify(res, null, 2));
-    } catch (error) {
-      console.error('ERROR IN SIGN UP', JSON.stringify(error));
-      throw error;
-    }
+    await this.cognitoClient.send(command);
   }
 
   async handleTokenExchange(tokens: Credentials) {
@@ -94,17 +76,14 @@ export class CognitoService {
       throw new Error('No ID token received from Google');
     }
 
-    const userProps = decodeJwt(tokens.id_token) as { email: string; name: string };
-    if (!userProps.email) throw new Error('No email');
+    const googleUser = decodeJwt(tokens.id_token, googleUserSchema);
+    const username = googleUser.name.split(' ').join('');
 
-    console.log('USER PROPS =>', userProps);
-
-    // Exchange Google ID token for Cognito tokens
     try {
       const command = new AdminCreateUserCommand({
         UserPoolId: this.cognitoUserPoolId,
-        Username: userProps.name.split(' ').join(''),
-        UserAttributes: [{ Name: 'email', Value: userProps.email }],
+        Username: username,
+        UserAttributes: [{ Name: 'email', Value: googleUser.email }],
         MessageAction: 'SUPPRESS',
       });
 
@@ -114,7 +93,7 @@ export class CognitoService {
 
       const setPasswordCommand = new AdminSetUserPasswordCommand({
         UserPoolId: this.cognitoUserPoolId,
-        Username: userProps.name.split(' ').join(''),
+        Username: username,
         Password: tempPassword,
         Permanent: true,
       });
@@ -126,21 +105,22 @@ export class CognitoService {
         ClientId: this.cognitoClientId,
         AuthFlow: 'ADMIN_NO_SRP_AUTH',
         AuthParameters: {
-          USERNAME: userProps.name.split(' ').join(''),
-          PASSWORD: tempPassword || tokens.id_token, // Use the password if we created it, otherwise try the token
+          USERNAME: username,
+          PASSWORD: tempPassword,
         },
       });
 
-      const authResult = await this.cognitoClient.send(authCommand);
+      const { AuthenticationResult } = await this.cognitoClient.send(authCommand);
+      if (!AuthenticationResult) throw new Error('Cognito did not return an authentication result');
 
       return {
-        access_token: authResult.AuthenticationResult.AccessToken,
-        refresh_token: authResult.AuthenticationResult.RefreshToken,
-        id_token: authResult.AuthenticationResult.IdToken,
+        access_token: AuthenticationResult.AccessToken,
+        refresh_token: AuthenticationResult.RefreshToken,
+        id_token: AuthenticationResult.IdToken,
       };
-    } catch (e) {
-      console.log('Error exchanging tokens', JSON.stringify(e));
-      throw e;
+    } catch (error) {
+      const reason = error instanceof Error ? error.name : 'unknown error';
+      throw new Error(`Cognito could not sign in the Google user (${reason})`, { cause: error });
     }
   }
 }

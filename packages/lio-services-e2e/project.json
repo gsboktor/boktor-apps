@@ -2,6 +2,7 @@
   "name": "lio-services-e2e",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
+  "tags": ["scope:lio", "type:e2e", "runtime:node"],
   "implicitDependencies": ["lio-services"],
   "targets": {
     "e2e": {

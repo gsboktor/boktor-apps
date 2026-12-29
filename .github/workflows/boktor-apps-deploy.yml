@@ -8,23 +8,28 @@ on:
   workflow_dispatch:
 
 env:
-  NODE_VERSION: 18
+  NODE_VERSION: 22
   AWS_REGION: us-east-1
   ENVIRONMENT: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
 
+concurrency:
+  group: deploy-${{ github.ref }}
+
 jobs:
+  checks:
+    uses: ./.github/workflows/boktor-apps-checks.yml
+    permissions:
+      contents: read
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
-    environment: ${{ github.base_ref == 'main' && 'production' || 'development' }}
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
     strategy:
       matrix:
         config:
-          - app: nomopomo
-            base_name: nomopomo
           - app: boktor-portfolio
             base_name: boktor-portfolio
-          - app: lio
-            base_name: lio
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -74,7 +79,3 @@ jobs:
         env:
           CDK_DEFAULT_ACCOUNT: ${{ secrets.AWS_ACCOUNT_ID }}
           CDK_DEFAULT_REGION: ${{ env.AWS_REGION }}
-          LAMBDA_BASIC_AUTH_USERNAME: ${{ secrets.LAMBDA_BASIC_AUTH_USERNAME }}
-          LAMBDA_BASIC_AUTH_PASSWORD: ${{ secrets.LAMBDA_BASIC_AUTH_PASSWORD }}
-          GOOGLE_AUTH_CLIENT_ID: ${{ secrets.GOOGLE_AUTH_CLIENT_ID }}
-          GOOGLE_AUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_AUTH_CLIENT_SECRET }}
