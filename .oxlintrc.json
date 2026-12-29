@@ -744,8 +744,7 @@
         "libs/boktor-portfolio/ui/components/src/lib/Bullet.tsx",
         "libs/lio/features/auth-page/src/lib/AuthPage.tsx",
         "libs/shared/infra/aws/src/lib/withCognito/index.ts",
-        "packages/boktor-playground/src/app/nx-welcome.tsx",
-        "packages/nomopomo-infra/src/stacks/nomopomo-cf-s3-stack.ts"
+        "packages/boktor-playground/src/app/nx-welcome.tsx"
       ],
       "rules": {
         "max-lines-per-function": "off"
