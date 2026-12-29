@@ -9,5 +9,5 @@ The portfolio's UI elements: text, `Bullet`, `HoverCard`, `PageHeader`, `StyledH
 - `HoverCard` calls `addItem` with its `id` when the mouse enters. It reacts to the mouse only, not to keyboard focus.
 - `ToastList` removes each toast after 4 seconds through `onDismiss`.
 - The colors need the CSS variables `--color-accent` and `--color-accent-semi-transparent` from the app's `styles.css`.
-- The logos are SVG components. They need `withSvgr()` in the webpack config of the app. `BuiltLogo` is different: it is the URL of a
-  PNG file.
+- The logos are SVG components. They need `svgComponents()` in the Vite config of the app, which `reactAppConfig` adds. `BuiltLogo` is
+  different: it is the URL of a PNG file.

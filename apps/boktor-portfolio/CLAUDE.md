@@ -6,9 +6,9 @@ The React app for georgeboktor.me: the routes, the toasts, the menu shortcut and
   `MenuOverlay`.
 - Command+G or Control+G opens and closes the menu. The handler is in `app.tsx`.
 - `styles.css` defines the fonts and the CSS variables that the portfolio modules use.
-- `main.tsx` sets the `pdfjs` worker to `/pdf.worker.mjs`. The webpack config copies that file and the `cmaps` folder.
+- `main.tsx` sets the `pdfjs` worker to `/pdf.worker.mjs`. `vite.config.mts` copies that file and the `cmaps` folder.
 - Without `NX_PUBLIC_POSTHOG_KEY`, PostHog writes two console warnings and the app works.
-- The default build configuration is `development`, which is not optimized. The live website uses `production`.
+- The default build configuration is `development`. The live website uses `production`, which has no source maps.
 
 ## Known problems
 

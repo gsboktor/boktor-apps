@@ -3,6 +3,7 @@ paths:
   - '**/tsconfig*.json'
   - '**/project.json'
   - '**/webpack.config.js'
+  - '**/vite.config.mts'
   - '.oxlintrc.json'
   - 'nx.json'
   - 'package.json'
@@ -34,7 +35,13 @@ paths:
 - ts-loader in transpile-only mode removes `rootDir`. In an app that builds this way, do not add `outDir` to `tsconfig.app.json`: the
   build then fails with TS5011 or TS6059.
 
-## Webpack
+## Vite
 
-- Each React webpack app must use `withSvgr()` from `tools/webpack/with-svgr.js`. Nx 22 does not convert SVG files to components.
-- Set `config.output.clean = true` in each webpack config. Nx 22 does not clean the output folder.
+- Each React app gets its configuration from `reactAppConfig` in `tools/vite/react-app-config.mts`. Put only the differences of the app
+  in its `vite.config.mts`.
+- Browser code reads variables from `process.env`, not from `import.meta.env`, because Jest cannot read `import.meta`. Only names that
+  start with `NX_PUBLIC_` are available.
+- An SVG import gives the file URL as the default export and the component as `ReactComponent`. `svg-components.mts` does this.
+- Put a file that needs a fixed address in the `public` folder of the app. `public/assets/a.png` has the address `/assets/a.png`.
+- Vite 7 needs Node 20.19 or 22.12. The repository uses Node 22: run `nvm use`.
+- NestJS APIs stay on webpack, with the `@nx/webpack:webpack` executor.
