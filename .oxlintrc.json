@@ -796,7 +796,6 @@
         "packages/boktor-playground/src/main.tsx",
         "packages/boktor-portfolio/src/main.tsx",
         "packages/boktor-portfolio/src/router/router.tsx",
-        "packages/lio/src/main.tsx",
         "packages/nomopomo-infra/src/functions/auth-handler/index.ts",
         "packages/nomopomo/src/main.tsx"
       ],
@@ -807,11 +806,7 @@
     },
 
     {
-      "files": [
-        "libs/shared/types/curry/src/lib/curry.ts",
-        "libs/shared/utils/curry/src/lib/toCurry.ts",
-        "packages/lio-desktop/src/app/app.ts"
-      ],
+      "files": ["libs/shared/types/curry/src/lib/curry.ts", "libs/shared/utils/curry/src/lib/toCurry.ts"],
       "rules": {
         "typescript/no-explicit-any": "off"
       },
