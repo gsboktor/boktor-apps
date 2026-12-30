@@ -27,12 +27,15 @@ const ProjectTabs = (props: Tabs.RootProps) => (
   </Tabs.Root>
 );
 
+/** WebKit scrolls in whole pixels, but the width of a text has a fraction. */
+const SCROLL_ROUNDING = 1;
+
 const expectInside = (element: HTMLElement, container: HTMLElement) =>
   waitFor(async () => {
     const inner = element.getBoundingClientRect();
     const outer = container.getBoundingClientRect();
-    await expect(inner.left).toBeGreaterThanOrEqual(outer.left);
-    await expect(inner.right).toBeLessThanOrEqual(outer.right);
+    await expect(inner.left).toBeGreaterThanOrEqual(outer.left - SCROLL_ROUNDING);
+    await expect(inner.right).toBeLessThanOrEqual(outer.right + SCROLL_ROUNDING);
   });
 
 const meta = {
