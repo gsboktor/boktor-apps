@@ -16,7 +16,7 @@ export const rootStyles = tv({
     'rounded-[min(var(--radius-control),0.375rem)] transition-[background-color,border-color,box-shadow] duration-quick ease-standard',
     'data-checked:bg-primary data-checked:not-aria-invalid:border-primary',
     'data-indeterminate:bg-primary data-indeterminate:not-aria-invalid:border-primary',
-    'aria-invalid:border-(color:--text-color-danger) aria-invalid:inset-ring aria-invalid:inset-ring-(color:--text-color-danger)',
+    'aria-invalid:border-danger aria-invalid:inset-ring aria-invalid:inset-ring-(color:--border-color-danger)',
     'focus-visible:focus-ring data-disabled:cursor-not-allowed data-disabled:opacity-50',
   ],
 });
