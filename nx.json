@@ -87,14 +87,19 @@
   "generators": {
     "@nx/react": {
       "application": {
+        "style": "none",
         "babel": true,
         "linter": "none",
         "bundler": "vite",
         "e2e": "playwright"
       },
       "library": {
+        "style": "none",
         "linter": "none",
         "unitTestRunner": "jest"
+      },
+      "component": {
+        "style": "none"
       }
     },
     "@nx/eslint": {
