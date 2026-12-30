@@ -30,6 +30,7 @@ export default defineConfig({
   test: {
     name: 'storybook',
     watch: false,
+    testTimeout: 60_000,
     browser: {
       enabled: true,
       headless: true,

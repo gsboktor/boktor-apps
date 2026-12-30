@@ -112,7 +112,8 @@ jobs:
       fail-fast: false
       matrix:
         browser: [webkit]
-        copy: [1, 2, 3]
+        copy: [1, 2]
+        extra: ['', '--no-file-parallelism']
     steps:
       - *checkout
       - *setup-node
@@ -133,16 +134,16 @@ jobs:
       - name: Repeat all stories
         env:
           BROWSER: ${{ matrix.browser }}
+          EXTRA: ${{ matrix.extra }}
         run: |
           cd apps/shared-storybook
           failed=0
-          for i in $(seq 12); do
-            if [ "$i" -le 8 ]; then rm -rf ../../node_modules/.cache/storybook ../../node_modules/.vite; fi
-            bun vitest --run --project="$BROWSER-*" > "$RUNNER_TEMP/$i.txt" 2>&1 || { failed=$((failed + 1)); grep -E 'FAIL|Error|Caused' "$RUNNER_TEMP/$i.txt" | head -20; }
-            grep -ohE 'TIMING .*' "$RUNNER_TEMP/$i.txt" | sort | tr '\n' ';' || true; echo
-            echo "RUN $i $(sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/$i.txt" | grep -E ' Tests |Duration' | cut -c1-34 | tr -s ' ' | tr '\n' ' ')"
+          for i in $(seq 10); do
+            if [ "$i" -le 7 ]; then rm -rf ../../node_modules/.cache/storybook ../../node_modules/.vite; fi
+            bun vitest --run --project="$BROWSER-*" $EXTRA > "$RUNNER_TEMP/$i.txt" 2>&1 || { failed=$((failed + 1)); grep -E 'FAIL|Error|Caused|expect' "$RUNNER_TEMP/$i.txt" | head -20; }
+            echo "RUN $i $(perl -pe 's/\e\[[0-9;]*m//g' "$RUNNER_TEMP/$i.txt" | grep -E '^ +Tests |Duration' | cut -c1-34 | tr -s ' ' | tr '\n' ' ') slowest: $(perl -pe 's/\e\[[0-9;]*m//g' "$RUNNER_TEMP/$i.txt" | grep -oE '(Keyboard|Glass And Motion|Open) +[0-9]+ms' | sort -k2 -t'n' | awk '{print $NF}' | sort -n | tail -1)"
           done
-          echo "FAILED RUNS: $failed of 12"
+          echo "FAILED RUNS: $failed of 10"
 
   e2e-plan:
     runs-on: ubuntu-latest
