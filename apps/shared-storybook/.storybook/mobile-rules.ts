@@ -2,10 +2,16 @@ import { expect } from 'storybook/test';
 import { FOCUS_GUARD } from './focus-guard';
 
 const MIN_TOUCH_SIZE = 44;
-const CONTROLS = 'a[href], button, input, select, textarea, [role="button"], [role="tab"], [role="menuitem"]';
+const CONTROLS = [
+  'a[href], button, input, select, textarea',
+  '[role="button"], [role="checkbox"], [role="tab"], [role="menuitem"]',
+].join(', ');
 const SMALL_PHONE = { name: 'Small phone', type: 'mobile', styles: { width: '320px', height: '568px' } } as const;
 
 const isPhoneTest = import.meta.env.MODE === 'test' && window.matchMedia('(pointer: coarse)').matches;
+
+/** Base UI puts a hidden native input next to a control such as a checkbox. No user touches it. */
+const HIDDEN_INPUT = 'input[aria-hidden="true"]';
 
 const hasWordsOutsideLinks = (element: Element): boolean => {
   const words = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, ({ parentElement, textContent }) =>
@@ -29,7 +35,10 @@ const isLinkInSentence = (element: Element): boolean => {
 };
 
 const needsTouchSize = (element: HTMLElement): boolean =>
-  element.checkVisibility() && !element.matches(FOCUS_GUARD) && !isLinkInSentence(element);
+  element.checkVisibility() && !element.matches(`${FOCUS_GUARD}, ${HIDDEN_INPUT}`) && !isLinkInSentence(element);
+
+/** A finger can also touch the label around a control. */
+const findTouchTarget = (control: HTMLElement): HTMLElement => control.closest('label') ?? control;
 
 export const viewportOptions = { smallPhone: SMALL_PHONE };
 
@@ -41,7 +50,8 @@ export const checkMobileRules = async (): Promise<void> => {
   await expect(document.documentElement.scrollWidth, 'sideways scroll').toBeLessThanOrEqual(window.innerWidth);
   const controls = [...document.querySelectorAll<HTMLElement>(CONTROLS)].filter(needsTouchSize);
   for (const control of controls) {
-    const size = Math.min(control.offsetWidth, control.offsetHeight);
-    await expect(size, `touch size of "${control.textContent || control.ariaLabel}"`).toBeGreaterThanOrEqual(MIN_TOUCH_SIZE);
+    const target = findTouchTarget(control);
+    const size = Math.min(target.offsetWidth, target.offsetHeight);
+    await expect(size, `touch size of "${target.textContent || control.ariaLabel}"`).toBeGreaterThanOrEqual(MIN_TOUCH_SIZE);
   }
 };

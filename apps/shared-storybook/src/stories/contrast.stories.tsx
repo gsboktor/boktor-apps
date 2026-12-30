@@ -6,6 +6,7 @@ import { contrastRatio } from './contrast-ratio';
 const SURFACES = ['bg-surface', 'bg-surface-raised', 'bg-surface-muted'];
 const TEXTS = ['text-default', 'text-muted', 'text-accent', 'text-danger'];
 const FIELD_BORDER_MINIMUM = 3;
+const FIELD_BORDERS = ['border-field', 'border-danger'];
 const FILLS = [
   'bg-primary text-on-primary',
   'bg-primary/90 text-on-primary',
@@ -30,11 +31,13 @@ const Pairs = ({ theme, mode }: { theme: string; mode: string }) => (
           {pair}
         </li>
       ))}
-      {SURFACES.map((surface) => (
-        <li key={surface} data-testid="field" className={`p-2 text-sm ${surface}`}>
-          <span className="block border border-field bg-field p-2">{`${surface} border-field`}</span>
-        </li>
-      ))}
+      {SURFACES.flatMap((surface) =>
+        FIELD_BORDERS.map((border) => (
+          <li key={`${surface} ${border}`} data-testid="field" className={`p-2 text-sm ${surface}`}>
+            <span className={`block border bg-field p-2 text-default ${border}`}>{`${surface} ${border}`}</span>
+          </li>
+        )),
+      )}
     </ul>
   </section>
 );

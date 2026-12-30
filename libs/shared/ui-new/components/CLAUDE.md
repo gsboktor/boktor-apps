@@ -9,6 +9,8 @@ The components of the design system: elements with interaction state, or with pa
 - `.claude/rules/ui.md` has the pattern for a new element. `Dialog` is the example.
 - Each part is one export of a namespace, such as `Dialog.Title`. One part, such as `Dialog.Content`, combines the others into the
   default layout. A product uses the single parts to replace or animate one of them.
+- `src/field/control-styles.ts` is the look of every input control. Use it for a new one, such as the trigger of a select.
+- `Checkbox.Label` makes the box large enough for a finger. Without visible text, use `Checkbox.Content` with an `aria-label`.
 
 ## Animate a part with Motion
 
