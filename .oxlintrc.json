@@ -27,7 +27,6 @@
       "excludeFiles": [
         "apps/boktor-playground/**",
         "apps/boktor-portfolio/**",
-        "apps/nomopomo/**",
         "libs/boktor-playground/features/list-virtual/**",
         "libs/boktor-playground/features/todo-app/**",
         "libs/boktor-portfolio/features/contact-page/**",
@@ -35,16 +34,6 @@
         "libs/boktor-portfolio/features/menu-overlay/**",
         "libs/boktor-portfolio/features/projects-page/**",
         "libs/boktor-portfolio/ui/components/**",
-        "libs/nomopomo/features/nomopomo-board-modal/**",
-        "libs/nomopomo/features/nomopomo-dashboard/**",
-        "libs/nomopomo/features/nomopomo-footer/**",
-        "libs/nomopomo/features/nomopomo-forms/**",
-        "libs/nomopomo/features/nomopomo-kanban/**",
-        "libs/nomopomo/features/nomopomo-side-modal/**",
-        "libs/nomopomo/features/nomopomo-task-card/**",
-        "libs/nomopomo/features/nomopomo-task-queue/**",
-        "libs/nomopomo/features/nomopomo-timer/**",
-        "libs/nomopomo/ui/cards/**",
         "libs/shared/ui/**"
       ],
       "rules": {
@@ -280,10 +269,6 @@
                 "onlyDependOnLibsWithTags": ["scope:lio", "scope:shared"]
               },
               {
-                "sourceTag": "scope:nomopomo",
-                "onlyDependOnLibsWithTags": ["scope:nomopomo", "scope:shared"]
-              },
-              {
                 "sourceTag": "scope:shared",
                 "onlyDependOnLibsWithTags": ["scope:shared"]
               },
@@ -401,35 +386,15 @@
         "libs/boktor-playground/features/list-virtual/**",
         "libs/boktor-playground/features/todo-app/**",
         "libs/lio/features/auth-page/**",
-        "libs/nomopomo/data-access/hooks/**",
-        "libs/nomopomo/data-access/store/**",
-        "libs/nomopomo/features/nomopomo-board-modal/**",
-        "libs/nomopomo/features/nomopomo-dashboard/**",
-        "libs/nomopomo/features/nomopomo-footer/**",
-        "libs/nomopomo/features/nomopomo-forms/**",
-        "libs/nomopomo/features/nomopomo-kanban/**",
-        "libs/nomopomo/features/nomopomo-side-modal/**",
-        "libs/nomopomo/features/nomopomo-task-card/**",
-        "libs/nomopomo/features/nomopomo-task-queue/**",
-        "libs/nomopomo/features/nomopomo-timer/**",
-        "libs/nomopomo/ui/cards/**",
         "libs/shared/infra/aws/**",
         "libs/shared/ui/assets/**",
-        "libs/shared/ui/buttons/**",
-        "libs/shared/ui/cards/**",
-        "libs/shared/ui/dropdowns/**",
-        "libs/shared/ui/fields/**",
         "libs/shared/ui/hooks/**",
-        "libs/shared/ui/modal/**",
-        "libs/shared/ui/pop-over/**",
-        "libs/shared/ui/scroll-carousel/**",
         "libs/shared/ui-new/tokens/**",
         "libs/shared/ui-new/primitives/**",
         "libs/shared/ui-new/components/**",
         "apps/boktor-playground/**",
         "apps/boktor-portfolio/**",
         "apps/lio/**",
-        "apps/nomopomo/**",
         "apps/shared-storybook/**"
       ],
       "rules": {
@@ -664,7 +629,7 @@
       "plugins": ["react"]
     },
     {
-      "files": ["apps/boktor-playground-e2e/**", "apps/boktor-portfolio-e2e/**", "apps/lio-e2e/**", "apps/nomopomo-e2e/**"],
+      "files": ["apps/boktor-playground-e2e/**", "apps/boktor-portfolio-e2e/**", "apps/lio-e2e/**"],
       "jsPlugins": ["eslint-plugin-playwright"],
       "globals": {
         "AbortController": "readonly",

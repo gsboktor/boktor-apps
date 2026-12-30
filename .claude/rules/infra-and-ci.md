@@ -17,7 +17,7 @@ Ask before you change these files.
 - `github.base_ref` is empty when a push starts the workflow. For a push, use `github.ref`.
 - `boktor-apps-checks.yml` checks each PR, and `boktor-apps-deploy.yml` calls it before a deploy. Its `pull_request` trigger has no
   branch filter, because a stacked PR targets the branch of another PR.
-- A GitHub ruleset for `main` and `develop` requires the last job, `pr-checks`, and the portfolio and nomopomo `validate` jobs of
+- A GitHub ruleset for `main` and `develop` requires the last job, `pr-checks`, and the portfolio `validate` job of
   `boktor-apps-infra-synth.yml`. Do not rename them. When you add a job, add it to the `needs` and to the script of `pr-checks`. Lint,
   typecheck, test, build, Lighthouse and the stories run only on PRs, so a deploy expects the result `skipped` for them.
 - This repository is public, so a PR can run any code in that workflow. Do not give it secrets or write permissions, and do not use

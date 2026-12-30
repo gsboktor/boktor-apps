@@ -259,7 +259,7 @@ export const ProjectsPage = () => {
               <RowBlock style={{ alignItems: 'start', width: '100%', justifyContent: 'end', paddingRight: 38 }}>
                 <StyledHoverButton
                   fontSize={16}
-                  href="https://github.com/gsboktor/boktor-apps/tree/main/apps/nomopomo"
+                  href="https://github.com/gsboktor/boktor-apps/tree/nomopomo-final/apps/nomopomo"
                   label="github"
                   offset={30}
                 />
