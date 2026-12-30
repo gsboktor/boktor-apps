@@ -3,10 +3,10 @@ import { tv } from '@boktor-apps/shared/ui-new/tokens';
 
 export const popupListPositionerStyles = tv({ base: 'z-50 outline-none' });
 
-/** The minimum width is the width of the trigger. A long list scrolls inside the popup. */
+/** The minimum width is the width of the trigger, but the list never becomes wider than the screen. A long list scrolls inside the popup. */
 export const popupListStyles = tv({
   base: [
-    'max-h-(--available-height) max-w-[min(20rem,var(--available-width))] min-w-[max(10rem,var(--anchor-width))]',
+    'max-h-(--available-height) max-w-[min(20rem,var(--available-width))] min-w-[min(max(10rem,var(--anchor-width)),var(--available-width))]',
     'origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-surface border border-default bg-surface-raised p-1.5',
     'font-body text-default shadow-popup outline-none transition-[opacity,scale] duration-quick ease-standard',
     'data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
