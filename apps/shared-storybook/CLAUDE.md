@@ -3,6 +3,8 @@
 The Storybook of the design system, which shows each element and tests it in a browser.
 
 - Start it with `bunx nx storybook shared-storybook`. The address is `http://localhost:6006`.
+- The published version is at `https://gsboktor.github.io/boktor-apps/`. It shows `develop`. It is public: do not put private data in a
+  story.
 - Run all stories as tests with `bunx nx test-storybook shared-storybook`. This needs two browsers:
   `bunx playwright install chromium webkit`. For one browser, add `-- --project='webkit-*'`.
 - A story stays next to its element, in `libs/shared/ui-new`. A story that breaks a WCAG 2.2 AA rule fails its test.

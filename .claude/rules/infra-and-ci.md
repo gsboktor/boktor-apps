@@ -32,6 +32,9 @@ Ask before you change these files.
 - The `e2e-report` job makes one HTML report for each e2e project, because Playwright cannot merge reports from different configs. A
   failure in this job does not stop a deploy.
 - Deploys of one branch run one after the other, so that an older commit cannot replace a newer one.
+- `boktor-apps-storybook.yml` publishes the Storybook of the design system to GitHub Pages, after a push to `develop` that changes one
+  of its `paths`. When `shared-storybook` imports a module outside `libs/shared/ui-new`, or that folder moves, change the `paths`. Do not
+  use `nx affected` there: GitHub cancels a waiting run when a newer one arrives, and the changes of the canceled run would be lost.
 
 ## Releases
 
