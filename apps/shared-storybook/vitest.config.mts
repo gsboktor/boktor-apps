@@ -26,6 +26,7 @@ const projectRoot = join(workspaceRoot, 'apps/shared-storybook');
 export default defineConfig({
   root: projectRoot,
   cacheDir: join(workspaceRoot, 'node_modules/.vite/apps/shared-storybook'),
+  optimizeDeps: { force: true },
   plugins: [storybookTest({ configDir: join(projectRoot, '.storybook') })],
   test: {
     name: 'storybook',

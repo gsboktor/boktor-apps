@@ -14,6 +14,8 @@ The Storybook of the design system, which shows each element and tests it in a b
   is smaller than 44 px. Only a link inside a sentence can be smaller. See `.storybook/mobile-rules.ts`.
 - `maxWorkers` limits the pages that each browser opens at the same time. With too many pages, connections break: files do not load, or
   a browser does not start.
+- `optimizeDeps.force` prepares the packages again for each run. With an old cache, Vite reloads the page when a story imports a new
+  part of a package, and files do not load.
 - The tests do not compare pictures. Look at a new element in both browsers.
 - The story `Gallery` shows the elements on one page. Use it to compare themes.
 - `src/product-example` shows how a product adds its own look and animation. Shared modules do not import it, and do not import
