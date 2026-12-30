@@ -4,3 +4,4 @@ export * as Drawer from './drawer/parts';
 export * as Field from './field/parts';
 export * as Menu from './menu/parts';
 export * as Tabs from './tabs/parts';
+export * as Tooltip from './tooltip/parts';
