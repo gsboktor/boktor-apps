@@ -35,6 +35,10 @@ describe('application generator', () => {
       expect(tree.read('apps/shop-admin/vite.config.mts', 'utf8')).toContain("reactAppConfig({ name: 'shop-admin', port: 4300 })");
     });
 
+    it('does not import styled-components, which lint rejects', () => {
+      expect(tree.read('apps/shop-admin/src/app/app.tsx', 'utf8')).not.toContain('styled-components');
+    });
+
     it('adds the app to the React lint rules only', () => {
       expect(readJson(tree, '.oxlintrc.json').overrides).toEqual([
         otherRules,

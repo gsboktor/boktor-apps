@@ -88,16 +88,11 @@
     "@nx/react": {
       "application": {
         "babel": true,
-        "style": "styled-components",
         "linter": "none",
         "bundler": "vite",
         "e2e": "playwright"
       },
-      "component": {
-        "style": "styled-components"
-      },
       "library": {
-        "style": "styled-components",
         "linter": "none",
         "unitTestRunner": "jest"
       }
