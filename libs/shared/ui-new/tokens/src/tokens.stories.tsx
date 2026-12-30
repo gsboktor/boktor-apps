@@ -2,17 +2,19 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import { expect } from 'storybook/test';
 
-const COLORS = ['surface', 'surface-raised', 'surface-muted', 'primary', 'accent', 'danger', 'focus'];
+const COLORS = ['surface', 'surface-raised', 'surface-muted', 'primary', 'accent', 'danger', 'focus', 'field', 'highlight', 'selected'];
 const DARK_SURFACE = 'oklch(0.15 0.005 262)';
 const RADII = ['control', 'surface'];
 const SHADOWS = ['control', 'control-pressed', 'raised'];
-const SPACES = ['press', 'inline', 'control-x', 'gutter', 'surface', 'control', 'section'];
+const SPACES = ['press', 'icon', 'inline', 'control-x', 'gutter', 'surface', 'control', 'section'];
 const SCALE_STEPS = [1, 2, 3, 4, 6, 8, 12, 16];
 const TYPE = [
   { name: 'title', className: 'font-heading text-title font-prominent tracking-heading' },
   { name: 'heading', className: 'font-heading text-heading font-prominent tracking-heading' },
-  { name: 'body', className: 'font-body text-base' },
-  { name: 'control', className: 'font-control text-sm font-medium' },
+  { name: 'body', className: 'font-body text-body' },
+  { name: 'label', className: 'font-body text-label' },
+  { name: 'caption', className: 'font-body text-caption' },
+  { name: 'control', className: 'font-control text-label font-medium' },
 ];
 
 const Swatches = ({ label, children }: { label: string; children: ReactNode }) => (

@@ -23,6 +23,9 @@ The named design values of the design system, and its Tailwind CSS setup.
 - Tailwind copies a `--shadow-*` value into the class at build time, so a theme cannot change it. Set `--depth-control`,
   `--depth-control-pressed` and `--depth-raised` instead.
 - `src/tv.ts` lists the names of the role tokens that are not colors. Add each new name to it, or a product cannot replace that class.
+- `focus-visible:focus-ring` draws the focus ring of every control. A theme changes it with `--focus-width` and `--focus-offset`.
+- `field`, `border-field` and `placeholder` belong to every control that takes input. `highlight` is the item under the pointer or the
+  keyboard, and `selected` is the chosen item, in every list.
 - Spacing has role tokens for the places that a theme can make denser: `control`, `control-x`, `inline` (between small items),
   `surface` (inside a card), `gutter` (page edge and grid columns) and `section`. Use a step of the scale, such as `mt-3`, for the
   rest.
@@ -33,4 +36,4 @@ The named design values of the design system, and its Tailwind CSS setup.
 - A font and a font weight must not have the same token name. Both make a class that starts with `font-`, and only one works.
 - Do not add `@source not` for the stories. It always wins, so Storybook could not add them again. The CSS of a product can therefore
   contain some classes that only stories use.
-- The story `Tokens/Contrast` checks each pair of text and surface in every theme. Add each new pair to it.
+- The story `Tokens/Contrast` checks each pair of text and surface, and the border of a field, in every theme. Add each new pair to it.

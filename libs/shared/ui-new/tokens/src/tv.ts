@@ -7,14 +7,20 @@ export const tv = createTV({
       theme: {
         font: ['body', 'heading', 'control'],
         'font-weight': ['prominent'],
-        text: ['title', 'heading'],
+        text: ['title', 'heading', 'body', 'label', 'caption'],
+        leading: ['body'],
+        container: ['page', 'reading'],
         tracking: ['heading'],
         radius: ['control', 'surface'],
         shadow: ['control', 'control-pressed', 'raised'],
-        spacing: ['control', 'control-x', 'inline', 'surface', 'gutter', 'section', 'press'],
+        spacing: ['control', 'control-x', 'inline', 'surface', 'gutter', 'section', 'press', 'icon'],
         ease: ['standard'],
       },
-      classGroups: { duration: [{ duration: ['quick', 'moderate'] }] },
+      classGroups: {
+        duration: [{ duration: ['quick', 'moderate'] }],
+        'stroke-w': [{ stroke: ['icon'] }],
+        'outline-style': ['focus-ring'],
+      },
     },
   },
 });
