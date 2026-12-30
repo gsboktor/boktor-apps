@@ -1,4 +1,4 @@
-import { readJson, readProjectConfiguration, Tree, workspaceRoot, writeJson } from '@nx/devkit';
+import { NxJsonConfiguration, readJson, readJsonFile, readProjectConfiguration, Tree, workspaceRoot, writeJson } from '@nx/devkit';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 import { existsSync } from 'node:fs';
 import { join, posix } from 'node:path';
@@ -79,6 +79,12 @@ describe('application generator', () => {
     it.each(['package.json', 'nx.json'])('does not change %s', (path) => {
       expect(readJson(tree, path)).toEqual(readJson(original, path));
     });
+  });
+
+  it('gets a build without a cache, because a cached build can contain old NX_PUBLIC_ values', () => {
+    const { targetDefaults } = readJsonFile<NxJsonConfiguration>(join(workspaceRoot, 'nx.json'));
+
+    expect(targetDefaults?.build).toEqual({ cache: false });
   });
 
   it('rejects a name that does not start with a product, and makes no files', async () => {
