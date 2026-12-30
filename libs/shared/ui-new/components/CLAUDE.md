@@ -13,6 +13,7 @@ The components of the design system: elements with interaction state, or with pa
 - `Checkbox.Label` makes the box large enough for a finger. Without visible text, use `Checkbox.Content` with an `aria-label`.
 - `Drawer` keeps its content out of the safe areas of a phone only when the page has `viewport-fit=cover` in its viewport `meta` tag.
 - `src/popup-list` has the look of each list that opens in a popup. Change it there, so that all these lists stay the same.
+- Give `items` to `Select.Root`. Without it, the trigger shows the value of the chosen option, not its text.
 - A tooltip does not open on a touch screen, and a screen reader does not read it. Never put necessary information only in a tooltip:
   give the trigger an `aria-label`, and put the text next to the control. For a long explanation, use a button that opens a `Dialog`.
 
