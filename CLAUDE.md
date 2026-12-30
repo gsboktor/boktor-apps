@@ -54,6 +54,8 @@ Every module has exactly three tags in its `project.json`. Lint enforces them.
 | `type:e2e`         | End-to-end tests                                     | `util`, `types`                  |
 
 - Put libraries in `libs/<product>/<folder>/<name>`. The folders are `features`, `ui`, `data-access`, `utils`, `types` and `infra`.
+- `libs/shared` also has the folder `ui-new`, for the new design system. It follows the rules of `ui`, and becomes `ui` when the old
+  one is gone.
 - Import a module only through its alias, `@boktor-apps/<product>/<folder>/<name>`. Export its public API from `src/index.ts`.
 - When an import breaks a rule, change the design. Pass data down as props, or move the shared part to a lower layer.
 - Import cycles are errors, both between modules and between files.

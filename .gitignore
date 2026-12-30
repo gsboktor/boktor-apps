@@ -17,3 +17,5 @@ vite.config.*.timestamp*
 .claude/worktrees
 .claude/settings.local.json
 vitest.config.*.timestamp*
+
+storybook-static

@@ -1,0 +1,8 @@
+{
+  "name": "libs/shared/ui-new/components",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/shared/ui-new/components/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:ui", "runtime:web"],
+  "targets": {}
+}

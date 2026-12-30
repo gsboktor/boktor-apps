@@ -48,7 +48,10 @@
       "@boktor-apps/shared/ui/hooks": ["./libs/shared/ui/hooks/src/index.ts"],
       "@boktor-apps/shared/ui/modal": ["./libs/shared/ui/modal/src/index.ts"],
       "@boktor-apps/shared/ui/pop-over": ["./libs/shared/ui/pop-over/src/index.ts"],
-      "@boktor-apps/shared/ui/scroll-carousel": ["./libs/shared/ui/scroll-carousel/src/index.ts"]
+      "@boktor-apps/shared/ui/scroll-carousel": ["./libs/shared/ui/scroll-carousel/src/index.ts"],
+      "@boktor-apps/shared/ui-new/tokens": ["./libs/shared/ui-new/tokens/src/index.ts"],
+      "@boktor-apps/shared/ui-new/primitives": ["./libs/shared/ui-new/primitives/src/index.ts"],
+      "@boktor-apps/shared/ui-new/components": ["./libs/shared/ui-new/components/src/index.ts"]
     }
   },
   "exclude": ["node_modules"]

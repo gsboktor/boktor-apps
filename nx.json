@@ -30,12 +30,32 @@
         "previewTargetName": "preview",
         "serveStaticTargetName": "serve-static",
         "typecheckTargetName": "typecheck"
-      }
+      },
+      "exclude": ["apps/shared-storybook/**/*"]
     },
     {
       "plugin": "@nx/vitest",
       "options": {
         "testTargetName": "test"
+      },
+      "exclude": ["apps/shared-storybook/**/*"]
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test-storybook"
+      },
+      "include": ["apps/shared-storybook/**/*"]
+    },
+    {
+      "plugin": "@nx/storybook/plugin",
+      "options": {
+        "serveStorybookTargetName": "storybook",
+        "buildStorybookTargetName": "build-storybook",
+        "testStorybookTargetName": "test-storybook",
+        "staticStorybookTargetName": "static-storybook",
+        "buildDepsTargetName": "build-deps",
+        "watchDepsTargetName": "watch-deps"
       }
     }
   ],
