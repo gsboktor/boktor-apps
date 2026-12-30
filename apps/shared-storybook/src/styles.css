@@ -1,1 +1,6 @@
 @import '../../../libs/shared/ui-new/tokens/src/styles.css';
+@import '../../../libs/shared/ui-new/tokens/src/inter.css';
+@import './themes/quiet.css';
+@import './themes/editorial.css';
+@import './themes/tactile.css';
+@import './themes/technical.css';

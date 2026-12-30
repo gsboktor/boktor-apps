@@ -1,0 +1,22 @@
+[data-theme='tactile'] {
+  --color-surface: light-dark(oklch(0.948 0.008 110), oklch(0.2 0.008 110));
+  --color-surface-raised: light-dark(oklch(0.99 0.007 107), oklch(0.25 0.01 110));
+  --color-surface-muted: light-dark(oklch(0.905 0.013 110), oklch(0.31 0.012 110));
+  --color-primary: oklch(0.77 0.15 70);
+  --color-accent: oklch(0.77 0.15 70);
+  --color-focus: light-dark(oklch(0.5 0.12 255), oklch(0.75 0.12 255));
+  --text-color-default: light-dark(oklch(0.25 0.01 110), oklch(0.95 0.008 110));
+  --text-color-muted: light-dark(oklch(0.44 0.015 110), oklch(0.78 0.015 110));
+  --text-color-accent: light-dark(oklch(0.45 0.1 60), oklch(0.8 0.14 75));
+  --text-color-on-primary: oklch(0.2 0.02 70);
+  --text-color-on-accent: oklch(0.2 0.02 70);
+  --border-color-default: light-dark(oklch(0.82 0.015 110), oklch(0.38 0.015 110));
+  --border-color-strong: light-dark(oklch(0.58 0.1 65), oklch(0.6 0.1 70));
+  --font-weight-prominent: 800;
+  --tracking-heading: -0.025em;
+  --radius-control: 0.25rem;
+  --radius-surface: 0.375rem;
+  --depth-control: 0 3px 0 0 light-dark(oklch(0.58 0.1 65), oklch(0.5 0.09 65));
+  --depth-control-pressed: 0 1px 0 0 light-dark(oklch(0.58 0.1 65), oklch(0.5 0.09 65));
+  --spacing-press: 2px;
+}

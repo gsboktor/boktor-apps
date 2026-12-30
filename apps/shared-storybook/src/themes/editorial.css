@@ -1,0 +1,26 @@
+@import '@fontsource-variable/public-sans/wght.css';
+
+[data-theme='editorial'] {
+  --font-body: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-control: var(--font-body);
+  --color-surface: light-dark(oklch(0.945 0 0), oklch(0.17 0 0));
+  --color-surface-raised: light-dark(white, oklch(0.23 0 0));
+  --color-surface-muted: light-dark(oklch(0.89 0 0), oklch(0.3 0 0));
+  --color-primary: light-dark(black, white);
+  --color-accent: oklch(0.968 0.211 109.8);
+  --color-focus: light-dark(black, oklch(0.968 0.211 109.8));
+  --text-color-default: light-dark(black, white);
+  --text-color-muted: light-dark(oklch(0.42 0 0), oklch(0.78 0 0));
+  --text-color-accent: light-dark(black, oklch(0.968 0.211 109.8));
+  --text-color-on-primary: light-dark(white, black);
+  --text-color-on-accent: black;
+  --border-color-default: light-dark(oklch(0.84 0 0), oklch(0.36 0 0));
+  --text-title: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+  --text-title--line-height: 1;
+  --text-heading: 1.75rem;
+  --font-weight-prominent: 400;
+  --tracking-heading: -0.04em;
+  --radius-control: 999px;
+  --depth-raised: 0 0 0 0 transparent;
+}

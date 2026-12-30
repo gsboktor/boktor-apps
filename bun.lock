@@ -9,6 +9,7 @@
         "@dnd-kit/core": "^6.3.1",
         "@dnd-kit/modifiers": "^9.0.0",
         "@dnd-kit/sortable": "^10.0.0",
+        "@fontsource-variable/inter": "6.0.2",
         "@nestjs/common": "^10.0.2",
         "@nestjs/config": "^4.0.2",
         "@nestjs/core": "^10.0.2",
@@ -41,6 +42,7 @@
       "devDependencies": {
         "@babel/core": "^7.14.5",
         "@babel/preset-react": "^7.14.5",
+        "@fontsource-variable/public-sans": "6.0.2",
         "@nestjs/schematics": "11.1.0",
         "@nestjs/testing": "^10.0.2",
         "@nrwl/cli": "^15.9.3",
@@ -561,6 +563,10 @@
     "@eslint/object-schema": ["@eslint/object-schema@2.1.6", "", {}, "sha512-RBMg5FRL0I0gs51M/guSAj5/e14VQ4tpZnQNWwuDT66P14I43ItmPfIZRhO9fUVIPOAQXU47atlywZ/czoqFPA=="],
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.3.1", "", { "dependencies": { "@eslint/core": "^0.14.0", "levn": "^0.4.1" } }, "sha512-0J+zgWxHN+xXONWIyPWKFMgVuJoZuGiIFu8yxk7RJjxkzpGmyja5wRFqZIVtjDVOQpV+Rw0iOAjYPE2eQyjr0w=="],
+
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.2", "", {}, "sha512-uAlj+iKhhJb1UCISBoaEvsUrZXHK/ku2MP63EB9jTkODXic6Huob0PSAkXhWLuGEN7Ug5lpjDtGF/T56ku3tNA=="],
+
+    "@fontsource-variable/public-sans": ["@fontsource-variable/public-sans@6.0.2", "", {}, "sha512-I45nOHo7g0sszGBNarUibSwd6KbK2qBd2yUYXnSr84qzuHoDi27N/Ry6KQpFw8zcEjJ6TtYmGZW/LqJ6Rmn/eg=="],
 
     "@gar/promisify": ["@gar/promisify@1.1.3", "", {}, "sha512-k2Ty1JcVojjJFwrg/ThKi2ujJ7XNLYaFGNB/bWT9wGR+oSMJHMa5w+CUq6p/pVrKeNNgA7pCqEcjSnHVoqJQFw=="],
 

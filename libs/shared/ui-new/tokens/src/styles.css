@@ -1,2 +1,4 @@
 @import 'tailwindcss';
+@import './role-tokens.css';
+@import './appearance.css';
 @source '../../*/src/**/*.{ts,tsx}';
