@@ -22,7 +22,7 @@ paths:
 - Use fake adapters for external systems. Do not mock modules inside this repository.
 - For a bug, first write a test that fails because of the bug.
 - E2e tests start their app through `webServer` in `playwright.config.ts`. Each test creates its own data and does not depend on order.
-- A PR that affects the design system runs every story in Chromium: in light mode, in dark mode and on a phone screen.
+- A PR that affects the design system runs every story in Chromium and WebKit: in light mode, in dark mode and on a phone screen.
 - In CI, e2e tests use Playwright's `--shard` option. A PR tests the affected projects in Chromium. A deploy first tests every project
   that CI does not exclude, in Chromium, Firefox and WebKit.
 - `boktor-apps-checks.yml` runs the e2e tests. It needs the projects `chromium`, `firefox` and `webkit` in each Playwright config, and

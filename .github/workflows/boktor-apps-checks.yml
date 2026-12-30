@@ -108,19 +108,26 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
     steps:
       - *checkout
       - *setup-node
       - *setup-bun
       - *install
 
-      - name: Install Chromium
-        run: bunx playwright install --with-deps chromium
+      - name: Install browser
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: bunx playwright install --with-deps "$BROWSER"
 
       - name: Test the stories of the design system
         env:
           BASE_BRANCH: ${{ github.base_ref }}
-        run: bunx nx affected -t test-storybook --base="origin/$BASE_BRANCH" --head=HEAD
+          BROWSER: ${{ matrix.browser }}
+        run: bunx nx affected -t test-storybook --base="origin/$BASE_BRANCH" --head=HEAD -- --project="$BROWSER-*"
 
   e2e-plan:
     runs-on: ubuntu-latest

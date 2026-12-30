@@ -88,6 +88,7 @@ export const ConsumerProps: Story = {
     await expect(button).not.toHaveClass('rounded-control');
     await expect(button).not.toHaveClass('bg-primary');
     await expect(button).not.toHaveClass('px-control-x');
+    await expect(button).toHaveStyle({ borderTopLeftRadius: '9999px' });
     await expect(button).toHaveStyle({ letterSpacing: '1px' });
     await expect(button).toHaveAttribute('title', 'Saves the document');
   },

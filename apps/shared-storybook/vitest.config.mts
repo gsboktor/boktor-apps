@@ -5,11 +5,21 @@ import type { BrowserContextOptions } from 'playwright';
 import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 
-const inChromium = (name: string, contextOptions: BrowserContextOptions) => ({
-  browser: 'chromium' as const,
-  name,
-  provider: playwright({ contextOptions }),
-});
+const BROWSERS = ['chromium', 'webkit'] as const;
+
+const SCREENS: Record<string, BrowserContextOptions> = {
+  light: { colorScheme: 'light' },
+  dark: { colorScheme: 'dark' },
+  phone: { hasTouch: true, isMobile: true },
+};
+
+const instances = BROWSERS.flatMap((browser) =>
+  Object.entries(SCREENS).map(([screen, contextOptions]) => ({
+    browser,
+    name: `${browser}-${screen}`,
+    provider: playwright({ contextOptions }),
+  })),
+);
 
 const projectRoot = join(workspaceRoot, 'apps/shared-storybook');
 
@@ -24,11 +34,7 @@ export default defineConfig({
       enabled: true,
       headless: true,
       provider: playwright(),
-      instances: [
-        inChromium('light', { colorScheme: 'light' }),
-        inChromium('dark', { colorScheme: 'dark' }),
-        inChromium('phone', { hasTouch: true, isMobile: true }),
-      ],
+      instances,
     },
   },
 });
