@@ -64,7 +64,7 @@ Every module has exactly three tags in its `project.json`. Lint enforces them.
 controls only display behavior, use `ui`.
 
 **When to use `shared`:** move code there when a second product needs it. Generic UI elements are the exception: create them in
-`shared/ui`. A product's `ui` modules extend `shared/ui` elements.
+`shared/ui-new`. A product's `ui` modules extend `shared/ui-new` elements. Lint rejects new imports of the old `shared/ui`.
 
 ## Nx
 
