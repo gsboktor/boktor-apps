@@ -48,8 +48,8 @@ paths:
 
 ## Storybook
 
-- `apps/shared-storybook` is the only Storybook. Its target `test-storybook` runs each story as a test in Chromium. Its name is not
-  `test`, because the CI job that runs `test` has no browser. For this reason, `nx.json` has a second `@nx/vitest` entry.
+- `apps/shared-storybook` is the only Storybook. Its target `test-storybook` runs each story as a test in Chromium and WebKit. Its name
+  is not `test`, because the CI job that runs `test` has no browser. For this reason, `nx.json` has a second `@nx/vitest` entry.
 - All Storybook packages must have the same version. `@nx/storybook` 22 supports only versions below 11.
 
 ## Lighthouse

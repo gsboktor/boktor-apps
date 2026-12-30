@@ -3,11 +3,14 @@
 The Storybook of the design system, which shows each element and tests it in a browser.
 
 - Start it with `bunx nx storybook shared-storybook`. The address is `http://localhost:6006`.
-- Run all stories as tests with `bunx nx test-storybook shared-storybook`. This needs Chromium: `bunx playwright install chromium`.
+- Run all stories as tests with `bunx nx test-storybook shared-storybook`. This needs two browsers:
+  `bunx playwright install chromium webkit`. For one browser, add `-- --project='webkit-*'`.
 - A story stays next to its element, in `libs/shared/ui-new`. A story that breaks a WCAG 2.2 AA rule fails its test.
 - The toolbar switches the theme, the mode and the screen size.
-- The tests run each story three times: in light mode, in dark mode, and on a touch screen that is 320 px wide. The last run fails when
-  the page scrolls sideways, or when a visible control is smaller than 44 px. See `.storybook/mobile-rules.ts`.
+- The tests run each story in Chromium and in WebKit, the engine of Safari. Each browser runs it three times: in light mode, in dark
+  mode, and on a touch screen that is 320 px wide. The last run fails when the page scrolls sideways, or when a visible control is
+  smaller than 44 px. See `.storybook/mobile-rules.ts`.
+- The tests do not compare pictures. Look at a new element in both browsers.
 - The story `Gallery` shows the elements on one page. Use it to compare themes.
 - `src/product-example` shows how a product adds its own look and animation. Shared modules do not import it, and do not import
   `motion`.

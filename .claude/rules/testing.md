@@ -13,6 +13,7 @@ paths:
 | ---------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | **Surface test** | `feature` and `data-access` modules    | Uses the module only through its public exports. Replaces external systems with fake adapters. |
 | **Unit test**    | `util` modules, and complex pure logic | Calls one function with different inputs.                                                      |
+| **Story test**   | Elements of the design system          | Runs a Storybook story in a browser, with its interactions and an accessibility check.         |
 | **E2e test**     | The main journeys of a user in an app  | Uses the running app in a browser with Playwright.                                             |
 
 - The surface test is the default. Add a unit test when a surface test cannot easily reach all the cases.
@@ -21,6 +22,7 @@ paths:
 - Use fake adapters for external systems. Do not mock modules inside this repository.
 - For a bug, first write a test that fails because of the bug.
 - E2e tests start their app through `webServer` in `playwright.config.ts`. Each test creates its own data and does not depend on order.
+- A PR that affects the design system runs every story in Chromium and WebKit: in light mode, in dark mode and on a phone screen.
 - In CI, e2e tests use Playwright's `--shard` option. A PR tests the affected projects in Chromium. A deploy first tests every project
   that CI does not exclude, in Chromium, Firefox and WebKit.
 - `boktor-apps-checks.yml` runs the e2e tests. It needs the projects `chromium`, `firefox` and `webkit` in each Playwright config, and
