@@ -1,6 +1,7 @@
 node_modules/
 .nx/
 dist/
+.lighthouseci/
 vite.config.*.timestamp*
 **.env.*
 **tmp/

@@ -75,6 +75,35 @@ jobs:
           BASE_BRANCH: ${{ github.base_ref }}
         run: bunx nx affected -t test build --base="origin/$BASE_BRANCH" --head=HEAD
 
+  lighthouse:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *install
+
+      - name: Audit affected React apps
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+        run: bunx nx affected -t lighthouse --base="origin/$BASE_BRANCH" --head=HEAD --parallel=1
+
+      - name: Show the scores
+        if: ${{ !cancelled() }}
+        run: node tools/lighthouse/summarize-scores.mjs >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: dist/.lighthouse
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14
+
   e2e-plan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -180,7 +209,7 @@ jobs:
           retention-days: 14
 
   pr-checks:
-    needs: [lint, typecheck, test-and-build, e2e-plan, e2e]
+    needs: [lint, typecheck, test-and-build, lighthouse, e2e-plan, e2e]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -191,6 +220,7 @@ jobs:
       LINT: ${{ needs.lint.result }}
       TYPECHECK: ${{ needs.typecheck.result }}
       TEST_AND_BUILD: ${{ needs.test-and-build.result }}
+      LIGHTHOUSE: ${{ needs.lighthouse.result }}
       E2E_PLAN: ${{ needs.e2e-plan.result }}
       E2E: ${{ needs.e2e.result }}
     steps:
@@ -204,6 +234,7 @@ jobs:
           expect lint "$LINT" "$PR_RESULT"
           expect typecheck "$TYPECHECK" "$PR_RESULT"
           expect test-and-build "$TEST_AND_BUILD" "$PR_RESULT"
+          expect lighthouse "$LIGHTHOUSE" "$PR_RESULT"
           expect e2e-plan "$E2E_PLAN" success
           expect e2e "$E2E" "$E2E_RESULT"
           exit "$status"

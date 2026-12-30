@@ -45,3 +45,15 @@ paths:
 - Put a file that needs a fixed address in the `public` folder of the app. `public/assets/a.png` has the address `/assets/a.png`.
 - Vite 7 needs Node 20.19 or 22.12. The repository uses Node 22: run `nvm use`.
 - NestJS APIs stay on webpack, with the `@nx/webpack:webpack` executor.
+
+## Lighthouse
+
+- `targetDefaults` in `nx.json` defines the `lighthouse` target. An app gets it with `"lighthouse": {}` in the `targets` of its
+  `project.json`. Run the audit with `bunx nx lighthouse <app>`.
+- `tools/lighthouse/lighthouserc.cjs` has the default limits, which the starter page of the Nx generator passes. By default, the audit
+  opens only `/`. Use `APP_SETTINGS` in that file to add the other pages of an app, or to make its limits stricter.
+- Do not lower a limit to make a PR pass.
+- A performance score below its limit is only a warning, because it changes between runs. The other limits stop the PR.
+- The deprecated apps have no `lighthouse` target.
+- Nx does not connect files in `tools/` to a project. Add such a folder to the `inputs` of the target that uses it, or a change to it
+  does not start the checks of the apps.

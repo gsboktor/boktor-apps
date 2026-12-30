@@ -19,9 +19,10 @@ Ask before you change these files.
   branch filter, because a stacked PR targets the branch of another PR.
 - A GitHub ruleset for `main` and `develop` requires the last job, `pr-checks`, and the portfolio and nomopomo `validate` jobs of
   `boktor-apps-infra-synth.yml`. Do not rename them. When you add a job, add it to the `needs` and to the script of `pr-checks`. Lint,
-  typecheck, test and build run only on PRs, so a deploy expects the result `skipped` for them.
+  typecheck, test, build and Lighthouse run only on PRs, so a deploy expects the result `skipped` for them.
 - This repository is public, so a PR can run any code in that workflow. Do not give it secrets or write permissions, and do not use
   `pull_request_target`. Pass values such as branch names to a `run:` script through `env:`.
+- The `lighthouse` job audits the affected web apps. Its limits are in `tools/lighthouse/lighthouserc.cjs`.
 - `E2E_EXCLUDE` lists the e2e projects of deprecated products, and projects that have only a placeholder test.
 - A PR tests the affected e2e projects. A deploy tests all of them, because it can contain an earlier push whose tests failed.
 - The `e2e` job uses `ubuntu-24.04`, because Playwright 1.52 does not support the Ubuntu 26.04 of `ubuntu-latest`. Change it back after
