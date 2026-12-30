@@ -9,13 +9,14 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const indexPath = join(root, 'docs', 'module-index.md');
-const skipDirs = new Set(['node_modules', 'dist', 'cdk.out', 'coverage']);
+const skipDirs = new Set(['node_modules', 'dist', 'cdk.out', 'coverage', 'storybook-static']);
 const dimensions = ['scope', 'type', 'runtime'];
 
 const productAliases = { 'lio-services': 'lio' };
 const typeByFolder = {
   features: 'feature',
   ui: 'ui',
+  'ui-new': 'ui',
   'data-access': 'data-access',
   utils: 'util',
   types: 'types',

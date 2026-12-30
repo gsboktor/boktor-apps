@@ -17,6 +17,7 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `apps/nomopomo-e2e` [runtime:node scope:nomopomo type:e2e] Playwright tests of the nomopomo app: tasks, boards and the timer.
 - `apps/nomopomo-infra` [runtime:node scope:nomopomo type:infra] The CDK stack for the nomopomo website: S3, CloudFront, a Cognito user pool and the basic auth Lambda@Edge function.
 - `apps/nomopomo` [runtime:web scope:nomopomo type:app] The React app: it runs the timer, shows the dashboard and opens the active modal.
+- `apps/shared-storybook` [runtime:web scope:shared type:app] The Storybook of the design system, which shows each element and tests it in a browser.
 - `@boktor-apps/boktor-playground/features/list-virtual` [runtime:web scope:boktor-playground type:feature] `VirtualList`: a virtualization exercise that shows 1600 items but renders only the rows that fit in the list.
 - `@boktor-apps/boktor-playground/features/todo-app` [runtime:web scope:boktor-playground type:feature] `TodoApp`: a todo list exercise with pages, where the user adds, edits, completes and deletes todos.
 - `@boktor-apps/boktor-portfolio/data-access/hooks` [runtime:web scope:boktor-portfolio type:data-access] `useNav`: closes the menu, then changes the route.
@@ -44,6 +45,9 @@ Each line has the import path (or the app folder), the tags, and the purpose fro
 - `@boktor-apps/nomopomo/features/nomopomo-timer` [runtime:web scope:nomopomo type:feature] `MainTimer` shows the time that is left, and writes it to the title of the browser tab.
 - `@boktor-apps/nomopomo/ui/cards` [runtime:web scope:nomopomo type:ui] `AnimatedSelectionCard` is the shared `SelectionCard` with an animation when it appears and disappears.
 - `@boktor-apps/shared/infra/aws` [runtime:node scope:shared type:infra] AWS CDK helpers from `Chainable`: `withS3`, `withCloudFront`, `withCertificate`, `withHostedZone`, `withRoute53`, `withCognito`.
+- `@boktor-apps/shared/ui-new/components` [runtime:web scope:shared type:ui] The components of the design system: elements with interaction state, or with parts that work together, such as a dialog.
+- `@boktor-apps/shared/ui-new/primitives` [runtime:web scope:shared type:ui] The primitives of the design system: single elements without interaction state, such as a button or a grid.
+- `@boktor-apps/shared/ui-new/tokens` [runtime:web scope:shared type:ui] The named design values of the design system, and its Tailwind CSS setup.
 - `@boktor-apps/shared/ui/assets` [runtime:web scope:shared type:ui] Icons, logos and textures: the `Noise` image, and SVGs such as `AddIcon`, `Close`, `Clock` and `ArrowDown`.
 - `@boktor-apps/shared/ui/buttons` [runtime:web scope:shared type:ui] Buttons with a label and an optional icon on the left: `PrimaryButton` (filled) and `SecondaryButton` (underlined text).
 - `@boktor-apps/shared/ui/cards` [runtime:web scope:shared type:ui] Cards: `ChipCard` (tag or chip), `SelectionCard` (option with a toggle), `AnimatedToggle` and `getComplementaryColors`.

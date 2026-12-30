@@ -1,0 +1,9 @@
+{
+  "name": "shared-storybook",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/shared-storybook/src",
+  "projectType": "application",
+  "tags": ["scope:shared", "type:app", "runtime:web"],
+  "targets": {},
+  "implicitDependencies": ["libs/shared/ui-new/tokens", "libs/shared/ui-new/primitives", "libs/shared/ui-new/components"]
+}

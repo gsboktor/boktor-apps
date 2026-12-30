@@ -380,10 +380,14 @@
         "libs/shared/ui/modal/**",
         "libs/shared/ui/pop-over/**",
         "libs/shared/ui/scroll-carousel/**",
+        "libs/shared/ui-new/tokens/**",
+        "libs/shared/ui-new/primitives/**",
+        "libs/shared/ui-new/components/**",
         "apps/boktor-playground/**",
         "apps/boktor-portfolio/**",
         "apps/lio/**",
-        "apps/nomopomo/**"
+        "apps/nomopomo/**",
+        "apps/shared-storybook/**"
       ],
       "rules": {
         "array-callback-return": "warn",

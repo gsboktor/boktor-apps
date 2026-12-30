@@ -46,6 +46,12 @@ paths:
 - Vite 7 needs Node 20.19 or 22.12. The repository uses Node 22: run `nvm use`.
 - NestJS APIs stay on webpack, with the `@nx/webpack:webpack` executor.
 
+## Storybook
+
+- `apps/shared-storybook` is the only Storybook. Its target `test-storybook` runs each story as a test in Chromium. Its name is not
+  `test`, because the CI job that runs `test` has no browser. For this reason, `nx.json` has a second `@nx/vitest` entry.
+- All Storybook packages must have the same version. `@nx/storybook` 22 supports only versions below 11.
+
 ## Lighthouse
 
 - `targetDefaults` in `nx.json` defines the `lighthouse` target. An app gets it with `"lighthouse": {}` in the `targets` of its
