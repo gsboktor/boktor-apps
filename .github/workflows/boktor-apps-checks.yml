@@ -122,19 +122,6 @@ jobs:
           BASE_BRANCH: ${{ github.base_ref }}
         run: bunx nx affected -t test-storybook --base="origin/$BASE_BRANCH" --head=HEAD
 
-      - name: Repeat all stories
-        run: |
-          mkdir -p "$RUNNER_TEMP/flake"
-          cd apps/shared-storybook
-          failed=0
-          for i in $(seq 20); do
-            if [ "$i" -le 12 ]; then rm -rf ../../node_modules/.cache/storybook ../../node_modules/.vite; fi
-            FLAKE_OUT="$RUNNER_TEMP/flake/$i" bun vitest --run -c vitest.flake.mts > "$RUNNER_TEMP/flake/$i.txt" 2>&1 || failed=$((failed + 1))
-            echo "RUN $i $(grep -E ' Tests ' "$RUNNER_TEMP/flake/$i.txt") | $(grep -E 'Duration' "$RUNNER_TEMP/flake/$i.txt" | cut -c1-30) | $(grep -E 'Caused by|FAIL|reloading' "$RUNNER_TEMP/flake/$i.txt" | sort | uniq -c | tr '\n' ';') bad=$(grep -c '^BAD' "$RUNNER_TEMP/flake/$i.log") aborted=$(grep -c '^ABORTED' "$RUNNER_TEMP/flake/$i.log")"
-          done
-          grep -hE '^(BAD|ABORTED)' "$RUNNER_TEMP"/flake/*.log | sort | uniq -c | head -20 || true
-          echo "FAILED RUNS: $failed of 20"
-
   e2e-plan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
