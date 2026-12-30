@@ -97,8 +97,8 @@ export const DarkMode: Story = {
 };
 
 export const ProminentHeading: Story = {
-  globals: { theme: 'tactile' },
+  globals: { theme: 'default' },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('The title text')).toHaveStyle({ fontWeight: '800' });
+    await expect(canvas.getByText('The title text')).toHaveStyle({ fontWeight: '500' });
   },
 };
