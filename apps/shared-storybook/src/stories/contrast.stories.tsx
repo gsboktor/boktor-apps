@@ -1,14 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { MODES, THEMES } from '../themes/themes';
+import { contrastRatio } from './contrast-ratio';
 
 const SURFACES = ['bg-surface', 'bg-surface-raised', 'bg-surface-muted'];
 const TEXTS = ['text-default', 'text-muted', 'text-accent', 'text-danger'];
+const FIELD_BORDER_MINIMUM = 3;
 const FILLS = [
   'bg-primary text-on-primary',
   'bg-primary/90 text-on-primary',
   'bg-accent text-on-accent',
   'bg-danger text-on-danger',
   'bg-danger/90 text-on-danger',
+  'bg-field text-default',
+  'bg-field text-placeholder',
+  'bg-highlight text-default',
+  'bg-highlight text-muted',
+  'bg-highlight text-danger',
+  'bg-selected text-on-selected',
 ];
 const PAIRS = [...SURFACES.flatMap((surface) => TEXTS.map((text) => `${surface} ${text}`)), ...FILLS];
 
@@ -19,6 +28,11 @@ const Pairs = ({ theme, mode }: { theme: string; mode: string }) => (
       {PAIRS.map((pair) => (
         <li key={pair} className={`p-2 text-sm ${pair}`}>
           {pair}
+        </li>
+      ))}
+      {SURFACES.map((surface) => (
+        <li key={surface} data-testid="field" className={`p-2 text-sm ${surface}`}>
+          <span className="block border border-field bg-field p-2">{`${surface} border-field`}</span>
         </li>
       ))}
     </ul>
@@ -34,5 +48,16 @@ const meta = {
 
 export default meta;
 
-/** The accessibility check of Storybook tests the contrast of every pair of text and surface, in all themes and modes. */
-export const AllThemes: StoryObj<typeof meta> = {};
+/** The accessibility check tests every pair of text and surface, in all themes and modes. It ignores borders, so `play` tests those. */
+export const AllThemes: StoryObj<typeof meta> = {
+  play: async ({ canvas }) => {
+    for (const surface of canvas.getAllByTestId('field')) {
+      const field = surface.firstElementChild;
+      if (!field) throw new Error('The example has no field.');
+      const { borderTopColor, backgroundColor } = getComputedStyle(field);
+      const surfaceColor = getComputedStyle(surface).backgroundColor;
+      await expect(contrastRatio(borderTopColor, surfaceColor)).toBeGreaterThanOrEqual(FIELD_BORDER_MINIMUM);
+      await expect(contrastRatio(borderTopColor, backgroundColor)).toBeGreaterThanOrEqual(FIELD_BORDER_MINIMUM);
+    }
+  },
+};
