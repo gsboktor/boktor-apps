@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { expect } from 'storybook/test';
 
 const COLORS = ['surface', 'surface-raised', 'surface-muted', 'primary', 'accent', 'danger', 'focus'];
-const DARK_SURFACE = 'oklch(0.145 0 0)';
+const DARK_SURFACE = 'oklch(0.15 0.005 262)';
 const RADII = ['control', 'surface'];
 const SHADOWS = ['control', 'control-pressed', 'raised'];
 const SPACES = ['press', 'inline', 'control-x', 'gutter', 'surface', 'control', 'section'];

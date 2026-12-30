@@ -5,7 +5,7 @@ The named design values of the design system, and its Tailwind CSS setup.
 ## Use it in an app
 
 - Import `src/styles.css` in the CSS file of the app, with a relative path, because Tailwind does not know the TypeScript aliases.
-- Import `src/inter.css` too, except when the app has its own font. The app then does not contain the Inter files.
+- Import `src/public-sans.css` too, except when the app has its own font. The app then does not contain the Public Sans files.
 - Tailwind finds the classes in the folder of the app automatically. Add an `@source` line for each other product folder.
 
 ## Make a theme
