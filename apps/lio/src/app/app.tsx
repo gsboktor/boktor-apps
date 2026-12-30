@@ -2,7 +2,7 @@ import { AuthPage } from '@boktor-apps/lio/features/auth-page';
 
 export function App() {
   return (
-    <div className="w-screen h-screen bg-gray-500 flex relative overflow-hidden">
+    <div className="w-screen h-screen bg-gray-600 flex relative overflow-hidden">
       <div
         id="logo-container"
         className="absolute left-0 right-0 top-0 bottom-0 m-auto w-fit h-fit rounded-2xl flex items-center  box-border"
