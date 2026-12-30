@@ -1,0 +1,32 @@
+@import '@fontsource-variable/inter/wght.css';
+
+[data-theme='editorial'] {
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-control: var(--font-body);
+  --color-surface: light-dark(oklch(0.945 0 0), oklch(0.17 0 0));
+  --color-surface-raised: light-dark(white, oklch(0.23 0 0));
+  --color-surface-muted: light-dark(oklch(0.89 0 0), oklch(0.3 0 0));
+  --color-primary: light-dark(black, white);
+  --color-accent: oklch(0.968 0.211 109.8);
+  --color-focus: light-dark(black, oklch(0.968 0.211 109.8));
+  --text-color-default: light-dark(black, white);
+  --text-color-muted: light-dark(oklch(0.42 0 0), oklch(0.78 0 0));
+  --text-color-accent: light-dark(black, oklch(0.968 0.211 109.8));
+  --text-color-on-primary: light-dark(white, black);
+  --text-color-on-accent: black;
+  --border-color-default: light-dark(oklch(0.84 0 0), oklch(0.36 0 0));
+  --text-title: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+  --text-title--line-height: 1;
+  --text-heading: 1.75rem;
+  --font-weight-prominent: 400;
+  --tracking-heading: -0.04em;
+  --spacing-control-x: 1.25rem;
+  --spacing-surface: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
+  --spacing-section: clamp(4rem, 2rem + 8vw, 9rem);
+  --radius-control: 999px;
+  --radius-surface: 0.75rem;
+  --depth-control: 0 0 0 0 transparent;
+  --depth-raised: 0 0 0 0 transparent;
+}

@@ -4,6 +4,12 @@ import { playwright } from '@vitest/browser-playwright';
 import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 
+const inMode = (colorScheme: 'light' | 'dark') => ({
+  browser: 'chromium' as const,
+  name: colorScheme,
+  provider: playwright({ contextOptions: { colorScheme } }),
+});
+
 const projectRoot = join(workspaceRoot, 'apps/shared-storybook');
 
 export default defineConfig({
@@ -17,7 +23,7 @@ export default defineConfig({
       enabled: true,
       headless: true,
       provider: playwright(),
-      instances: [{ browser: 'chromium' }],
+      instances: [inMode('light'), inMode('dark')],
     },
   },
 });

@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
-  stories: ['../../../libs/shared/ui-new/*/src/**/*.stories.tsx'],
+  stories: ['../../../libs/shared/ui-new/*/src/**/*.stories.tsx', '../src/**/*.stories.tsx'],
   addons: ['@storybook/addon-a11y', '@storybook/addon-vitest', '@storybook/addon-mcp'],
   framework: '@storybook/react-vite',
   core: { disableTelemetry: true },
