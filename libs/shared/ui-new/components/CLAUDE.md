@@ -24,3 +24,4 @@ The components of the design system: elements with interaction state, or with pa
 - `apps/shared-storybook/src/product-example/AnimatedDialog.tsx` is a complete example.
 - Do not move `Drawer.Popup` with Motion, because a swipe writes the same `transform`. Move `Drawer.Viewport`: see
   `AnimatedDrawer.tsx`.
+- `Select` keeps its closed list on the page. Animate `Select.Popup` with `open`, without `AnimatePresence`: see `AnimatedSelect.tsx`.
