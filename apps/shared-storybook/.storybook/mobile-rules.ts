@@ -4,7 +4,7 @@ import { FOCUS_GUARD } from './focus-guard';
 const MIN_TOUCH_SIZE = 44;
 const CONTROLS = [
   'a[href], button, input, select, textarea',
-  '[role="button"], [role="checkbox"], [role="tab"], [role="menuitem"]',
+  '[role="button"], [role="checkbox"], [role="tab"], [role^="menuitem"], [role="option"]',
 ].join(', ');
 const SMALL_PHONE = { name: 'Small phone', type: 'mobile', styles: { width: '320px', height: '568px' } } as const;
 

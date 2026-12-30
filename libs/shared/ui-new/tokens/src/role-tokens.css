@@ -66,6 +66,7 @@
   --radius-full: 9999px;
   --depth-control: 0 1px 2px rgb(0 0 0 / 0.08);
   --depth-control-pressed: 0 0 0 0 transparent;
+  --depth-popup: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px -8px rgb(0 0 0 / 0.18);
   --depth-raised: 0 1px 2px rgb(0 0 0 / 0.06), 0 24px 64px -16px rgb(0 0 0 / 0.22);
   --spacing-press: 0px;
 
@@ -77,5 +78,6 @@
 @theme inline {
   --shadow-control: var(--depth-control);
   --shadow-control-pressed: var(--depth-control-pressed);
+  --shadow-popup: var(--depth-popup);
   --shadow-raised: var(--depth-raised);
 }

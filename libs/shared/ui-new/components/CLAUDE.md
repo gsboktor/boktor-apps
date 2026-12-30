@@ -12,6 +12,7 @@ The components of the design system: elements with interaction state, or with pa
 - `src/field/control-styles.ts` is the look of every input control. Use it for a new one, such as the trigger of a select.
 - `Checkbox.Label` makes the box large enough for a finger. Without visible text, use `Checkbox.Content` with an `aria-label`.
 - `Drawer` keeps its content out of the safe areas of a phone only when the page has `viewport-fit=cover` in its viewport `meta` tag.
+- `src/popup-list` has the look of each list that opens in a popup. Change it there, so that all these lists stay the same.
 
 ## Animate a part with Motion
 
