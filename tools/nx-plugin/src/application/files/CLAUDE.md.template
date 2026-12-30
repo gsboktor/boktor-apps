@@ -1,3 +1,10 @@
 # <%= name %>
 
 <%- purpose %>
+
+- The app uses the default theme of the design system. `src/theme.css` changes it, and is empty at the start.
+- To change a color, a corner or a space, give its role token a new value there:
+  `:root { --color-primary: light-dark(darkgreen, palegreen); }`. The names are in `libs/shared/ui-new/tokens/src/role-tokens.css`.
+  Read `libs/shared/ui-new/tokens/CLAUDE.md` for light and dark mode.
+- To change the font, replace the import of `public-sans.css` in `src/styles.css` with the CSS file of the new font. Then set
+  `--font-body` in `src/theme.css`. Headings and controls use the same font, until you set `--font-heading` or `--font-control`.

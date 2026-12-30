@@ -1,5 +1,12 @@
+import { Button, Container, Heading, Stack } from '@boktor-apps/shared/ui-new/primitives';
+
 export const App = () => (
-  <main>
-    <h1><%= name %></h1>
-  </main>
+  <Container render={<main />} className="py-section">
+    <Stack gap="surface" className="items-start">
+      <Heading level={1} size="title">
+        <%= name %>
+      </Heading>
+      <Button>Get started</Button>
+    </Stack>
+  </Container>
 );
