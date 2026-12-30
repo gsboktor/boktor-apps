@@ -34,6 +34,11 @@
   --tracking-heading: -0.02em;
 
   --spacing-control: 2.5rem;
+  --spacing-control-x: 1rem;
+  --spacing-inline: 0.5rem;
+  --spacing-surface: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --spacing-gutter: clamp(1rem, 0.5rem + 2.3vw, 2rem);
+  --spacing-section: clamp(3rem, 2rem + 4vw, 5rem);
   --radius-control: 0.5rem;
   --radius-surface: 0.75rem;
   --depth-control: 0 0 0 0 transparent;

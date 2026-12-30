@@ -21,6 +21,10 @@
   --text-heading: 1.75rem;
   --font-weight-prominent: 400;
   --tracking-heading: -0.04em;
+  --spacing-control-x: 1.25rem;
+  --spacing-surface: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
+  --spacing-section: clamp(4rem, 2rem + 8vw, 9rem);
   --radius-control: 999px;
   --depth-raised: 0 0 0 0 transparent;
 }
