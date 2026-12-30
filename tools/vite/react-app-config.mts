@@ -1,8 +1,10 @@
 import { workspaceRoot } from '@nx/devkit';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import type { PluginOption, UserConfigFnObject } from 'vite';
+import { preloadFont } from './preload-font.mjs';
 import { svgComponents } from './svg-components.mjs';
 
 const PUBLIC_VARIABLE_PREFIX = 'NX_PUBLIC_';
@@ -28,7 +30,7 @@ export const reactAppConfig =
     cacheDir: resolve(workspaceRoot, 'node_modules/.vite/apps', name),
     define: { 'process.env': readPublicVariables() },
     server: { port, host: 'localhost' },
-    plugins: [react(), nxViteTsPaths(), svgComponents(), ...plugins],
+    plugins: [react(), nxViteTsPaths(), svgComponents(), tailwindcss(), preloadFont(), ...plugins],
     build: {
       outDir: resolve(workspaceRoot, 'dist/apps', name),
       emptyOutDir: true,

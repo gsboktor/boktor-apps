@@ -47,6 +47,8 @@ paths:
 - Browser code reads variables from `process.env`, not from `import.meta.env`, because Jest cannot read `import.meta`. Only names that
   start with `NX_PUBLIC_` are available.
 - An SVG import gives the file URL as the default export and the component as `ReactComponent`. `svg-components.mts` does this.
+- `reactAppConfig` contains the Tailwind plugin, which does not change a CSS file without Tailwind. `preload-font.mts` loads the Latin
+  file of a Fontsource variable font early, so that the text does not first appear in a different font.
 - Put a file that needs a fixed address in the `public` folder of the app. `public/assets/a.png` has the address `/assets/a.png`.
 - Vite 7 needs Node 20.19 or 22.12. The repository uses Node 22: run `nvm use`.
 - NestJS APIs stay on webpack, with the `@nx/webpack:webpack` executor.

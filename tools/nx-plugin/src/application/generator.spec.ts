@@ -1,5 +1,7 @@
-import { readJson, readProjectConfiguration, Tree, writeJson } from '@nx/devkit';
+import { readJson, readProjectConfiguration, Tree, workspaceRoot, writeJson } from '@nx/devkit';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
+import { existsSync } from 'node:fs';
+import { join, posix } from 'node:path';
 import applicationGenerator from './generator';
 
 const GENERATION_TIMEOUT = 60_000;
@@ -14,6 +16,9 @@ const createWorkspace = (): Tree => {
   tree.write('libs/shop/CLAUDE.md', '# shop\n');
   return tree;
 };
+
+const importedFiles = (tree: Tree, path: string): string[] =>
+  [...(tree.read(path, 'utf8') ?? '').matchAll(/@import '(.+)';/g)].map(([, file]) => posix.join(posix.dirname(path), file));
 
 describe('application generator', () => {
   describe('with the name of a product', () => {
@@ -30,13 +35,38 @@ describe('application generator', () => {
     });
 
     it('writes the purpose, the page description and the shared Vite configuration', () => {
-      expect(tree.read('apps/shop-admin/CLAUDE.md', 'utf8')).toBe(`# shop-admin\n\n${purpose}\n`);
+      expect(tree.read('apps/shop-admin/CLAUDE.md', 'utf8')).toContain(`# shop-admin\n\n${purpose}\n`);
       expect(tree.read('apps/shop-admin/index.html', 'utf8')).toContain(`<meta name="description" content="${purpose}" />`);
       expect(tree.read('apps/shop-admin/vite.config.mts', 'utf8')).toContain("reactAppConfig({ name: 'shop-admin', port: 4300 })");
     });
 
+    it('starts with a page of the design system', () => {
+      expect(tree.read('apps/shop-admin/src/app/app.tsx', 'utf8')).toContain("from '@boktor-apps/shared/ui-new/primitives'");
+      expect(tree.read('apps/shop-admin/src/main.tsx', 'utf8')).toContain("import './styles.css'");
+    });
+
     it('does not import styled-components, which lint rejects', () => {
       expect(tree.read('apps/shop-admin/src/app/app.tsx', 'utf8')).not.toContain('styled-components');
+    });
+
+    it('imports the tokens and the font from files that exist, and then the empty theme of the app', () => {
+      const imports = importedFiles(tree, 'apps/shop-admin/src/styles.css');
+
+      expect(imports).toEqual([
+        'libs/shared/ui-new/tokens/src/styles.css',
+        'libs/shared/ui-new/tokens/src/public-sans.css',
+        'apps/shop-admin/src/theme.css',
+      ]);
+      expect(imports.slice(0, 2).filter((path) => !existsSync(join(workspaceRoot, path)))).toEqual([]);
+      expect(tree.read('apps/shop-admin/src/theme.css', 'utf8')).toBe(':root {\n}\n');
+    });
+
+    it('has a robots.txt, because a server can send the page for a missing file', () => {
+      expect(tree.read('apps/shop-admin/public/robots.txt', 'utf8')).toBe('User-agent: *\nAllow: /\n');
+    });
+
+    it('lets Tailwind find the classes in the libraries of the product', () => {
+      expect(tree.read('apps/shop-admin/src/styles.css', 'utf8')).toContain("@source '../../../libs/shop/**/*.{ts,tsx}';");
     });
 
     it('adds the app to the React lint rules only', () => {

@@ -12,6 +12,8 @@ interface ApplicationOptions {
   port?: number;
 }
 
+type StarterContent = Required<ApplicationOptions> & { product: string };
+
 const findProduct = (tree: Tree, name: string): string => {
   const products = tree.children('libs');
   const product = products.find((candidate) => name === candidate || name.startsWith(`${candidate}-`));
@@ -27,11 +29,11 @@ const withProtectedFiles = async (tree: Tree, generate: () => Promise<unknown>):
   originals.forEach(({ path, content }) => content && tree.write(path, content));
 };
 
-const generateNxApp = (tree: Tree, name: string, root: string) =>
+const generateNxApp = (tree: Tree, name: string, product: string, root: string) =>
   nxApplicationGenerator(tree, {
     directory: root,
     name,
-    tags: `scope:${findProduct(tree, name)},type:app,runtime:web`,
+    tags: `scope:${product},type:app,runtime:web`,
     bundler: 'vite',
     style: 'none',
     linter: 'none',
@@ -43,7 +45,7 @@ const generateNxApp = (tree: Tree, name: string, root: string) =>
   });
 
 /** Replaces the starter files of Nx, because they break our lint rules and TypeScript 7 rejects their configuration. */
-const replaceStarterFiles = (tree: Tree, root: string, content: Required<ApplicationOptions>): void => {
+const replaceStarterFiles = (tree: Tree, root: string, content: StarterContent): void => {
   tree.delete(`${root}/src`);
   generateFiles(tree, join(__dirname, 'files'), root, content);
 };
@@ -58,9 +60,10 @@ export default async function applicationGenerator(
   { name, purpose, port = DEFAULT_PORT }: ApplicationOptions,
 ): Promise<void> {
   const root = `apps/${name}`;
+  const product = findProduct(tree, name);
 
-  await withProtectedFiles(tree, () => generateNxApp(tree, name, root));
-  replaceStarterFiles(tree, root, { name, purpose, port });
+  await withProtectedFiles(tree, () => generateNxApp(tree, name, product, root));
+  replaceStarterFiles(tree, root, { name, product, purpose, port });
   addLighthouseTarget(tree, name);
   addToReactRules(tree, root);
   await formatFiles(tree);
