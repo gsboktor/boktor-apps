@@ -14,7 +14,7 @@ const PROJECTS = [
 const Header = () => (
   <header className="flex flex-wrap items-center justify-between gap-3 border-b border-default pb-4">
     <span className={`text-heading ${HEADING}`}>Workshop</span>
-    <nav aria-label="Main" className="flex items-center gap-2">
+    <nav aria-label="Main" className="flex items-center gap-inline">
       <a href="#projects" className={buttonStyles({ variant: 'ghost' })}>
         Projects
       </a>
@@ -42,7 +42,7 @@ const DeleteProject = ({ name }: { name: string }) => (
 );
 
 const ProjectCard = ({ name, status, text }: (typeof PROJECTS)[number]) => (
-  <li className="flex flex-col rounded-surface border border-default bg-surface-raised p-5">
+  <li className="flex flex-col rounded-surface border border-default bg-surface-raised p-surface">
     <span className="font-control text-xs text-accent">{status}</span>
     <h3 className={`mt-1 text-heading ${HEADING}`}>{name}</h3>
     <p className="mt-2 mb-4 text-sm text-muted">{text}</p>
@@ -57,14 +57,14 @@ const ProjectCard = ({ name, status, text }: (typeof PROJECTS)[number]) => (
 );
 
 const Gallery = () => (
-  <main className="@container mx-auto max-w-5xl p-4 sm:p-8">
+  <main className="@container mx-auto max-w-5xl p-gutter">
     <Header />
-    <section className="py-12 @3xl:py-20">
+    <section className="py-section">
       <h1 className={`max-w-3xl text-title ${HEADING}`}>Small tools that do one job well</h1>
       <p className="mt-5 max-w-xl text-base text-muted">
         Each tool has a clear purpose and works on every screen. Choose one, or start with an empty project.
       </p>
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-8 flex flex-wrap gap-inline">
         <Button size="lg">Start a project</Button>
         <Button size="lg" variant="secondary">
           Read the guide
@@ -78,7 +78,7 @@ const Gallery = () => (
       <h2 id="projects-title" className={`text-heading ${HEADING}`}>
         Projects
       </h2>
-      <ul className="mt-4 grid gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+      <ul className="mt-4 grid gap-gutter @xl:grid-cols-2 @4xl:grid-cols-3">
         {PROJECTS.map((project) => (
           <ProjectCard key={project.name} {...project} />
         ))}

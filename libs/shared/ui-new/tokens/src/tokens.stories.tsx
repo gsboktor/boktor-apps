@@ -6,6 +6,8 @@ const COLORS = ['surface', 'surface-raised', 'surface-muted', 'primary', 'accent
 const DARK_SURFACE = 'oklch(0.145 0 0)';
 const RADII = ['control', 'surface'];
 const SHADOWS = ['control', 'control-pressed', 'raised'];
+const SPACES = ['press', 'inline', 'control-x', 'gutter', 'surface', 'control', 'section'];
+const SCALE_STEPS = [1, 2, 3, 4, 6, 8, 12, 16];
 const TYPE = [
   { name: 'title', className: 'font-heading text-title font-prominent tracking-heading' },
   { name: 'heading', className: 'font-heading text-heading font-prominent tracking-heading' },
@@ -27,6 +29,34 @@ const Swatch = ({ name, property, value }: { name: string; property: string; val
   </li>
 );
 
+const Space = ({ name, value }: { name: string; value: string }) => (
+  <li className="flex items-center gap-3 text-sm">
+    <span className="w-24 shrink-0 text-muted">{name}</span>
+    <span className="h-3 shrink-0 bg-primary" style={{ width: value }} />
+  </li>
+);
+
+const Spaces = () => (
+  <section className="mt-6 grid gap-6 sm:grid-cols-2">
+    <div>
+      <h2 className="font-heading text-heading font-prominent">Spacing by purpose</h2>
+      <ul className="mt-3 grid gap-2">
+        {SPACES.map((name) => (
+          <Space key={name} name={name} value={`var(--spacing-${name})`} />
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2 className="font-heading text-heading font-prominent">Spacing scale</h2>
+      <ul className="mt-3 grid gap-2">
+        {SCALE_STEPS.map((step) => (
+          <Space key={step} name={`Step ${step}`} value={`calc(var(--spacing) * ${step})`} />
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
 const Overview = () => (
   <main className="p-4">
     {TYPE.map(({ name, className }) => (
@@ -37,6 +67,7 @@ const Overview = () => (
         <Swatch key={name} name={name} property="backgroundColor" value={`var(--color-${name})`} />
       ))}
     </Swatches>
+    <Spaces />
     <Swatches label="Corners">
       {RADII.map((name) => (
         <Swatch key={name} name={`${name} corner`} property="borderRadius" value={`var(--radius-${name})`} />

@@ -79,7 +79,7 @@ export const Disabled: Story = {
 };
 
 export const ConsumerProps: Story = {
-  args: { className: 'rounded-full bg-accent text-on-accent', style: { letterSpacing: '1px' }, title: 'Saves the document' },
+  args: { className: 'rounded-full bg-accent px-1 text-on-accent', style: { letterSpacing: '1px' }, title: 'Saves the document' },
   render: (args) => <Button {...args} ref={buttonRef} />,
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button');
@@ -87,6 +87,7 @@ export const ConsumerProps: Story = {
     await expect(button).toHaveClass('rounded-full', 'bg-accent', 'text-on-accent');
     await expect(button).not.toHaveClass('rounded-control');
     await expect(button).not.toHaveClass('bg-primary');
+    await expect(button).not.toHaveClass('px-control-x');
     await expect(button).toHaveStyle({ letterSpacing: '1px' });
     await expect(button).toHaveAttribute('title', 'Saves the document');
   },
@@ -96,6 +97,14 @@ export const DepthFromTheme: Story = {
   args: { className: '[--depth-control:0_3px_0_0_rgb(0_0_255)]' },
   play: async ({ canvas }) => {
     await expect(getComputedStyle(canvas.getByRole('button')).boxShadow).toContain('rgb(0, 0, 255) 0px 3px 0px 0px');
+  },
+};
+
+/** On a touch screen, the phone check proves that a dense theme cannot make the button smaller than 44 px. */
+export const DenseTheme: Story = {
+  args: { children: 'Go', className: '[--spacing:1px] [--spacing-control-x:4px] [--spacing-control:16px]' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button')).toHaveStyle({ paddingLeft: '4px' });
   },
 };
 

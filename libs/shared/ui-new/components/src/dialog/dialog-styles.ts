@@ -8,12 +8,12 @@ export const backdropStyles = tv({
 });
 
 export const viewportStyles = tv({
-  base: 'fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-y-auto overscroll-contain p-4',
+  base: 'fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-y-auto overscroll-contain p-gutter',
 });
 
 export const popupStyles = tv({
   base: [
-    '@container relative w-full max-w-md border border-default bg-surface-raised p-5 text-default outline-none sm:p-6',
+    '@container relative w-full max-w-md border border-default bg-surface-raised p-surface text-default outline-none',
     'rounded-surface font-body shadow-raised transition-[opacity,scale] duration-moderate ease-standard',
     'data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
   ],
@@ -21,6 +21,6 @@ export const popupStyles = tv({
 
 export const titleStyles = tv({ base: 'pr-10 font-heading text-heading font-prominent tracking-heading' });
 
-export const descriptionStyles = tv({ base: 'mt-2 text-sm text-muted' });
+export const descriptionStyles = tv({ base: 'mt-inline text-sm text-muted' });
 
-export const actionsStyles = tv({ base: 'mt-6 flex flex-col-reverse gap-2 @sm:flex-row @sm:justify-end' });
+export const actionsStyles = tv({ base: 'mt-surface flex flex-col-reverse gap-inline @sm:flex-row @sm:justify-end' });

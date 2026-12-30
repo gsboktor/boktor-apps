@@ -11,7 +11,7 @@ export const tv = createTV({
         tracking: ['heading'],
         radius: ['control', 'surface'],
         shadow: ['control', 'control-pressed', 'raised'],
-        spacing: ['control', 'press'],
+        spacing: ['control', 'control-x', 'inline', 'surface', 'gutter', 'section', 'press'],
         ease: ['standard'],
       },
       classGroups: { duration: [{ duration: ['quick', 'moderate'] }] },

@@ -18,7 +18,8 @@ These rules apply to `libs/shared/ui-new`. Follow `Button` for a primitive and `
 - Wrap the element in `forwardRef`. Its props extend the props of the Base UI part or the HTML element, and it passes on all of them.
 - Put the classes in a `<name>-styles.ts` file with `tv` from the `tokens` module. Combine them with the classes of the consumer
   through `withClassName`, so that a class of the consumer wins.
-- Use only role tokens. Give every icon a prop that replaces it.
+- Use only role tokens for color, corners, shadows and fonts, and for spacing that has a role, such as `p-surface`. Give every icon a
+  prop that replaces it.
 - Do not hold application state. Let the consumer control interaction state, such as `open`.
 - Write a story for each variant and state. Test with `play`: the keyboard, the ref, and that `className`, `style` and other props
   reach the element. The accessibility and phone checks run automatically.
