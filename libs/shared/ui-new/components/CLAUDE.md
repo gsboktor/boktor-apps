@@ -11,9 +11,11 @@ The components of the design system: elements with interaction state, or with pa
   default layout. A product uses the single parts to replace or animate one of them.
 - `src/field/control-styles.ts` is the look of every input control. Use it for a new one, such as the trigger of a select.
 - `Checkbox.Label` makes the box large enough for a finger. Without visible text, use `Checkbox.Content` with an `aria-label`.
+- `Drawer` keeps its content out of the safe areas of a phone only when the page has `viewport-fit=cover` in its viewport `meta` tag.
 
 ## Animate a part with Motion
 
 - Control `open`, put the parts in `AnimatePresence`, set `keepMounted` on the portal, and give a `motion` element to `render`.
 - Add the class `transition-none`. Without it, the default CSS transition and Motion change the same values.
 - `apps/shared-storybook/src/product-example/AnimatedDialog.tsx` is a complete example.
+- Do not move `Drawer.Popup` with Motion, because a swipe writes the same `transform`. Move `Drawer.Viewport`: see `AnimatedDrawer.tsx`.
