@@ -129,6 +129,19 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: bunx nx affected -t test-storybook --base="origin/$BASE_BRANCH" --head=HEAD -- --project="$BROWSER-*"
 
+      - name: Repeat all stories
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          cd apps/shared-storybook
+          failed=0
+          for i in $(seq 12); do
+            if [ "$i" -le 8 ]; then rm -rf ../../node_modules/.cache/storybook ../../node_modules/.vite; fi
+            bun vitest --run --project="$BROWSER-*" > "$RUNNER_TEMP/$i.txt" 2>&1 || { failed=$((failed + 1)); grep -E 'FAIL|Error|Caused' "$RUNNER_TEMP/$i.txt" | head -20; }
+            echo "RUN $i $(sed 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/$i.txt" | grep -E ' Tests |Duration' | cut -c1-34 | tr -s ' ' | tr '\n' ' ')"
+          done
+          echo "FAILED RUNS: $failed of 12"
+
   e2e-plan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
