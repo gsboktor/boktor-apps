@@ -35,5 +35,6 @@
   --radius-control: 999px;
   --radius-surface: 0.75rem;
   --depth-control: 0 0 0 0 transparent;
+  --depth-popup: 0 0 0 0 transparent;
   --depth-raised: 0 0 0 0 transparent;
 }

@@ -8,7 +8,7 @@ export const popupListStyles = tv({
   base: [
     'max-h-(--available-height) max-w-[min(20rem,var(--available-width))] min-w-[max(10rem,var(--anchor-width))]',
     'origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-surface border border-default bg-surface-raised p-1.5',
-    'font-body text-default shadow-raised outline-none transition-[opacity,scale] duration-quick ease-standard',
+    'font-body text-default shadow-popup outline-none transition-[opacity,scale] duration-quick ease-standard',
     'data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
   ],
 });

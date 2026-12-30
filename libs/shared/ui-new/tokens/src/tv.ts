@@ -12,7 +12,7 @@ export const tv = createTV({
         container: ['page', 'reading'],
         tracking: ['heading'],
         radius: ['control', 'surface'],
-        shadow: ['control', 'control-pressed', 'raised'],
+        shadow: ['control', 'control-pressed', 'popup', 'raised'],
         spacing: ['control', 'control-x', 'inline', 'surface', 'gutter', 'section', 'press', 'icon'],
         ease: ['standard'],
       },

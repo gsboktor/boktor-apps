@@ -21,7 +21,7 @@ The named design values of the design system, and its Tailwind CSS setup.
 - The base tokens are the values of Tailwind, such as `--color-neutral-950`. The role tokens are in `role-tokens.css`. Elements of the
   design system use only role tokens for color, corners, shadows and fonts.
 - Tailwind copies a `--shadow-*` value into the class at build time, so a theme cannot change it. Set `--depth-control`,
-  `--depth-control-pressed` and `--depth-raised` instead.
+  `--depth-control-pressed`, `--depth-popup` and `--depth-raised` instead.
 - `src/tv.ts` lists the names of the role tokens that are not colors. Add each new name to it, or a product cannot replace that class.
 - `focus-visible:focus-ring` draws the focus ring of every control. A theme changes it with `--focus-width` and `--focus-offset`.
 - `field`, `border-field` and `placeholder` belong to every control that takes input. `highlight` is the item under the pointer or the
