@@ -1,11 +1,5 @@
-import styled from 'styled-components';
-
-const Title = styled.h1`
-  font-family: sans-serif;
-`;
-
 export const App = () => (
   <main>
-    <Title><%= name %></Title>
+    <h1><%= name %></h1>
   </main>
 );

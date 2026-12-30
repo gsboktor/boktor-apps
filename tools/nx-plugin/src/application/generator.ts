@@ -33,7 +33,7 @@ const generateNxApp = (tree: Tree, name: string, root: string) =>
     name,
     tags: `scope:${findProduct(tree, name)},type:app,runtime:web`,
     bundler: 'vite',
-    style: 'styled-components',
+    style: 'none',
     linter: 'none',
     unitTestRunner: 'none',
     e2eTestRunner: 'none',

@@ -21,7 +21,12 @@ paths:
 - `tools/oxlint/comments-plugin.mjs` reports inline comments, also in styled-components CSS. It permits tool directives, and a JSDoc at
   the top of a file or directly above a function or a top-level statement. It does not read YAML, HTML or CSS files.
 - `tools/scripts/check-modules.mjs` checks the tags, the reasons in disable comments, and `docs/module-index.md`.
-- No file is exempt from a lint rule because of its age. Repair the code instead of adding a file to `.oxlintrc.json`.
+- No file is exempt from a lint rule because of its age. Repair the code instead of adding a file to `.oxlintrc.json`. The only
+  exception is the list for `no-restricted-imports`, below.
+- `no-restricted-imports` rejects imports of the old `@boktor-apps/shared/ui/*` and of `styled-components`. Its `excludeFiles` list
+  names the modules that used them when the rule started. The list may only become shorter: remove a module when it uses neither.
+- A later override replaces the options of the same rule. To restrict one more import, add a pattern to the existing
+  `no-restricted-imports` entry and do not add a second entry.
 - After you change a lint rule, add a violation temporarily and check that lint reports it.
 
 ## TypeScript versions
