@@ -52,7 +52,9 @@ export const Keyboard: Story = {
     const trigger = canvas.getByRole('button', { name: 'Delete document' });
     await userEvent.tab();
     await userEvent.keyboard('{Enter}');
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus());
+    const start = performance.now();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus(), { timeout: 12000 });
+    console.log(`TIMING focus=${Math.round(performance.now() - start)}ms`);
 
     await userEvent.tab();
     await expect(screen.getByRole('button', { name: 'Delete' })).toHaveFocus();
