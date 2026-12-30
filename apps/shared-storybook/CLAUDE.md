@@ -12,6 +12,8 @@ The Storybook of the design system, which shows each element and tests it in a b
 - The tests run each story in Chromium and in WebKit, the engine of Safari. Each browser runs it three times: in light mode, in dark
   mode, and on a touch screen that is 320 px wide. The last run fails when the page scrolls sideways, or when a visible control is
   smaller than 44 px. See `.storybook/mobile-rules.ts`.
+- `maxWorkers` limits the pages that each browser opens at the same time. With too many pages, connections break: files do not load, or
+  a browser does not start.
 - The tests do not compare pictures. Look at a new element in both browsers.
 - The story `Gallery` shows the elements on one page. Use it to compare themes.
 - `src/product-example` shows how a product adds its own look and animation. Shared modules do not import it, and do not import

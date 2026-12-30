@@ -1,6 +1,6 @@
 # nx-plugin
 
-The Nx generators of this repository. Each one creates a project that passes CI without changes.
+The Nx generators of this repository. Each one creates code that passes CI without changes.
 
 - A generator calls the generator of Nx and then corrects the result. Keep it small: correct only what fails a check or breaks a rule.
 - `application` creates a React app. The name must start with the name of a product, which is a folder in `libs/`.
@@ -9,3 +9,7 @@ The Nx generators of this repository. Each one creates a project that passes CI 
 - `application` replaces the starter files with `src/application/files`. The files of `@nx/react` break our lint rules, and TypeScript
   7 rejects their `tsconfig.json`.
 - `application` does not create an e2e project or an infra project.
+- `bunx nx g ./tools/nx-plugin:element <name> --layer=primitive|component` creates an element of the design system, with its styles,
+  its story and its export.
+- `element` makes a `div` for both layers. It does not use a part of Base UI, because no part works for every component: many parts
+  need a specific parent, and the root of a dialog or a menu has no HTML element.

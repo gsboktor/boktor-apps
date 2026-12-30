@@ -16,6 +16,7 @@ paths:
 
 These rules apply to `libs/shared/ui-new`. Follow `Button` for a primitive and `Dialog` for a component.
 
+- Create the element with `bunx nx g ./tools/nx-plugin:element <name> --layer=primitive|component`, then extend its files.
 - Wrap the element in `forwardRef`. Its props extend the props of the Base UI part or the HTML element, and it passes on all of them.
 - Put the classes in a `<name>-styles.ts` file with `tv` from the `tokens` module. Combine them with the classes of the consumer
   through `withClassName`, so that a class of the consumer wins.

@@ -1,0 +1,9 @@
+import { forwardRef } from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
+import { <%= stylesName %> } from './<%= name %>-styles';
+
+export type <%= reactName %>Props = ComponentPropsWithoutRef<'div'>;
+
+export const <%= reactName %> = forwardRef<HTMLDivElement, <%= reactName %>Props>(function <%= reactName %>({ className, ...props }, ref) {
+  return <div ref={ref} className={<%= stylesName %>({ className })} {...props} />;
+});
