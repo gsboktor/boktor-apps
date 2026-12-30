@@ -4,6 +4,8 @@ The components of the design system: elements with interaction state, or with pa
 
 - A component may import `tokens`, primitives and other components.
 - The accessible behavior comes from Base UI. See `libs/shared/docs/adr/0001-build-the-design-system-on-base-ui.md`.
+- Create a component with `bunx nx g ./tools/nx-plugin:element <name> --layer=component --part=<first part>`. The part is `root` by
+  default. Then replace its `div` with the part of Base UI, as in `DialogPopup`, and add the other parts to `parts.ts`.
 - `.claude/rules/ui.md` has the pattern for a new element. `Dialog` is the example.
 - Each part is one export of a namespace, such as `Dialog.Title`. One part, such as `Dialog.Content`, combines the others into the
   default layout. A product uses the single parts to replace or animate one of them.
