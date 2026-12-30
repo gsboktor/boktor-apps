@@ -14,7 +14,8 @@ The Storybook of the design system, which shows each element and tests it in a b
 - The story `Gallery` shows the elements on one page. Use it to compare themes.
 - `src/product-example` shows how a product adds its own look and animation. Shared modules do not import it, and do not import
   `motion`.
-- `src/themes` holds the trial themes. They are only for comparison, and no product imports them.
+- `src/themes` holds Editorial, an example of the theme of a product. It replaces the font, the spacing and other role tokens. No
+  product imports it.
 - `implicitDependencies` in `project.json` connects the app to the modules, because Nx does not see the file pattern in `main.ts`.
 - `.storybook/storybook.lock` belongs to Storybook. Commit it, and do not edit it.
 
