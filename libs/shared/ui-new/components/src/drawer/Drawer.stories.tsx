@@ -5,7 +5,10 @@ import * as Drawer from './parts';
 
 type UserEvent = Parameters<NonNullable<Story['play']>>[0]['userEvent'];
 
-const PARAGRAPHS = Array.from({ length: 30 }, (_, index) => `Paragraph ${index + 1}. This text makes the drawer higher than the screen.`);
+const PARAGRAPHS = Array.from(
+  { length: 30 },
+  (_, index) => `Paragraph ${index + 1}. This text makes the drawer higher than the screen.`,
+);
 
 const popupRef = createRef<HTMLDivElement>();
 const bodyRef = createRef<HTMLDivElement>();

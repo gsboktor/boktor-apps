@@ -71,7 +71,12 @@ const DocumentationPage = () => {
               <ul className="-mx-3 grid gap-1">
                 {PAGES.map((page) => (
                   <li key={page}>
-                    <a href="#page" className={linkStyles()} aria-current={page === currentPage ? 'page' : undefined} onClick={selectPage}>
+                    <a
+                      href="#page"
+                      className={linkStyles()}
+                      aria-current={page === currentPage ? 'page' : undefined}
+                      onClick={selectPage}
+                    >
                       {page}
                       {page === currentPage && <ChevronRight aria-hidden />}
                     </a>
@@ -85,7 +90,9 @@ const DocumentationPage = () => {
       </header>
       <main className="mt-6">
         <h1 className="font-heading text-heading font-prominent tracking-heading">{currentPage}</h1>
-        <p className="mt-inline min-h-dvh text-body text-muted">The page behind the drawer does not move when the list of pages scrolls.</p>
+        <p className="mt-inline min-h-dvh text-body text-muted">
+          The page behind the drawer does not move when the list of pages scrolls.
+        </p>
       </main>
     </>
   );

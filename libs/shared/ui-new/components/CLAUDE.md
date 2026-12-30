@@ -18,4 +18,5 @@ The components of the design system: elements with interaction state, or with pa
 - Control `open`, put the parts in `AnimatePresence`, set `keepMounted` on the portal, and give a `motion` element to `render`.
 - Add the class `transition-none`. Without it, the default CSS transition and Motion change the same values.
 - `apps/shared-storybook/src/product-example/AnimatedDialog.tsx` is a complete example.
-- Do not move `Drawer.Popup` with Motion, because a swipe writes the same `transform`. Move `Drawer.Viewport`: see `AnimatedDrawer.tsx`.
+- Do not move `Drawer.Popup` with Motion, because a swipe writes the same `transform`. Move `Drawer.Viewport`: see
+  `AnimatedDrawer.tsx`.
