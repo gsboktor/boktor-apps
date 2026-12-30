@@ -26,7 +26,7 @@ export const GlassAndMotion: StoryObj<typeof meta> = {
 
     await userEvent.keyboard('{Escape}');
     await expect(dialog).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument(), { timeout: 2000 });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     await waitFor(() => expect(trigger).toHaveFocus());
   },
 };
