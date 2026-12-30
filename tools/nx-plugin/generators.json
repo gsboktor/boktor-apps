@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "generators": {
+    "application": {
+      "factory": "./src/application/generator",
+      "schema": "./src/application/schema.json",
+      "description": "Creates a React app that passes CI without changes."
+    }
+  }
+}
