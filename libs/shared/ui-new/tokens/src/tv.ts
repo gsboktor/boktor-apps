@@ -1,0 +1,20 @@
+import { createTV } from 'tailwind-variants/config';
+
+/** `tv` must know the names of our role tokens. Without them, it keeps both classes when a product replaces one of ours. */
+export const tv = createTV({
+  twMergeConfig: {
+    extend: {
+      theme: {
+        font: ['body', 'heading', 'control'],
+        'font-weight': ['prominent'],
+        text: ['title', 'heading'],
+        tracking: ['heading'],
+        radius: ['control', 'surface'],
+        shadow: ['control', 'control-pressed', 'raised'],
+        spacing: ['control', 'press'],
+        ease: ['standard'],
+      },
+      classGroups: { duration: [{ duration: ['quick', 'moderate'] }] },
+    },
+  },
+});

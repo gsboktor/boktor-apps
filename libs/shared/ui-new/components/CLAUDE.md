@@ -4,3 +4,12 @@ The components of the design system: elements with interaction state, or with pa
 
 - A component may import `tokens`, primitives and other components.
 - The accessible behavior comes from Base UI. See `libs/shared/docs/adr/0001-build-the-design-system-on-base-ui.md`.
+- `.claude/rules/ui.md` has the pattern for a new element. `Dialog` is the example.
+- Each part is one export of a namespace, such as `Dialog.Title`. One part, such as `Dialog.Content`, combines the others into the
+  default layout. A product uses the single parts to replace or animate one of them.
+
+## Animate a part with Motion
+
+- Control `open`, put the parts in `AnimatePresence`, set `keepMounted` on the portal, and give a `motion` element to `render`.
+- Add the class `transition-none`. Without it, the default CSS transition and Motion change the same values.
+- `apps/shared-storybook/src/product-example/AnimatedDialog.tsx` is a complete example.

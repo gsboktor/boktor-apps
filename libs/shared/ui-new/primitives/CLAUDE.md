@@ -4,3 +4,6 @@ The primitives of the design system: single elements without interaction state, 
 
 - A primitive may import `tokens` and other primitives, but never `components`.
 - `libs/shared/GLOSSARY.md` defines the difference between a primitive and a component.
+- `.claude/rules/ui.md` has the pattern for a new element. `Button` is the example.
+- `buttonStyles` gives a link the look of a button. Do not use `<Button render={<a />}>` for this: Base UI gives it the role `button`.
+- `isLoading` keeps the focus on the button, so a keyboard user does not lose the position.

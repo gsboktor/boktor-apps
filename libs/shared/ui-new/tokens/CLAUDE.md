@@ -22,6 +22,7 @@ The named design values of the design system, and its Tailwind CSS setup.
   design system use only role tokens for color, corners, shadows and fonts.
 - Tailwind copies a `--shadow-*` value into the class at build time, so a theme cannot change it. Set `--depth-control`,
   `--depth-control-pressed` and `--depth-raised` instead.
+- `src/tv.ts` lists the names of the role tokens that are not colors. Add each new name to it, or a product cannot replace that class.
 - Do not use the `dark:` variant of Tailwind. It reads only the device setting and ignores `data-mode`.
 - A font and a font weight must not have the same token name. Both make a class that starts with `font-`, and only one works.
 - Do not add `@source not` for the stories. It always wins, so Storybook could not add them again. The CSS of a product can therefore
