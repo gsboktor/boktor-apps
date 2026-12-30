@@ -1,0 +1,30 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { createRef } from 'react';
+import { expect } from 'storybook/test';
+import <%= storyImport %> from './<%= storySource %>';
+
+const elementRef = createRef<HTMLDivElement>();
+
+const meta = {
+  title: '<%= storyFolder %>/<%= elementName %>',
+  component: <%= jsxName %>,
+  args: { children: '<%= elementName %>' },
+} satisfies Meta<typeof <%= jsxName %>>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const ConsumerProps: Story = {
+  args: { className: 'text-accent', style: { letterSpacing: '1px' }, title: 'Example' },
+  render: (args) => <<%= jsxName %> {...args} ref={elementRef} />,
+  play: async ({ canvas }) => {
+    const element = canvas.getByTitle('Example');
+    await expect(elementRef.current).toBe(element);
+    await expect(element).toHaveClass('text-accent');
+    await expect(element).not.toHaveClass('text-default');
+    await expect(element).toHaveStyle({ letterSpacing: '1px' });
+  },
+};

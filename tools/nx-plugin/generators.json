@@ -5,6 +5,11 @@
       "factory": "./src/application/generator",
       "schema": "./src/application/schema.json",
       "description": "Creates a React app that passes CI without changes."
+    },
+    "element": {
+      "factory": "./src/element/generator",
+      "schema": "./src/element/schema.json",
+      "description": "Creates an element of the design system that passes CI without changes."
     }
   }
 }
