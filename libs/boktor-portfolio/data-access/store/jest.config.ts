@@ -1,6 +1,7 @@
 module.exports = {
   displayName: 'libs/boktor-portfolio/data-access/store',
   preset: '../../../../jest.preset.js',
+  passWithNoTests: true,
   transform: {
     '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nx/react/plugins/jest',
     '^.+\\.[tj]sx?$': ['babel-jest', { presets: ['@nx/react/babel'] }],
