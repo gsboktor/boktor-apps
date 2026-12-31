@@ -1,5 +1,5 @@
 {
-  "name": "libs/shared/ui-new/primitives",
+  "name": "shared-ui-new-primitives",
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/shared/ui-new/primitives/src",
   "projectType": "library",

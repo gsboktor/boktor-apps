@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/boktor-portfolio/data-access/store',
+  displayName: 'boktor-portfolio-data-access-store',
   preset: '../../../../jest.preset.js',
   passWithNoTests: true,
   transform: {

@@ -5,5 +5,5 @@
   "projectType": "application",
   "tags": ["scope:shared", "type:app", "runtime:web"],
   "targets": {},
-  "implicitDependencies": ["libs/shared/ui-new/tokens", "libs/shared/ui-new/primitives", "libs/shared/ui-new/components"]
+  "implicitDependencies": ["shared-ui-new-tokens", "shared-ui-new-primitives", "shared-ui-new-components"]
 }

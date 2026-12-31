@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/boktor-playground/features/todo-app',
+  displayName: 'boktor-playground-feature-todo-app',
   preset: '../../../../jest.preset.js',
   transform: {
     '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nx/react/plugins/jest',

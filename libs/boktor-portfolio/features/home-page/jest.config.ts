@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/boktor-portfolio/features/home-page',
+  displayName: 'boktor-portfolio-feature-home-page',
   preset: '../../../../jest.preset.js',
   passWithNoTests: true,
   transform: {

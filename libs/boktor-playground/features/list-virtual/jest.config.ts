@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/boktor-playground/features/list-virtual',
+  displayName: 'boktor-playground-feature-list-virtual',
   preset: '../../../../jest.preset.js',
   passWithNoTests: true,
   transform: {

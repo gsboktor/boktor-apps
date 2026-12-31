@@ -1,9 +1,9 @@
 {
-  "name": "libs/shared/infra/aws",
+  "name": "shared-infra-aws",
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/shared/infra/aws/src",
   "projectType": "library",
   "tags": ["scope:shared", "type:infra", "runtime:node"],
-  "// targets": "to see all targets run: nx show project libs/shared/infra/aws --web",
+  "// targets": "to see all targets run: nx show project shared-infra-aws --web",
   "targets": {}
 }

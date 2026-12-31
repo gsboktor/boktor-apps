@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/boktor-portfolio/features/resume-page',
+  displayName: 'boktor-portfolio-feature-resume-page',
   preset: '../../../../jest.preset.js',
   passWithNoTests: true,
   transform: {

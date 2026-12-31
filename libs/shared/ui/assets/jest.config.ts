@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/shared/ui/assets',
+  displayName: 'shared-ui-assets',
   preset: '../../../../jest.preset.js',
   passWithNoTests: true,
   transform: {

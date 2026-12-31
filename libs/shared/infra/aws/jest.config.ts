@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/shared/infra/aws',
+  displayName: 'shared-infra-aws',
   preset: '../../../../jest.preset.js',
   transform: {
     '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nx/react/plugins/jest',

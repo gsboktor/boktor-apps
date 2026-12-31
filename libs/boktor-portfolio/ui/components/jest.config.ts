@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/boktor-portfolio/ui/components',
+  displayName: 'boktor-portfolio-ui-components',
   preset: '../../../../jest.preset.js',
   passWithNoTests: true,
   transform: {
