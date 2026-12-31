@@ -37,8 +37,13 @@ paths:
 ## TypeScript versions
 
 - `typescript` and `tsc` are TypeScript 6. Nx, ts-jest, ts-loader 9 and typescript-eslint need it.
-- `typescript-7` is TypeScript 7. `bun run typecheck` uses it to check every app and library.
-- Spec configs keep `moduleResolution: node10` for ts-jest, with `ignoreDeprecations: "6.0"`. TypeScript 7 does not check them.
+- `typescript-7` is TypeScript 7.
+- `bun run typecheck` is the only type check. It checks every `tsconfig.app.json` and `tsconfig.lib.json` with TypeScript 7, and every
+  `tsconfig.spec.json` with TypeScript 6. If a folder has none of these, as in a Playwright project, it checks `tsconfig.json` with
+  TypeScript 7. It finds the configs of a new project without a change to the script.
+- Spec configs for ts-jest keep `moduleResolution: node10`, with `ignoreDeprecations: "6.0"`. TypeScript 7 rejects `node10`.
+- `@nx/vite/plugin` adds a `typecheck` target to each Vite app and has no option to remove it. `targetDefaults` in `nx.json` makes this
+  target run the same script for the folder of the app.
 - Do not add `baseUrl`, alias paths without `./`, or `esModuleInterop: false`. TypeScript 7 rejects them.
 - `tsconfig.base.json` sets `rootDir` to the workspace root, because the aliases point to source files in other projects. Without it,
   TypeScript 6 fails with TS6059.
