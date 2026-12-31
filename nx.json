@@ -61,7 +61,8 @@
   ],
   "targetDefaults": {
     "build": {
-      "cache": false
+      "cache": false,
+      "inputs": ["default", "^default", { "externalDependencies": ["vite"] }, "{workspaceRoot}/tools/vite/**/*"]
     },
     "e2e-ci--**/*": {
       "dependsOn": ["^build"]

@@ -84,7 +84,13 @@ describe('application generator', () => {
   it('gets a build without a cache, because a cached build can contain old NX_PUBLIC_ values', () => {
     const { targetDefaults } = readJsonFile<NxJsonConfiguration>(join(workspaceRoot, 'nx.json'));
 
-    expect(targetDefaults?.build).toEqual({ cache: false });
+    expect(targetDefaults?.build).toHaveProperty('cache', false);
+  });
+
+  it('gets a build that depends on tools/vite, because the app takes its configuration from there', () => {
+    const { targetDefaults } = readJsonFile<NxJsonConfiguration>(join(workspaceRoot, 'nx.json'));
+
+    expect(targetDefaults?.build?.inputs).toContain('{workspaceRoot}/tools/vite/**/*');
   });
 
   it('rejects a name that does not start with a product, and makes no files', async () => {
