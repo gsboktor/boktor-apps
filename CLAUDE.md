@@ -1,7 +1,6 @@
 # boktor-apps
 
-An Nx monorepo for George Boktor's apps. It uses TypeScript, bun (`bun.lock`) and Node 22. `yarn.lock` is stale: do not commit changes
-to it.
+An Nx monorepo for George Boktor's apps. It uses TypeScript, bun and Node 22. `bun.lock` is the only lock file.
 
 - A **product** is a top-level folder in `libs/`, with its apps in `apps/`. `shared` is the product for common code. The `scope:` tag
   of a module names its product.
@@ -76,7 +75,7 @@ controls only display behavior, use `ui`.
 - After you run a generator, look at the diff of `package.json`, `bun.lock` and `nx.json`. Generators can upgrade packages and change
   settings that have nothing to do with the task. Reverse those changes, then run `bun install`.
 - After you create a module: delete the generated `README.md`, set the three tags, check its layout against the rules in "Modules",
-  write its `CLAUDE.md`, and run `bun run lint:fix`. If it is a React module, add its path to the React rules list in `.oxlintrc.json`.
+  write its `CLAUDE.md`, and run `bun run lint:fix`.
 - Check a flag with `--help` before you use it. For plugin advice, read `node_modules/@nx/<plugin>/PLUGIN.md` if it exists.
 
 ## Code

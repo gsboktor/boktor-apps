@@ -7,12 +7,11 @@ import applicationGenerator from './generator';
 const GENERATION_TIMEOUT = 60_000;
 
 const purpose = 'An app that the test makes.';
-const reactRules = { files: ['apps/shop/**'], plugins: ['react', 'jsx-a11y'] };
-const otherRules = { files: ['**/*.ts'], plugins: ['typescript'] };
+const reactRules = { files: ['**/*.tsx'], plugins: ['react', 'jsx-a11y'] };
 
 const createWorkspace = (): Tree => {
   const tree = createTreeWithEmptyWorkspace();
-  writeJson(tree, '.oxlintrc.json', { overrides: [otherRules, reactRules] });
+  writeJson(tree, '.oxlintrc.json', { overrides: [reactRules] });
   tree.write('libs/shop/CLAUDE.md', '# shop\n');
   return tree;
 };
@@ -69,14 +68,7 @@ describe('application generator', () => {
       expect(tree.read('apps/shop-admin/src/styles.css', 'utf8')).toContain("@source '../../../libs/shop/**/*.{ts,tsx}';");
     });
 
-    it('adds the app to the React lint rules only', () => {
-      expect(readJson(tree, '.oxlintrc.json').overrides).toEqual([
-        otherRules,
-        { ...reactRules, files: ['apps/shop/**', 'apps/shop-admin/**'] },
-      ]);
-    });
-
-    it.each(['package.json', 'nx.json'])('does not change %s', (path) => {
+    it.each(['package.json', 'nx.json', '.oxlintrc.json'])('does not change %s', (path) => {
       expect(readJson(tree, path)).toEqual(readJson(original, path));
     });
   });
@@ -84,7 +76,13 @@ describe('application generator', () => {
   it('gets a build without a cache, because a cached build can contain old NX_PUBLIC_ values', () => {
     const { targetDefaults } = readJsonFile<NxJsonConfiguration>(join(workspaceRoot, 'nx.json'));
 
-    expect(targetDefaults?.build).toEqual({ cache: false });
+    expect(targetDefaults?.build).toHaveProperty('cache', false);
+  });
+
+  it('gets a build that depends on tools/vite, because the app takes its configuration from there', () => {
+    const { targetDefaults } = readJsonFile<NxJsonConfiguration>(join(workspaceRoot, 'nx.json'));
+
+    expect(targetDefaults?.build?.inputs).toContain('{workspaceRoot}/tools/vite/**/*');
   });
 
   it('rejects a name that does not start with a product, and makes no files', async () => {

@@ -27,13 +27,23 @@ paths:
   names the modules that used them when the rule started. The list may only become shorter: remove a module when it uses neither.
 - A later override replaces the options of the same rule. To restrict one more import, add a pattern to the existing
   `no-restricted-imports` entry and do not add a second entry.
+- The React rules apply to each `.tsx` and `.jsx` file, and to each `.ts` file in `apps/` and `libs/` that is not Node code. A new
+  React module needs no change to `.oxlintrc.json`.
+- The `excludeFiles` list of the React rules finds Node code by its folder name: `apps/*-desktop`, `apps/*-e2e`, `apps/*-infra`,
+  `apps/*-services`, `libs/*/infra` and `libs/*-services`. The React rules give false reports there, and change some errors to
+  warnings. Give new Node code a name that matches. If no name matches, add a pattern to the list.
 - After you change a lint rule, add a violation temporarily and check that lint reports it.
 
 ## TypeScript versions
 
 - `typescript` and `tsc` are TypeScript 6. Nx, ts-jest, ts-loader 9 and typescript-eslint need it.
-- `typescript-7` is TypeScript 7. `bun run typecheck` uses it to check every app and library.
-- Spec configs keep `moduleResolution: node10` for ts-jest, with `ignoreDeprecations: "6.0"`. TypeScript 7 does not check them.
+- `typescript-7` is TypeScript 7.
+- `bun run typecheck` is the only type check. It checks every `tsconfig.app.json` and `tsconfig.lib.json` with TypeScript 7, and every
+  `tsconfig.spec.json` with TypeScript 6. If a folder has none of these, as in a Playwright project, it checks `tsconfig.json` with
+  TypeScript 7. It finds the configs of a new project without a change to the script.
+- Spec configs for ts-jest keep `moduleResolution: node10`, with `ignoreDeprecations: "6.0"`. TypeScript 7 rejects `node10`.
+- `@nx/vite/plugin` adds a `typecheck` target to each Vite app and has no option to remove it. `targetDefaults` in `nx.json` makes this
+  target run the same script for the folder of the app.
 - Do not add `baseUrl`, alias paths without `./`, or `esModuleInterop: false`. TypeScript 7 rejects them.
 - `tsconfig.base.json` sets `rootDir` to the workspace root, because the aliases point to source files in other projects. Without it,
   TypeScript 6 fails with TS6059.

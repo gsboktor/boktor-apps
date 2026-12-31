@@ -5,15 +5,7 @@
   "projectType": "application",
   "tags": ["scope:lio", "type:app", "runtime:node"],
   "targets": {
-    "build-root-yarn-lock": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "bun install --yarn",
-        "cwd": "."
-      }
-    },
     "build": {
-      "dependsOn": ["build-root-yarn-lock"],
       "executor": "@nx/webpack:webpack",
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "local",

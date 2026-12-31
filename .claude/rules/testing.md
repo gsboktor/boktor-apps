@@ -5,6 +5,7 @@ paths:
   - '**/*.test.ts'
   - '**/*.test.tsx'
   - 'apps/*-e2e/**'
+  - '**/jest.config.*'
 ---
 
 # Testing
@@ -28,3 +29,6 @@ paths:
 - `boktor-apps-checks.yml` runs the e2e tests. It needs the projects `chromium`, `firefox` and `webkit` in each Playwright config, and
   the blob report that `nxE2EPreset` writes when `CI` is set. Its `E2E_EXCLUDE` variable lists the e2e projects that CI does not run.
 - A shard without tests passes. Without `--shard`, Playwright fails when it finds no tests.
+- The `test` target of a project fails when the project has no tests. `passWithNoTests: true` in its Jest configuration turns this off.
+  The setting is only for the modules that had no tests when the rule started. The list may only become shorter: remove the setting
+  when you add the first test. Do not use it in a new module.

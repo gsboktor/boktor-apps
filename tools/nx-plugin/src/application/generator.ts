@@ -1,7 +1,6 @@
 import { formatFiles, generateFiles, readProjectConfiguration, Tree, updateProjectConfiguration } from '@nx/devkit';
 import { applicationGenerator as nxApplicationGenerator } from '@nx/react';
 import { join } from 'node:path';
-import { addToReactRules } from './react-lint-rules';
 
 const DEFAULT_PORT = 4200;
 const PROTECTED_FILES = ['package.json', 'nx.json'];
@@ -65,6 +64,5 @@ export default async function applicationGenerator(
   await withProtectedFiles(tree, () => generateNxApp(tree, name, product, root));
   replaceStarterFiles(tree, root, { name, product, purpose, port });
   addLighthouseTarget(tree, name);
-  addToReactRules(tree, root);
   await formatFiles(tree);
 }

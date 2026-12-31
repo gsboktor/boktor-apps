@@ -14,15 +14,10 @@ import { withS3 } from '../withS3';
 type ValidTags = Record<string, string | number | object>;
 
 function appendTags(scope: Construct, tags?: ValidTags) {
-  tags &&
-    Object.entries(tags).forEach(([k, v]) => {
-      if (typeof v === 'object') {
-        cdk.Tags.of(scope).add(k, JSON.stringify(v));
-      } else {
-        const stringValue = String(v);
-        stringValue.length > 0 ? cdk.Tags.of(scope).add(k, stringValue) : cdk.Tags.of(scope).add(k, 'null');
-      }
-    });
+  Object.entries(tags ?? {}).forEach(([k, v]) => {
+    const value = typeof v === 'object' ? JSON.stringify(v) : String(v) || 'null';
+    cdk.Tags.of(scope).add(k, value);
+  });
 }
 
 export function Chainable(scope: Construct, config: EnvironmentConfig, tags?: ValidTags): ChainableConstructs {
