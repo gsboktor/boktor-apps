@@ -74,6 +74,13 @@
     "@nx/vite:build": {
       "inputs": ["default", "^default", "{workspaceRoot}/tools/vite/**/*"]
     },
+    "typecheck": {
+      "command": "node tools/scripts/typecheck.mjs {projectRoot}",
+      "cache": false,
+      "options": {
+        "cwd": "{workspaceRoot}"
+      }
+    },
     "lighthouse": {
       "executor": "nx:run-commands",
       "dependsOn": ["build"],
