@@ -4,5 +4,27 @@
   "sourceRoot": "tools/nx-plugin/src",
   "projectType": "library",
   "tags": ["scope:shared", "type:util", "runtime:node"],
-  "targets": {}
+  "targets": {
+    "test-generators": {
+      "command": "node tools/scripts/test-generators.mjs",
+      "cache": false,
+      "inputs": [
+        "default",
+        "{workspaceRoot}/tools/**/*",
+        "{workspaceRoot}/libs/shared/ui-new/**/*",
+        "{workspaceRoot}/apps/shared-storybook/**/*",
+        "{workspaceRoot}/package.json",
+        "{workspaceRoot}/bun.lock",
+        "{workspaceRoot}/nx.json",
+        "{workspaceRoot}/tsconfig.base.json",
+        "{workspaceRoot}/jest.preset.js",
+        "{workspaceRoot}/.oxlintrc.json",
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/.prettierignore",
+        "{workspaceRoot}/.nvmrc",
+        "{workspaceRoot}/.bun-version",
+        "{workspaceRoot}/.github/workflows/boktor-apps-checks.yml"
+      ]
+    }
+  }
 }
