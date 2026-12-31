@@ -265,10 +265,6 @@
                 "onlyDependOnLibsWithTags": ["scope:boktor-portfolio", "scope:shared"]
               },
               {
-                "sourceTag": "scope:lio",
-                "onlyDependOnLibsWithTags": ["scope:lio", "scope:shared"]
-              },
-              {
                 "sourceTag": "scope:shared",
                 "onlyDependOnLibsWithTags": ["scope:shared"]
               },
@@ -374,7 +370,7 @@
     },
     {
       "files": ["**/*.{tsx,jsx}", "{apps,libs}/**/*.ts"],
-      "excludeFiles": ["apps/*-{desktop,e2e,infra,services}/**/*.ts", "libs/*/infra/**/*.ts", "libs/*-services/**/*.ts"],
+      "excludeFiles": ["apps/*-{desktop,e2e,infra,services}/**/*.ts", "libs/*/infra/**/*.ts"],
       "rules": {
         "array-callback-return": "warn",
         "eqeqeq": ["warn", "smart"],
@@ -599,7 +595,7 @@
       }
     },
     {
-      "files": ["apps/boktor-playground-e2e/**", "apps/boktor-portfolio-e2e/**", "apps/lio-e2e/**"],
+      "files": ["apps/boktor-playground-e2e/**", "apps/boktor-portfolio-e2e/**"],
       "jsPlugins": ["eslint-plugin-playwright"],
       "globals": {
         "AbortController": "readonly",

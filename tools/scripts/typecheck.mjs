@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Type-checks all code, or only the folders in the arguments: `node tools/scripts/typecheck.mjs apps/lio`.
+ * Type-checks all code, or only the folders in the arguments: `node tools/scripts/typecheck.mjs apps/boktor-portfolio`.
  * TypeScript 6 checks the spec configs, because ts-jest needs `moduleResolution: node10`, which TypeScript 7 removed.
  * TypeScript 7 checks all other configs. A `tsconfig.json` counts only if its folder has no app, lib or spec config, as in a
  * Playwright project. In other folders, it only refers to those configs.

@@ -12,7 +12,6 @@ const indexPath = join(root, 'docs', 'module-index.md');
 const skipDirs = new Set(['node_modules', 'dist', 'cdk.out', 'coverage', 'storybook-static']);
 const dimensions = ['scope', 'type', 'runtime'];
 
-const productAliases = { 'lio-services': 'lio' };
 const typeByFolder = {
   features: 'feature',
   ui: 'ui',
@@ -21,7 +20,6 @@ const typeByFolder = {
   utils: 'util',
   types: 'types',
   infra: 'infra',
-  services: 'data-access',
 };
 
 const typeRules = 'consistent-type-assertions|no-explicit-any|no-non-null-assertion';
@@ -62,7 +60,7 @@ function readKnownTags() {
 
 function expectedTags({ path }, knownTags) {
   const [area, name, folder] = path.split('/');
-  if (area === 'libs') return [`scope:${productAliases[name] ?? name}`, `type:${typeByFolder[folder]}`];
+  if (area === 'libs') return [`scope:${name}`, `type:${typeByFolder[folder]}`];
   const products = [...knownTags].filter((tag) => tag.startsWith('scope:')).map((tag) => tag.slice('scope:'.length));
   const product = products.find((candidate) => name === candidate || name.startsWith(`${candidate}-`));
   return [`scope:${product}`];
