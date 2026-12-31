@@ -1,0 +1,8 @@
+import { Text as DesignSystemText } from '@boktor-apps/shared/ui-new/primitives';
+import { memo } from 'react';
+
+export type <%= className %>Props = { label: string };
+
+export const <%= className %> = memo(function <%= className %>({ label }: <%= className %>Props) {
+  return <DesignSystemText>{label}</DesignSystemText>;
+});

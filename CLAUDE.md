@@ -74,10 +74,15 @@ controls only display behavior, use `ui`.
   run `bunx nx g <generator> --help`, then `--dry-run`, then the generator.
 - Create a React app only with `bunx nx g ./tools/nx-plugin:application <name> --purpose="<one sentence>"`, then run
   `bun run lint:fix`. The app passes CI without changes. The other steps in this list are not necessary for it.
+- Create a library only with
+  `bunx nx g ./tools/nx-plugin:library <name> --product=<product> --folder=<folder> --purpose="<one sentence>"`, then run
+  `bun run lint:fix`. The library passes CI without changes, and the other steps are not necessary for it. The default runtime is `web`
+  for `features`, `ui` and `data-access`, `agnostic` for `utils` and `types`, and `node` for `infra`. To change it, add `--runtime`.
+  Then replace the starter code and its test.
 - After you run a generator, look at the diff of `package.json`, `bun.lock` and `nx.json`. Generators can upgrade packages and change
   settings that have nothing to do with the task. Reverse those changes, then run `bun install`.
-- After you create a module: delete the generated `README.md`, set the three tags, check its layout against the rules in "Modules",
-  write its `CLAUDE.md`, and run `bun run lint:fix`.
+- After you create a module with a different generator: delete the generated `README.md`, set the three tags, check its layout against
+  the rules in "Modules", write its `CLAUDE.md`, and run `bun run lint:fix`.
 - Check a flag with `--help` before you use it. For plugin advice, read `node_modules/@nx/<plugin>/PLUGIN.md` if it exists.
 
 ## Code

@@ -1,0 +1,7 @@
+{
+  "extends": "../../../../tsconfig.base.json",
+  "compilerOptions": { <% if (runtime === 'web') { %>"jsx": "react-jsx", <% } %>"strict": true },
+  "files": [],
+  "include": [],
+  "references": [{ "path": "./tsconfig.lib.json" }<% if (hasTests) { %>, { "path": "./tsconfig.spec.json" }<% } %>]
+}

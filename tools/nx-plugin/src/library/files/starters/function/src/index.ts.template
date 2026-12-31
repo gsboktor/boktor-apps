@@ -1,0 +1,1 @@
+export { get<%= className %>Name } from './lib/<%= name %>';

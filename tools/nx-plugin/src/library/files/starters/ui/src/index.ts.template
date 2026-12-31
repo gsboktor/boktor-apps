@@ -1,0 +1,2 @@
+export { <%= className %> } from './lib/<%= className %>';
+export type { <%= className %>Props } from './lib/<%= className %>';

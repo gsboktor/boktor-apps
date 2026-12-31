@@ -1,0 +1,9 @@
+import { createInMemory<%= className %> } from '../index';
+
+describe('createInMemory<%= className %>', () => {
+  it('lists the items that it holds', async () => {
+    const client = createInMemory<%= className %>(['first', 'second']);
+
+    expect(await client.list()).toEqual(['first', 'second']);
+  });
+});

@@ -1,0 +1,7 @@
+export interface <%= className %> {
+  list: () => Promise<readonly string[]>;
+}
+
+export const createInMemory<%= className %> = (items: readonly string[]): <%= className %> => ({
+  list: async () => items,
+});

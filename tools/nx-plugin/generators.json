@@ -10,6 +10,11 @@
       "factory": "./src/element/generator",
       "schema": "./src/element/schema.json",
       "description": "Creates an element of the design system that passes CI without changes."
+    },
+    "library": {
+      "factory": "./src/library/generator",
+      "schema": "./src/library/schema.json",
+      "description": "Creates a library that passes CI without changes."
     }
   }
 }

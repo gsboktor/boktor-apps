@@ -1,0 +1,7 @@
+import { Heading } from '@boktor-apps/shared/ui-new/primitives';
+
+export const <%= className %> = () => (
+  <section>
+    <Heading level={2}><%= className %></Heading>
+  </section>
+);

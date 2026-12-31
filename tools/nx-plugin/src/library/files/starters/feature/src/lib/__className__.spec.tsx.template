@@ -1,0 +1,10 @@
+import { render, screen } from '@testing-library/react';
+import { <%= className %> } from '../index';
+
+describe('<%= className %>', () => {
+  it('shows its heading', () => {
+    render(<<%= className %> />);
+
+    expect(screen.getByRole('heading', { name: '<%= className %>' })).toBeTruthy();
+  });
+});
