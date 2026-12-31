@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "BoktorAppsLibrary",
+  "title": "Create a library that follows the rules of this repository",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the library, in lowercase words with hyphens, such as order-list.",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "$default": { "$source": "argv", "index": 0 },
+      "x-prompt": "What is the name of the library?"
+    },
+    "product": {
+      "type": "string",
+      "description": "The product that owns the library. It is the name of a folder in libs.",
+      "x-prompt": "Which product owns the library?"
+    },
+    "folder": {
+      "type": "string",
+      "description": "The kind of library: features, ui, data-access, utils, types or infra.",
+      "x-prompt": {
+        "message": "In which folder of the product is the library?",
+        "type": "list",
+        "items": ["features", "ui", "data-access", "utils", "types", "infra"]
+      }
+    },
+    "runtime": {
+      "type": "string",
+      "description": "Where the code runs. The default is web for features, ui and data-access, agnostic for utils and types, and node for infra.",
+      "enum": ["web", "node", "agnostic"]
+    },
+    "purpose": {
+      "type": "string",
+      "description": "One sentence, on one line, that states the purpose of the library, for its CLAUDE.md and the module index.",
+      "pattern": "^\\S.*$",
+      "x-prompt": "What is the purpose of the library, in one sentence?"
+    }
+  },
+  "required": ["name", "product", "folder", "purpose"],
+  "additionalProperties": false
+}

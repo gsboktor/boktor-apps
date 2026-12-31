@@ -1,0 +1,1 @@
+export const get<%= className %>Name = (): string => '<%= name %>';

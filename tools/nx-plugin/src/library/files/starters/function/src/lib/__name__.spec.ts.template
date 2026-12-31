@@ -1,0 +1,7 @@
+import { get<%= className %>Name } from '../index';
+
+describe('get<%= className %>Name', () => {
+  it('returns the name of the library', () => {
+    expect(get<%= className %>Name()).toBe('<%= name %>');
+  });
+});

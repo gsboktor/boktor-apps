@@ -1,0 +1,2 @@
+export { createInMemory<%= className %> } from './lib/<%= name %>';
+export type { <%= className %> } from './lib/<%= name %>';

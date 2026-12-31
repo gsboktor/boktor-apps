@@ -1,0 +1,12 @@
+import { Stack } from 'aws-cdk-lib';
+import { Template } from 'aws-cdk-lib/assertions';
+import { add<%= className %>Output } from '../index';
+
+describe('add<%= className %>Output', () => {
+  it('adds the output to the template of the stack', () => {
+    const stack = new Stack();
+    add<%= className %>Output(stack);
+
+    Template.fromStack(stack).hasOutput('<%= className %>', { Value: '<%= name %>' });
+  });
+});

@@ -1,0 +1,10 @@
+import { render, screen } from '@testing-library/react';
+import { <%= className %> } from '../index';
+
+describe('<%= className %>', () => {
+  it('shows its label', () => {
+    render(<<%= className %> label="Example" />);
+
+    expect(screen.getByText('Example')).toBeTruthy();
+  });
+});

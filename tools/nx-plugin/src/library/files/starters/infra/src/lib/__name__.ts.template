@@ -1,0 +1,3 @@
+import { CfnOutput, Stack } from 'aws-cdk-lib';
+
+export const add<%= className %>Output = (stack: Stack): CfnOutput => new CfnOutput(stack, '<%= className %>', { value: '<%= name %>' });
