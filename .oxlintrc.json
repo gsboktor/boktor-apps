@@ -373,30 +373,8 @@
       }
     },
     {
-      "files": [
-        "libs/boktor-portfolio/data-access/hooks/**",
-        "libs/boktor-portfolio/data-access/store/**",
-        "libs/boktor-portfolio/features/contact-page/**",
-        "libs/boktor-portfolio/features/home-page/**",
-        "libs/boktor-portfolio/features/menu-overlay/**",
-        "libs/boktor-portfolio/features/projects-page/**",
-        "libs/boktor-portfolio/features/resume-page/**",
-        "libs/boktor-portfolio/ui/components/**",
-        "libs/boktor-portfolio/ui/providers/**",
-        "libs/boktor-playground/features/list-virtual/**",
-        "libs/boktor-playground/features/todo-app/**",
-        "libs/lio/features/auth-page/**",
-        "libs/shared/infra/aws/**",
-        "libs/shared/ui/assets/**",
-        "libs/shared/ui/hooks/**",
-        "libs/shared/ui-new/tokens/**",
-        "libs/shared/ui-new/primitives/**",
-        "libs/shared/ui-new/components/**",
-        "apps/boktor-playground/**",
-        "apps/boktor-portfolio/**",
-        "apps/lio/**",
-        "apps/shared-storybook/**"
-      ],
+      "files": ["**/*.{tsx,jsx}", "{apps,libs}/**/*.ts"],
+      "excludeFiles": ["apps/*-{desktop,e2e,infra,services}/**/*.ts", "libs/*/infra/**/*.ts", "libs/*-services/**/*.ts"],
       "rules": {
         "array-callback-return": "warn",
         "eqeqeq": ["warn", "smart"],
@@ -619,14 +597,6 @@
         "jest": true,
         "node": true
       }
-    },
-    {
-      "files": ["libs/boktor-playground/**"],
-      "rules": {
-        "react/rules-of-hooks": "error",
-        "react/exhaustive-deps": "warn"
-      },
-      "plugins": ["react"]
     },
     {
       "files": ["apps/boktor-playground-e2e/**", "apps/boktor-portfolio-e2e/**", "apps/lio-e2e/**"],
