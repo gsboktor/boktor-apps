@@ -27,6 +27,11 @@ paths:
   names the modules that used them when the rule started. The list may only become shorter: remove a module when it uses neither.
 - A later override replaces the options of the same rule. To restrict one more import, add a pattern to the existing
   `no-restricted-imports` entry and do not add a second entry.
+- The React rules apply to each `.tsx` and `.jsx` file, and to each `.ts` file in `apps/` and `libs/` that is not Node code. A new
+  React module needs no change to `.oxlintrc.json`.
+- The `excludeFiles` list of the React rules finds Node code by its folder name: `apps/*-desktop`, `apps/*-e2e`, `apps/*-infra`,
+  `apps/*-services`, `libs/*/infra` and `libs/*-services`. The React rules give false reports there, and change some errors to
+  warnings. Give new Node code a name that matches. If no name matches, add a pattern to the list.
 - After you change a lint rule, add a violation temporarily and check that lint reports it.
 
 ## TypeScript versions

@@ -7,12 +7,11 @@ import applicationGenerator from './generator';
 const GENERATION_TIMEOUT = 60_000;
 
 const purpose = 'An app that the test makes.';
-const reactRules = { files: ['apps/shop/**'], plugins: ['react', 'jsx-a11y'] };
-const otherRules = { files: ['**/*.ts'], plugins: ['typescript'] };
+const reactRules = { files: ['**/*.tsx'], plugins: ['react', 'jsx-a11y'] };
 
 const createWorkspace = (): Tree => {
   const tree = createTreeWithEmptyWorkspace();
-  writeJson(tree, '.oxlintrc.json', { overrides: [otherRules, reactRules] });
+  writeJson(tree, '.oxlintrc.json', { overrides: [reactRules] });
   tree.write('libs/shop/CLAUDE.md', '# shop\n');
   return tree;
 };
@@ -69,14 +68,7 @@ describe('application generator', () => {
       expect(tree.read('apps/shop-admin/src/styles.css', 'utf8')).toContain("@source '../../../libs/shop/**/*.{ts,tsx}';");
     });
 
-    it('adds the app to the React lint rules only', () => {
-      expect(readJson(tree, '.oxlintrc.json').overrides).toEqual([
-        otherRules,
-        { ...reactRules, files: ['apps/shop/**', 'apps/shop-admin/**'] },
-      ]);
-    });
-
-    it.each(['package.json', 'nx.json'])('does not change %s', (path) => {
+    it.each(['package.json', 'nx.json', '.oxlintrc.json'])('does not change %s', (path) => {
       expect(readJson(tree, path)).toEqual(readJson(original, path));
     });
   });
