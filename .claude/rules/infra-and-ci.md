@@ -13,7 +13,8 @@ Ask before you change these files.
   `bunx nx synth <app>-infra` to check a change. Do not run `deploy` yourself.
 - Before and after a refactor, compare the synthesized templates in `cdk.out`. A changed logical ID or bucket name makes AWS replace
   the resource. With `RemovalPolicy.DESTROY`, AWS also deletes the data in it.
-- PRs target `develop`, but `defaultBase` in `nx.json` is `main`. In CI, set the base of `nx affected` to the target branch of the PR.
+- PRs target `develop`, which is also `defaultBase` in `nx.json`. In CI, set the base of `nx affected` to the target branch of the PR,
+  because a stacked PR targets a different branch.
 - `github.base_ref` is empty when a push starts the workflow. For a push, use `github.ref`.
 - `boktor-apps-checks.yml` checks each PR, and `boktor-apps-deploy.yml` calls it before a deploy. Its `pull_request` trigger has no
   branch filter, because a stacked PR targets the branch of another PR.
