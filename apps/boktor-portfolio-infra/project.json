@@ -6,51 +6,9 @@
   "tags": ["scope:boktor-portfolio", "type:infra", "runtime:node"],
   "implicitDependencies": ["boktor-portfolio"],
   "targets": {
-    "diff": {
-      "executor": "nx:run-commands",
-      "dependsOn": ["build", "boktor-portfolio:build"],
-      "defaultConfiguration": "development",
-      "configurations": {
-        "development": {
-          "cwd": "apps/boktor-portfolio-infra",
-          "command": "cdk diff --context env=development"
-        },
-        "production": {
-          "cwd": "apps/boktor-portfolio-infra",
-          "command": "cdk diff --context env=production"
-        }
-      }
-    },
-    "deploy": {
-      "dependsOn": ["build", "boktor-portfolio:build"],
-      "executor": "nx:run-commands",
-      "defaultConfiguration": "development",
-      "configurations": {
-        "development": {
-          "cwd": "apps/boktor-portfolio-infra",
-          "command": "cdk deploy --context env=development --all --require-approval never"
-        },
-        "production": {
-          "cwd": "apps/boktor-portfolio-infra",
-          "command": "cdk deploy --context env=production --all --require-approval never"
-        }
-      }
-    },
-    "synth": {
-      "dependsOn": ["build", "boktor-portfolio:build"],
-      "executor": "nx:run-commands",
-      "defaultConfiguration": "development",
-      "configurations": {
-        "development": {
-          "cwd": "apps/boktor-portfolio-infra",
-          "command": "cdk synth --context env=development"
-        },
-        "production": {
-          "cwd": "apps/boktor-portfolio-infra",
-          "command": "cdk synth --context env=production"
-        }
-      }
-    },
+    "diff": { "dependsOn": ["build", "boktor-portfolio:build"] },
+    "deploy": { "dependsOn": ["build", "boktor-portfolio:build"] },
+    "synth": { "dependsOn": ["build", "boktor-portfolio:build"] },
     "build": {
       "executor": "@nx/esbuild:esbuild",
       "outputs": ["{options.outputPath}"],

@@ -28,6 +28,8 @@ Ask before you change these files.
 - `boktor-apps-infra-synth.yml` runs `synth` for the affected infra projects. Its one job has the fixed name
   `validate (boktor-portfolio, boktor-portfolio)`, which the ruleset requires, and covers all infra projects. Do not add an `if` to the
   job or a path filter to the workflow: the check must report on each PR. Without an affected infra project, the job passes without a synth.
+- `targetDefaults` in `nx.json` defines the `synth`, `diff` and `deploy` targets. An infra project gets each one with one line in its
+  `project.json`: `"synth": { "dependsOn": ["build", "<app>:build"] }`. A change to these defaults changes every deploy.
 - A CDK stack uploads the build of an app, but does not import it. Put that app in the `implicitDependencies` of the infra project, or
   Nx does not synth the stack when the app changes.
 - This repository is public, so a PR can run any code in `boktor-apps-checks.yml`. Do not give it secrets or write permissions, and do not use
