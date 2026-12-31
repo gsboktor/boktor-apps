@@ -1,14 +1,7 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
-  "defaultBase": "main",
+  "defaultBase": "develop",
   "plugins": [
-    {
-      "plugin": "@nx/react",
-      "options": {
-        "buildTargetName": "build",
-        "serveTargetName": "serve"
-      }
-    },
     {
       "plugin": "@nx/playwright/plugin",
       "options": {
@@ -20,7 +13,7 @@
       "options": {
         "targetName": "test"
       },
-      "exclude": ["apps/lio-infra-e2e/**/*", "apps/lio-services-e2e/**/*"]
+      "exclude": ["apps/lio-services-e2e/**/*"]
     },
     {
       "plugin": "@nx/vite/plugin",
