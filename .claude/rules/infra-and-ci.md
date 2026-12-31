@@ -15,6 +15,10 @@ Ask before you change these files.
   the resource. With `RemovalPolicy.DESTROY`, AWS also deletes the data in it.
 - PRs target `develop`, which is also `defaultBase` in `nx.json`. In CI, set the base of `nx affected` to the target branch of the PR,
   because a stacked PR targets a different branch.
+- `.bun-version` is the only place that pins the Bun version, and `.nvmrc` is the only place that pins the Node version. Each job that
+  installs packages reads both files and runs `bun install --frozen-lockfile`, which fails when `package.json` and `bun.lock` do not agree.
+- Bun 1.5.0 changes `bun.lock`, and its frozen install does not install all the locked versions. Before you change `.bun-version`, run
+  `bun install` with the new version and check that `bun.lock` does not change.
 - `github.base_ref` is empty when a push starts the workflow. For a push, use `github.ref`.
 - `boktor-apps-checks.yml` checks each PR, and `boktor-apps-deploy.yml` calls it before a deploy. Its `pull_request` trigger has no
   branch filter, because a stacked PR targets the branch of another PR.
