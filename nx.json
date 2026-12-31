@@ -85,6 +85,48 @@
           "LIGHTHOUSE_APP_ROOT": "{projectRoot}"
         }
       }
+    },
+    "synth": {
+      "executor": "nx:run-commands",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "development": {
+          "cwd": "{projectRoot}",
+          "command": "cdk synth --context env=development"
+        },
+        "production": {
+          "cwd": "{projectRoot}",
+          "command": "cdk synth --context env=production"
+        }
+      }
+    },
+    "diff": {
+      "executor": "nx:run-commands",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "development": {
+          "cwd": "{projectRoot}",
+          "command": "cdk diff --context env=development"
+        },
+        "production": {
+          "cwd": "{projectRoot}",
+          "command": "cdk diff --context env=production"
+        }
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "development": {
+          "cwd": "{projectRoot}",
+          "command": "cdk deploy --context env=development --all --require-approval never"
+        },
+        "production": {
+          "cwd": "{projectRoot}",
+          "command": "cdk deploy --context env=production --all --require-approval never"
+        }
+      }
     }
   },
   "generators": {
