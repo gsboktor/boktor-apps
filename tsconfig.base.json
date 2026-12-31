@@ -45,15 +45,6 @@
       "@boktor-apps/boktor-portfolio/ui/providers": [
         "./libs/boktor-portfolio/ui/providers/src/index.ts"
       ],
-      "@boktor-apps/lio-services/data-access/lio-services-auth": [
-        "./libs/lio-services/data-access/lio-services-auth/src/index.ts"
-      ],
-      "@boktor-apps/lio-services/features/lio-services-auth": [
-        "./libs/lio-services/features/lio-services-auth/src/index.ts"
-      ],
-      "@boktor-apps/lio/features/auth-page": [
-        "./libs/lio/features/auth-page/src/index.ts"
-      ],
       "@boktor-apps/shared/infra/aws": [
         "./libs/shared/infra/aws/src/index.ts"
       ],

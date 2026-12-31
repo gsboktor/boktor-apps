@@ -26,7 +26,7 @@ Ask before you change these files.
 - The `lighthouse` job audits the affected web apps. Its limits are in `tools/lighthouse/lighthouserc.cjs`.
 - The `stories` job tests every story of the design system in Chromium and WebKit. When a PR does not affect the design system, the job
   passes without a test.
-- `E2E_EXCLUDE` lists the e2e projects of deprecated products, and projects that have only a placeholder test.
+- `E2E_EXCLUDE` lists the e2e projects that have only a placeholder test.
 - A PR tests the affected e2e projects. A deploy tests all of them, because it can contain an earlier push whose tests failed.
 - The `e2e` and `stories` jobs use `ubuntu-24.04`, because Playwright 1.52 does not support the Ubuntu 26.04 of `ubuntu-latest`. Change
   them back after a Playwright upgrade.

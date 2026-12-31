@@ -30,7 +30,7 @@ paths:
 - The React rules apply to each `.tsx` and `.jsx` file, and to each `.ts` file in `apps/` and `libs/` that is not Node code. A new
   React module needs no change to `.oxlintrc.json`.
 - The `excludeFiles` list of the React rules finds Node code by its folder name: `apps/*-desktop`, `apps/*-e2e`, `apps/*-infra`,
-  `apps/*-services`, `libs/*/infra` and `libs/*-services`. The React rules give false reports there, and change some errors to
+  `apps/*-services` and `libs/*/infra`. The React rules give false reports there, and change some errors to
   warnings. Give new Node code a name that matches. If no name matches, add a pattern to the list.
 - After you change a lint rule, add a violation temporarily and check that lint reports it.
 
@@ -77,6 +77,5 @@ paths:
   opens only `/`. Use `APP_SETTINGS` in that file to add the other pages of an app, or to make its limits stricter.
 - Do not lower a limit to make a PR pass.
 - A performance score below its limit is only a warning, because it changes between runs. The other limits stop the PR.
-- The deprecated apps have no `lighthouse` target.
 - Nx does not connect files in `tools/` to a project. Add such a folder to the `inputs` of the target that uses it, or a change to it
   does not start the checks of the apps.

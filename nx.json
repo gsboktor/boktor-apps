@@ -12,8 +12,7 @@
       "plugin": "@nx/jest/plugin",
       "options": {
         "targetName": "test"
-      },
-      "exclude": ["apps/lio-services-e2e/**/*"]
+      }
     },
     {
       "plugin": "@nx/vite/plugin",

@@ -13,7 +13,8 @@ AWS CDK helpers from `Chainable`: `withS3`, `withCloudFront`, `withCertificate`,
 
 ## withCognito
 
+- No stack in this repository uses it.
 - It supports Google only. It ignores the other identity providers without an error.
 - The OAuth callback addresses are fixed to `localhost`, ports 4203 and 5173, in every environment.
 - The Google client secret is plain text in the synthesized template.
-- The Google provider is registered two times, so `userPool.identityProviders` contains it twice. The `lio` template depends on this.
+- The Google provider is registered two times, so `userPool.identityProviders` contains it twice.

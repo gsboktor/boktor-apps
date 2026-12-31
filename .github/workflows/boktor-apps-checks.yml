@@ -13,7 +13,7 @@ concurrency:
 
 env:
   NX_NO_CLOUD: true
-  E2E_EXCLUDE: lio-e2e,lio-services-e2e,boktor-playground-e2e
+  E2E_EXCLUDE: boktor-playground-e2e
 
 jobs:
   lint:
