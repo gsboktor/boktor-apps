@@ -4,6 +4,7 @@
   "sourceRoot": "apps/boktor-portfolio-infra/src",
   "projectType": "application",
   "tags": ["scope:boktor-portfolio", "type:infra", "runtime:node"],
+  "implicitDependencies": ["boktor-portfolio"],
   "targets": {
     "diff": {
       "executor": "nx:run-commands",

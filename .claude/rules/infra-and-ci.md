@@ -25,7 +25,12 @@ Ask before you change these files.
 - A GitHub ruleset for `main` and `develop` requires the last job, `pr-checks`, and the portfolio `validate` job of
   `boktor-apps-infra-synth.yml`. Do not rename them. When you add a job, add it to the `needs` and to the script of `pr-checks`. Lint,
   typecheck, test, build, Lighthouse and the stories run only on PRs, so a deploy expects the result `skipped` for them.
-- This repository is public, so a PR can run any code in that workflow. Do not give it secrets or write permissions, and do not use
+- `boktor-apps-infra-synth.yml` runs `synth` for the affected infra projects. Its one job has the fixed name
+  `validate (boktor-portfolio, boktor-portfolio)`, which the ruleset requires, and covers all infra projects. Do not add an `if` to the
+  job or a path filter to the workflow: the check must report on each PR. Without an affected infra project, the job passes without a synth.
+- A CDK stack uploads the build of an app, but does not import it. Put that app in the `implicitDependencies` of the infra project, or
+  Nx does not synth the stack when the app changes.
+- This repository is public, so a PR can run any code in `boktor-apps-checks.yml`. Do not give it secrets or write permissions, and do not use
   `pull_request_target`. Pass values such as branch names to a `run:` script through `env:`.
 - The `lighthouse` job audits the affected web apps. Its limits are in `tools/lighthouse/lighthouserc.cjs`.
 - The `stories` job tests every story of the design system in Chromium and WebKit. When a PR does not affect the design system, the job
