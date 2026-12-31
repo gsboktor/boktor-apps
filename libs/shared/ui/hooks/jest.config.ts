@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/shared/ui/hooks',
+  displayName: 'shared-ui-hooks',
   preset: '../../../../jest.preset.js',
   transform: {
     '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nx/react/plugins/jest',

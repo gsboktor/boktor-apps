@@ -1,5 +1,5 @@
 module.exports = {
-  displayName: 'libs/boktor-portfolio/features/menu-overlay',
+  displayName: 'boktor-portfolio-feature-menu-overlay',
   preset: '../../../../jest.preset.js',
   passWithNoTests: true,
   transform: {

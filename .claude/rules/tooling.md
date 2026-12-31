@@ -20,7 +20,7 @@ paths:
 - `import` must stay in the top-level `plugins` list. Without it, `import/no-cycle` silently reports nothing.
 - `tools/oxlint/comments-plugin.mjs` reports inline comments, also in styled-components CSS. It permits tool directives, and a JSDoc at
   the top of a file or directly above a function or a top-level statement. It does not read YAML, HTML or CSS files.
-- `tools/scripts/check-modules.mjs` checks the tags, the reasons in disable comments, and `docs/module-index.md`.
+- `tools/scripts/check-modules.mjs` checks the project names, the tags, the reasons in disable comments, and `docs/module-index.md`.
 - No file is exempt from a lint rule because of its age. Repair the code instead of adding a file to `.oxlintrc.json`. The only
   exception is the list for `no-restricted-imports`, below.
 - `no-restricted-imports` rejects imports of the old `@boktor-apps/shared/ui/*` and of `styled-components`. Its `excludeFiles` list
@@ -30,8 +30,8 @@ paths:
 - The React rules apply to each `.tsx` and `.jsx` file, and to each `.ts` file in `apps/` and `libs/` that is not Node code. A new
   React module needs no change to `.oxlintrc.json`.
 - The `excludeFiles` list of the React rules finds Node code by its folder name: `apps/*-desktop`, `apps/*-e2e`, `apps/*-infra`,
-  `apps/*-services` and `libs/*/infra`. The React rules give false reports there, and change some errors to
-  warnings. Give new Node code a name that matches. If no name matches, add a pattern to the list.
+  `apps/*-services` and `libs/*/infra`. The React rules give false reports there, and change some errors to warnings. Give new Node
+  code a name that matches. If no name matches, add a pattern to the list.
 - After you change a lint rule, add a violation temporarily and check that lint reports it.
 
 ## TypeScript versions

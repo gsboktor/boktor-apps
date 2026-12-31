@@ -4,7 +4,7 @@
  * With `--write`, it first writes the index.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -48,8 +48,8 @@ function readPurpose(moduleDir) {
 function readModule(projectFile) {
   const dir = dirname(projectFile);
   const path = relative(root, dir);
-  const tags = JSON.parse(readFileSync(projectFile, 'utf8')).tags ?? [];
-  return { path, tags, purpose: readPurpose(dir) };
+  const { name, tags = [] } = JSON.parse(readFileSync(projectFile, 'utf8'));
+  return { path, name, tags, purpose: readPurpose(dir) };
 }
 
 function readKnownTags() {
@@ -77,6 +77,14 @@ function checkTags(module, knownTags) {
     .filter((tag) => !module.tags.includes(tag))
     .map((tag) => `needs the tag ${tag}, because of its folder`);
   return [...countProblems, ...unknown, ...missing].map((problem) => `${module.path}/project.json ${problem}`);
+}
+
+function checkName({ path, name }) {
+  const folderName = basename(path);
+  const [area, product, folder] = path.split('/');
+  const type = folder === 'ui-new' ? folder : typeByFolder[folder];
+  const expected = area === 'libs' ? `${product}-${type}-${folderName}` : folderName;
+  return name === expected ? [] : [`${path}/project.json has the name ${name}. Change it to ${expected}, because of its folder.`];
 }
 
 function checkDisableComments(file) {
@@ -115,6 +123,7 @@ if (process.argv.includes('--write')) writeFileSync(indexPath, index);
 const knownTags = readKnownTags();
 const problems = [
   ...modules.flatMap((module) => checkTags(module, knownTags)),
+  ...modules.flatMap(checkName),
   ...findInWorkspace((name) => /\.tsx?$/.test(name)).flatMap(checkDisableComments),
   ...checkIndex(index),
 ];
