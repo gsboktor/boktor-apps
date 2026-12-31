@@ -24,7 +24,8 @@ Ask before you change these files.
   branch filter, because a stacked PR targets the branch of another PR.
 - A GitHub ruleset for `main` and `develop` requires the last job, `pr-checks`, and the portfolio `validate` job of
   `boktor-apps-infra-synth.yml`. Do not rename them. When you add a job, add it to the `needs` and to the script of `pr-checks`. Lint,
-  typecheck, test, build, Lighthouse and the stories run only on PRs, so a deploy expects the result `skipped` for them.
+  typecheck, test, build, Lighthouse, the stories and the generators run only on PRs, so a deploy expects the result `skipped` for
+  them.
 - `boktor-apps-infra-synth.yml` runs `synth` for the affected infra projects. Its one job has the fixed name
   `validate (boktor-portfolio, boktor-portfolio)`, which the ruleset requires, and covers all infra projects. Do not add an `if` to the
   job or a path filter to the workflow: the check must report on each PR. Without an affected infra project, the job passes without a synth.
@@ -37,10 +38,14 @@ Ask before you change these files.
 - The `lighthouse` job audits the affected web apps. Its limits are in `tools/lighthouse/lighthouserc.cjs`.
 - The `stories` job tests every story of the design system in Chromium and WebKit. When a PR does not affect the design system, the job
   passes without a test.
+- The `generators` job runs `tools/scripts/test-generators.mjs`, which creates temporary projects and runs the PR checks on them. When
+  you add a check for PRs, add it to that script.
+- The `inputs` of the target `test-generators`, in `tools/nx-plugin/project.json`, list the files that start this work. For other PRs,
+  the job passes without a test. When a generator or a check reads a new file, add the file to that list.
 - `E2E_EXCLUDE` lists the e2e projects that have only a placeholder test.
 - A PR tests the affected e2e projects. A deploy tests all of them, because it can contain an earlier push whose tests failed.
-- The `e2e` and `stories` jobs use `ubuntu-24.04`, because Playwright 1.52 does not support the Ubuntu 26.04 of `ubuntu-latest`. Change
-  them back after a Playwright upgrade.
+- The `e2e`, `stories` and `generators` jobs use `ubuntu-24.04`, because Playwright 1.52 does not support the Ubuntu 26.04 of
+  `ubuntu-latest`. Change them back after a Playwright upgrade.
 - The `e2e-report` job makes one HTML report for each e2e project, because Playwright cannot merge reports from different configs. A
   failure in this job does not stop a deploy.
 - Deploys of one branch run one after the other, so that an older commit cannot replace a newer one.

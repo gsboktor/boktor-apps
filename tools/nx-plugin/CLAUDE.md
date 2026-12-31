@@ -2,6 +2,9 @@
 
 The Nx generators of this repository. Each one creates code that passes CI without changes.
 
+- `bunx nx test-generators nx-plugin` creates temporary projects, runs the checks of a PR on them, and removes them. It needs a working
+  tree without changes, Chrome, and Chromium from `bunx playwright install chromium`.
+- When you add a generator, or a folder or a runtime to `library`, add it to `tools/scripts/test-generators.mjs`.
 - `application` calls the generator of Nx and then corrects the result. Keep it small: correct only what fails a check or breaks a
   rule.
 - `application` creates a React app. The name must start with the name of a product, which is a folder in `libs/`.

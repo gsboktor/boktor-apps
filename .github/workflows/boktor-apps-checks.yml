@@ -129,6 +129,24 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: bunx nx affected -t test-storybook --base="origin/$BASE_BRANCH" --head=HEAD -- --project="$BROWSER-*"
 
+  generators:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *setup-node
+      - *setup-bun
+      - *install
+
+      - name: Install browser
+        run: bunx playwright install --with-deps chromium
+
+      - name: Test the generators
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+        run: bunx nx affected -t test-generators --base="origin/$BASE_BRANCH" --head=HEAD
+
   e2e-plan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -234,7 +252,7 @@ jobs:
           retention-days: 14
 
   pr-checks:
-    needs: [lint, typecheck, test-and-build, lighthouse, stories, e2e-plan, e2e]
+    needs: [lint, typecheck, test-and-build, lighthouse, stories, generators, e2e-plan, e2e]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -247,6 +265,7 @@ jobs:
       TEST_AND_BUILD: ${{ needs.test-and-build.result }}
       LIGHTHOUSE: ${{ needs.lighthouse.result }}
       STORIES: ${{ needs.stories.result }}
+      GENERATORS: ${{ needs.generators.result }}
       E2E_PLAN: ${{ needs.e2e-plan.result }}
       E2E: ${{ needs.e2e.result }}
     steps:
@@ -262,6 +281,7 @@ jobs:
           expect test-and-build "$TEST_AND_BUILD" "$PR_RESULT"
           expect lighthouse "$LIGHTHOUSE" "$PR_RESULT"
           expect stories "$STORIES" "$PR_RESULT"
+          expect generators "$GENERATORS" "$PR_RESULT"
           expect e2e-plan "$E2E_PLAN" success
           expect e2e "$E2E" "$E2E_RESULT"
           exit "$status"
